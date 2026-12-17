@@ -1,0 +1,18 @@
+{
+  "name": "sistema-orcamentos-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sistema de orçamentos da gráfica — versão web (Supabase + Vercel)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

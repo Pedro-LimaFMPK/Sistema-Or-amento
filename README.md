@@ -1,0 +1,76 @@
+# Sistema de Orçamentos — versão web
+
+Versão web do sistema de orçamentos da gráfica. Ela substitui o antigo `CUSTO.EXE` (FoxPro, Windows 7).
+Funciona em qualquer navegador e os dados ficam num só lugar para todos os usuários.
+
+* **Site:** hospedado na Vercel. É um site estático feito com Vite, sem servidor próprio.
+* **Banco de dados e login:** Supabase (Postgres e Auth).
+* **Cálculo:** é o mesmo motor da versão desktop ([`public/calc.js`](public/calc.js)), reconstruído do programa original e conferido com os orçamentos reais.
+  As fórmulas estão em [docs/LOGICA-DE-CALCULO.md](docs/LOGICA-DE-CALCULO.md).
+
+## Configuração (uma vez só)
+
+### 1. Supabase
+
+1. Crie o projeto no Supabase.
+2. Abra **SQL Editor → New query**, cole todo o arquivo [`supabase/migrations/0001_inicial.sql`](supabase/migrations/0001_inicial.sql) e clique em **Run**.
+3. Em **Authentication → Sign In / Providers**, desligue **Allow new users to sign up**. Assim ninguém cria conta sozinho.
+4. Crie os usuários em **Authentication → Users → Add user → Create new user**, com e-mail e senha.
+   Marque *Auto Confirm User*.
+5. Libere esses e-mails no sistema. No SQL Editor:
+   ```sql
+   insert into public.usuarios (email, nome) values
+     ('fulano@empresa.com.br', 'Fulano'),
+     ('ciclano@empresa.com.br', 'Ciclano');
+   ```
+   Só quem está nessa tabela consegue ver ou alterar os dados, mesmo que tenha conseguido fazer login.
+6. Anote, em **Project Settings → API**, a **Project URL** e a chave **publishable** (ou *anon*).
+   A chave *secret*/*service_role* **não** é usada e não deve ir para o site.
+
+### 2. Vercel
+
+1. **Add New → Project** e importe este repositório do GitHub. O framework (Vite) é detectado sozinho.
+2. Em **Environment Variables**, cadastre:
+   * `VITE_SUPABASE_URL`: a Project URL
+   * `VITE_SUPABASE_PUBLISHABLE_KEY`: a chave publishable/anon
+3. Clique em **Deploy**. Se cadastrar ou mudar as variáveis depois, faça um *Redeploy*.
+
+### 3. Trazer os dados do sistema antigo
+
+Entre no site e vá em **Configurações → Escolher arquivos .DBF…**.
+Na pasta do programa antigo, selecione:
+`FICHAORC.DBF`, `TABORC.DBF`, `MATER.DBF`, `VERNIZ.DBF`, `PLASTICO.DBF`, `CLIORC.DBF`, `TABFIX.DBF` e `TABELA.DBF`
+(pode selecionar todos os arquivos da pasta: o sistema usa só esses).
+
+Os arquivos são lidos no próprio navegador e enviados ao Supabase. São cerca de 22 mil orçamentos, o que leva alguns minutos.
+A importação **substitui** os dados que já estão no sistema.
+
+## Desenvolvimento
+
+```
+npm install
+copy .env.example .env.local   # e preencha com os dados do Supabase
+npm run dev                    # http://localhost:5173
+npm run build                  # gera a pasta dist/
+```
+
+## Estrutura
+
+```
+index.html               telas
+src/main.js              login (Supabase Auth) e inicialização
+src/app.js               lógica das telas
+src/api.js               acesso ao Supabase (orçamentos, mark-up, cadastros, importação, cópia de segurança)
+src/dbf.js               leitor dos arquivos .DBF do sistema antigo
+public/calc.js           motor de cálculo
+supabase/migrations/     estrutura do banco e regras de acesso
+docs/                    lógica de cálculo e código decompilado do sistema antigo
+```
+
+## Observações
+
+* A **senha do mark-up** é só uma trava na tela, como no sistema antigo. Quem tem acesso ao sistema consegue ler essa senha.
+  A segurança de verdade é o login e a lista de usuários.
+* Se duas pessoas salvarem o mesmo orçamento ao mesmo tempo, vale a última gravação, como no sistema antigo.
+* **Imprimir** e **PDF** usam a impressão do navegador. Para gerar PDF, escolha *Salvar como PDF* na janela de impressão.
+* A tabela `orcamentos` guarda quem alterou cada orçamento por último (`atualizado_por`) e quando (`atualizado_em`).

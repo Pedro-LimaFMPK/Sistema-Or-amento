@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co">
+  <title>Orçamentos — Gráfica</title>
+  </head>
+<body>
+  <aside class="nav">
+    <div class="marca">
+      <img src="/logo.bmp" alt="">
+      <span>Sistema de Orçamentos</span>
+    </div>
+    <button data-pag="orcamento" class="ativo">Orçamento</button>
+    <button data-pag="busca">Buscar orçamentos</button>
+    <div class="grupo">Cadastros</div>
+    <button data-pag="materiais">Materiais / Mão de obra</button>
+    <button data-pag="vernizes">Verniz</button>
+    <button data-pag="plasticos">Plástico</button>
+    <button data-pag="clientes">Clientes</button>
+    <button data-pag="markuppadrao">Mark-up padrão</button>
+    <div class="grupo">Sistema</div>
+    <button data-pag="config">Configurações</button>
+    <div class="usuario"><span id="usuario-email"></span><button id="bt-sair" type="button">Sair</button></div>
+    <div class="rodape" id="rodape"></div>
+  </aside>
+
+  <main>
+    <!-- ================= ORÇAMENTO ================= -->
+    <section id="pag-orcamento" class="pagina ativa">
+      <header class="barra">
+        <div class="navegacao">
+          <button data-nav="primeiro" title="Primeiro">⏮</button>
+          <button data-nav="anterior" title="Anterior">◀</button>
+          <input id="ir-numero" placeholder="Nº" title="Digite o número e tecle Enter">
+          <button data-nav="proximo" title="Próximo">▶</button>
+          <button data-nav="ultimo" title="Último">⏭</button>
+        </div>
+        <div class="acoes">
+          <button id="bt-novo">Novo</button>
+          <button id="bt-salvar" class="primario">Salvar</button>
+          <button id="bt-ajuste" title="Recalcula todo o orçamento com os preços atuais dos cadastros">Ajuste</button>
+          <button id="bt-recalculo" title="Cria um novo orçamento a partir deste, com outra quantidade">Recálculo</button>
+          <button id="bt-markup" class="destaque">Custo final</button>
+          <button id="bt-imprimir">Imprimir</button>
+          <button id="bt-pdf">PDF</button>
+          <button id="bt-excluir" class="perigo">Excluir</button>
+        </div>
+        <span id="status-salvo" class="status"></span>
+      </header>
+
+      <div class="orc-corpo">
+        <form id="form-orc" class="orc-form" autocomplete="off">
+          <div class="card">
+            <h3>Identificação</h3>
+            <div class="linha">
+              <label class="w1">Orçamento<output data-f="A02" class="numero-orc"></output></label>
+              <label class="w1">Data<input data-f="ADT" data-t="s" maxlength="8" placeholder="dd/mm/aa"></label>
+              <label class="w1">Cód. cliente<input data-f="A01" data-t="s" maxlength="6" list="dl-clientes"></label>
+              <label class="w4">Cliente<input data-f="CLI" data-t="s" maxlength="40"></label>
+              <label class="w1">UF<output id="uf-cliente"></output></label>
+            </div>
+            <div class="linha">
+              <label class="w1">Referência<input data-f="A03A" data-t="s" maxlength="5"></label>
+              <label class="w4">Descrição<input data-f="A03" data-t="s" maxlength="40"></label>
+              <label class="w1">Entrega<input data-f="ENTREGA" data-t="s" maxlength="8" placeholder="dd/mm/aa"></label>
+              <label class="w1">Pré-orç. Nº<input data-f="NUME" data-t="s" maxlength="5"></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Quantidades e máquina</h3>
+            <div class="linha">
+              <label class="w2">Máquina
+                <select data-f="MB" data-t="i"><option value="1">1) Mono color</option><option value="2">2) Bi color</option></select>
+              </label>
+              <label class="w1">Quantidade<input data-f="A04" data-t="n0"></label>
+              <label class="w1">Cores<input data-f="A05" data-t="n0"></label>
+              <label class="w1">Quebra %<input data-f="A06" data-t="n2"></label>
+              <label class="w1">Lâmina<input data-f="LAMI" data-t="n0"></label>
+            </div>
+            <div class="linha">
+              <label class="w1">Qt. p/ folha<input data-f="A07" data-t="n0"></label>
+              <label class="w1">Qt. pedaços<input data-f="A07A" data-t="n0"></label>
+              <label class="w1 calc">Folhas impressas<output data-f="A08" data-t="n0"></output></label>
+              <label class="w1 calc">Folhas inteiras<output data-f="A09" data-t="n0"></output></label>
+              <label class="w2">Formato do corte (cm)
+                <span class="par"><input data-f="FC1" data-t="n0"> × <input data-f="FC2" data-t="n0"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Papel</h3>
+            <div class="linha">
+              <label class="w1">Cód. papel<input data-f="A10" data-t="s" maxlength="5" list="dl-papeis"></label>
+              <label class="w4">Descrição<output data-f="PDS1"></output></label>
+            </div>
+            <div class="linha">
+              <label class="w2">Formato (cm)
+                <span class="par"><input data-f="A11A" data-t="n0"> × <input data-f="A11B" data-t="n0"></span>
+              </label>
+              <label class="w1">Gramatura<input data-f="A12" data-t="n0"></label>
+              <label class="w1 calc">Valor do papel<output data-f="A13" data-t="n2"></output></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Pré-impressão e impressão</h3>
+            <div class="linha">
+              <label class="w1">Arte final<input data-f="A14" data-t="n2"></label>
+              <label class="w1">Composição<input data-f="A15" data-t="n2"></label>
+              <label class="w1">Fotolito<input data-f="A16" data-t="n2"></label>
+              <label class="w1">Montagem<input data-f="A18" data-t="n2"></label>
+              <label class="w1 calc">Copiagem<output data-f="A19" data-t="n2"></output></label>
+              <label class="w1 calc">Impressão<output data-f="A20" data-t="n2"></output></label>
+            </div>
+            <div class="linha">
+              <label class="w1">Contato (qtd.)<input data-f="A17A" data-t="n0"></label>
+              <label class="w2">Formato do contato (cm)
+                <span class="par"><input data-f="A17B" data-t="n0"> × <input data-f="A17C" data-t="n0"></span>
+              </label>
+              <label class="w1 calc">Contato<output data-f="A17" data-t="n2"></output></label>
+              <label class="w1 calc">Corte guilhotina<output data-f="A35" data-t="n2"></output></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Tintas</h3>
+            <table class="tintas">
+              <thead><tr><th>Código</th><th>Descrição</th><th>%</th><th>Valor</th></tr></thead>
+              <tbody id="tb-tintas"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>Acabamentos</h3>
+            <div class="linha">
+              <label class="w2">Plástico / verniz
+                <select data-f="PV" data-t="i"><option value="0">0) Não</option><option value="1">1) Plástico</option><option value="2">2) Verniz</option><option value="3">3) Ambos</option></select>
+              </label>
+              <label class="w2 so-plastico">Plástico<select data-f="TIPO" data-t="s" id="sel-plastico"></select></label>
+              <label class="w1 calc so-plastico">Valor plástico<output data-f="A33" data-t="n2"></output></label>
+              <label class="w2 so-verniz">Verniz<select data-f="TIPO1" data-t="s" id="sel-verniz"></select></label>
+              <label class="w1 calc so-verniz">Valor verniz<output data-f="A34" data-t="n2"></output></label>
+            </div>
+            <div class="grade-acab">
+              <label>Colagem
+                <select data-f="X40" data-t="i"><option value="1">1) Não</option><option value="2">2) Manual</option><option value="3">3) Automática</option></select>
+              </label>
+              <output data-f="A40A" data-t="n2"></output>
+
+              <label>Corte vinco<select data-f="X37" data-t="i"><option value="1">Sim</option><option value="2">Não</option></select></label>
+              <output data-f="A37A" data-t="n2"></output>
+
+              <label>Chapa corte vinco $<input data-f="A36" data-t="n2"></label>
+              <label class="calc">Carreto<output data-f="A43" data-t="n2"></output></label>
+
+              <label>Relevo<select data-f="X38" data-t="i"><option value="1">Sim</option><option value="2">Não</option></select></label>
+              <output data-f="A38A" data-t="n2"></output>
+
+              <label>Clichê $<input data-f="A39" data-t="n2"></label>
+              <span></span>
+
+              <label>Dobragem<select data-f="X41" data-t="i"><option value="1">Sim</option><option value="2">Não</option></select></label>
+              <output data-f="A41A" data-t="n2"></output>
+
+              <label>Gofragem<select data-f="GOFR" data-t="i"><option value="1">Sim</option><option value="2">Não</option></select></label>
+              <output data-f="GOFR1" data-t="n2" title="Como no sistema original, a gofragem é exibida mas não entra no custo total"></output>
+
+              <label>Empacotar<select data-f="X42" data-t="i"><option value="1">Sim</option><option value="2">Não</option></select></label>
+              <output data-f="A42A" data-t="n2"></output>
+              <label class="so-empacotar">Cód. pacote<input data-f="CODP" data-t="s" maxlength="5" list="dl-materiais"></label>
+              <output class="so-empacotar" data-f="PDS2"></output>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Hot stamping
+              <select data-f="HS" data-t="i" class="inline"><option value="1">Sim</option><option value="2">Não</option></select>
+            </h3>
+            <div class="so-hot">
+              <div class="linha">
+                <label class="w2">Matéria-prima
+                  <select data-f="HT1" data-t="i"><option value="1">1) Nacional</option><option value="2">2) Importada</option></select>
+                </label>
+                <label class="w1">Qt. vezes<input data-f="VEZ" data-t="n0"></label>
+                <label class="w1">Clichê H $<input data-f="A44" data-t="n2"></label>
+                <label class="w2">Cor<input data-f="DESCH" data-t="s" maxlength="40"></label>
+              </div>
+              <div class="linha">
+                <label class="w2">Formato 1<span class="par"><input data-f="H1A" data-t="n2"> × <input data-f="H1B" data-t="n2"></span></label>
+                <label class="w2">Formato 2<span class="par"><input data-f="H2A" data-t="n2"> × <input data-f="H2B" data-t="n2"></span></label>
+                <label class="w2">Formato 3<span class="par"><input data-f="H3A" data-t="n2"> × <input data-f="H3B" data-t="n2"></span></label>
+                <label class="w2">Formato 4<span class="par"><input data-f="H4A" data-t="n2"> × <input data-f="H4B" data-t="n2"></span></label>
+              </div>
+              <div class="linha">
+                <label class="w1 calc">Matéria-prima<output data-f="A46A" data-t="n2"></output></label>
+                <label class="w1 calc">Mão de obra<output data-f="A47" data-t="n2"></output></label>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <aside class="resumo">
+          <h3>Composição do custo</h3>
+          <table id="tb-resumo"></table>
+          <div class="totais">
+            <div><span>Custo total</span><output data-f="A49" data-t="n2"></output></div>
+            <div><span>Fator (mark-up)</span><output data-f="A48" data-t="n2"></output></div>
+            <div class="grande"><span>Total de venda</span><output data-f="A51" data-t="n2"></output></div>
+            <div class="grande"><span>Preço unitário</span><output data-f="A50" data-t="n4"></output></div>
+            <div><span>Preço negociado</span><output data-f="NA52" data-t="n4"></output></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= BUSCA ================= -->
+    <section id="pag-busca" class="pagina">
+      <header class="barra"><h2>Buscar orçamentos</h2>
+        <input id="busca-texto" class="busca" placeholder="Número, cliente, descrição ou referência…">
+      </header>
+      <div class="tabela-rolagem">
+        <table class="lista" id="tb-busca">
+          <thead><tr><th>Nº</th><th>Data</th><th>Cliente</th><th>Ref.</th><th>Descrição</th><th class="num">Qtde.</th><th class="num">Preço unit.</th><th class="num">Total</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= CADASTRO GENÉRICO ================= -->
+    <section id="pag-cadastro" class="pagina">
+      <header class="barra"><h2 id="cad-titulo"></h2>
+        <input id="cad-busca" class="busca" placeholder="Filtrar…">
+        <button id="cad-novo" class="primario">Novo</button>
+      </header>
+      <div class="cad-corpo">
+        <div class="tabela-rolagem"><table class="lista" id="cad-tabela"><thead></thead><tbody></tbody></table></div>
+        <form id="cad-form" class="card cad-form"></form>
+      </div>
+    </section>
+
+    <!-- ================= MARK-UP PADRÃO ================= -->
+    <section id="pag-markuppadrao" class="pagina">
+      <header class="barra"><h2>Mark-up padrão</h2>
+        <span class="dica">Valores usados quando um orçamento ainda não tem mark-up próprio (antigo TABFIX).</span>
+      </header>
+      <div class="card" id="markup-padrao"></div>
+    </section>
+
+    <!-- ================= CONFIGURAÇÕES ================= -->
+    <section id="pag-config" class="pagina">
+      <header class="barra"><h2>Configurações</h2></header>
+      <div class="card">
+        <h3>Importar dados do sistema antigo</h3>
+        <p>Selecione os arquivos <code>.DBF</code> da pasta do programa antigo: <code>FICHAORC.DBF</code>, <code>TABORC.DBF</code>, <code>MATER.DBF</code>,
+          <code>VERNIZ.DBF</code>, <code>PLASTICO.DBF</code>, <code>CLIORC.DBF</code>, <code>TABFIX.DBF</code> e <code>TABELA.DBF</code> (pode selecionar todos com Ctrl+A).
+          <b>Os dados atuais do sistema serão substituídos para todos os usuários.</b> Os arquivos antigos não são alterados.</p>
+        <input id="arquivos-dbf" type="file" multiple accept=".dbf,.DBF" hidden>
+        <button id="bt-importar" class="primario">Escolher arquivos .DBF…</button>
+        <pre id="import-log" class="log"></pre>
+      </div>
+      <div class="card">
+        <h3>Banco de dados</h3>
+        <p id="info-banco"></p>
+        <p class="dica">Os dados ficam no Supabase e são os mesmos para todos os usuários. A cópia de segurança baixa tudo num arquivo .json.</p>
+        <button id="bt-backup">Baixar cópia de segurança</button>
+      </div>
+      <div class="card">
+        <h3>Senha do mark-up</h3>
+        <p class="dica">Exigida para alterar percentuais e lucro na tela de Custo final (no sistema antigo: TABELA.DBF). Em branco = sem senha.</p>
+        <label class="w2">Nova senha<input id="nova-senha" type="password" maxlength="20"></label>
+        <button id="bt-senha">Alterar senha</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Diálogo de mark-up / custo final -->
+  <dialog id="dlg-markup" class="dialogo">
+    <form method="dialog" id="form-markup">
+      <h2>Custo final — Mark-up "fator s/ preço de venda" <small id="mk-num"></small></h2>
+      <div id="mk-aviso-icms" class="aviso" hidden></div>
+      <div class="mk-grade">
+        <div>
+          <table class="mk-tabela">
+            <thead><tr><th>Descrição</th><th>%</th></tr></thead>
+            <tbody>
+              <tr><td><input data-m="DESC1" data-t="s" class="trava"></td><td><input data-m="PRIPORC1" data-t="n2" class="trava"></td></tr>
+              <tr><td><input data-m="DESC2" data-t="s" class="trava"></td><td><input data-m="PRIPORC2" data-t="n2" class="trava"></td></tr>
+              <tr><td><input data-m="DESC3" data-t="s" class="trava"></td><td><input data-m="PRIPORC3" data-t="n2" class="trava"></td></tr>
+              <tr><td><input data-m="DESC4" data-t="s" class="trava"></td><td><input data-m="PRIPORC4" data-t="n2" class="trava"></td></tr>
+              <tr><td>Desp. financeira %</td><td><output data-m="DESFIPRIPO" data-t="n2"></output></td></tr>
+              <tr><td>Lucro %</td><td><input data-m="LUCPRIPOR" data-t="n2" class="trava"></td></tr>
+              <tr class="forte"><td>Total %</td><td><output data-m="TOTPRIPOR" data-t="n2"></output></td></tr>
+              <tr class="forte"><td>Fator</td><td><output data-m="FAPRIPOR" data-t="n2"></output></td></tr>
+            </tbody>
+          </table>
+          <div class="linha">
+            <label class="w2">Desp. financeira p/ 30 dias %<input data-m="DESFI30DD" data-t="n2" class="trava"></label>
+          </div>
+          <div class="linha">
+            <label class="w4">Condições de pagamento (dias)
+              <span class="par"><input data-m="CONDPAG1" data-t="n0"><input data-m="CONDPAG2" data-t="n0"><input data-m="CONDPAG3" data-t="n0"><input data-m="CONDPAG4" data-t="n0"></span>
+            </label>
+          </div>
+        </div>
+        <div class="mk-valores">
+          <h3>Custo final</h3>
+          <div><span>Preço de custo</span><output id="mk-A49"></output></div>
+          <div><span>Preço de venda (unit.)</span><output id="mk-A50"></output></div>
+          <div><span>Total de venda</span><output id="mk-A51"></output></div>
+          <div><span>Preço real (unit.)</span><output id="mk-A52"></output></div>
+          <h3>Negociado</h3>
+          <label>Preço de venda (unit.)<input id="mk-NA52" data-t="n4"></label>
+          <label>Condições de pagamento (dias)
+            <span class="par"><input data-m="COND1" data-t="n0"><input data-m="COND2" data-t="n0"><input data-m="COND3" data-t="n0"><input data-m="COND4" data-t="n0"></span>
+          </label>
+        </div>
+      </div>
+      <footer>
+        <button id="mk-destravar" type="button">🔒 Destravar percentuais</button>
+        <span class="espaco"></span>
+        <button value="cancel" type="button" id="mk-cancelar">Cancelar</button>
+        <button id="mk-ok" class="primario" type="button">Aplicar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-entrada" class="dialogo pequeno">
+    <form method="dialog" id="form-entrada">
+      <h2 id="ent-titulo"></h2>
+      <p id="ent-texto"></p>
+      <input id="ent-valor">
+      <footer><span class="espaco"></span><button value="cancel" formnovalidate>Cancelar</button><button value="ok" class="primario">OK</button></footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <div id="impressao" class="impressao"></div>
+
+  <datalist id="dl-clientes"></datalist>
+  <datalist id="dl-papeis"></datalist>
+  <datalist id="dl-tintas"></datalist>
+  <datalist id="dl-materiais"></datalist>
+
+  <!-- Tela de entrada -->
+  <div id="tela-login" class="tela-login" hidden>
+    <form id="form-login" class="caixa-login">
+      <img src="/logo.bmp" alt="">
+      <h1>Sistema de Orçamentos</h1>
+      <label>E-mail<input id="login-email" type="email" autocomplete="username" required></label>
+      <label>Senha<input id="login-senha" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primario" id="bt-entrar">Entrar</button>
+      <p id="login-msg" class="login-msg"></p>
+    </form>
+  </div>
+
+  <script src="/calc.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

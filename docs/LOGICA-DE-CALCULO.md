@@ -1,0 +1,100 @@
+# Lógica de cálculo do orçamento
+
+Esta lógica foi reconstruída a partir do programa original `CUSTO.EXE` (FoxPro 2.6 para Windows, 2007).
+O executável foi aberto e o código compilado de cada tela foi decompilado (a pasta `fonte-decompilada/` traz o resultado).
+A implementação nova está em [`src/shared/calc.js`](../src/shared/calc.js).
+
+Os nomes dos campos são os mesmos do arquivo `FICHAORC.DBF` (A01, A04, A13…), para manter a rastreabilidade.
+Os preços vêm do cadastro de **Materiais / Mão de obra** (`MATER.DBF`, campo `PCOME`). Os códigos iniciados por `*` são parâmetros de mão de obra.
+
+## Quantidades
+
+| Campo | Significado | Fórmula |
+|---|---|---|
+| A04 | Quantidade | digitado |
+| A05 | Nº de cores | digitado |
+| A06 | Quebra (%) | digitado |
+| LAMI | Lâmina | digitado |
+| A07 | Quantidade por folha | digitado |
+| A07A | Quantidade de pedaços | digitado |
+| **R4** | qtd. com quebra | `A04 × LAMI × (A06/100 + 1)` |
+| **A08** | Folhas impressas | `R4 / A07` (arredondado para inteiro) |
+| **A09** | Folhas inteiras | `INT(R4 / (A07 × A07A)) + 1` |
+
+Produtividade da máquina (P1…P4), fixa no programa, conforme a máquina (MB) e as folhas impressas (A08):
+
+| MB | A08 | P1 | P2 | P3 | P4 |
+|---|---|---|---|---|---|
+| 1 (mono) | até 3.000 | 2800 | 1000 | 800 | 750 |
+| 1 | 3.001–6.000 | 3000 | 1200 | 900 | 850 |
+| 1 | 6.001–10.000 | 3100 | 1250 | 930 | 870 |
+| 1 | 10.001–20.000 | 3300 | 1350 | 1000 | 930 |
+| 1 | acima de 20.000 | 3500 | 1420 | 1080 | 1000 |
+| 2 (bi) | até 5.000 | 6000 | 1000 | 800 | 750 |
+| 2 | 5.001–10.000 | 7000 | 1200 | 900 | 850 |
+| 2 | 10.001–30.000 | 7500 | 1250 | 930 | 870 |
+| 2 | acima de 30.000 | 8000 | 1420 | 1080 | 1000 |
+
+## Itens de custo
+
+| Campo | Item | Fórmula |
+|---|---|---|
+| A13 | Papel | `preço(A10) × (A11A/100) × (A11B/100) × (A12/1000) × A09` (kg × R$/kg) |
+| A14, A15, A16, A18 | Arte final, composição, fotolito, montagem | digitados |
+| A17 | Contato | `A17A × A17B × A17C × preço(*21)` |
+| A35 | Corte guilhotina | `A04 × (A06/100+1) × preço(*05)` |
+| A19 | Copiagem | mono: `A05 × LAMI × preço(*01)`; bi: `A05 × LAMI × preço(*01B) × ⌈A08/30000⌉` |
+| A20 | Impressão | mono: `(preço(*02) × A08/P1 + preço(*16)) × A05 × LAMI`; bi: `(preço(*02B) × A08/P1 + preço(*16B)) × ⌈A05×LAMI/2 + 0,5⌉` |
+| A22…A32B | Tintas (8 linhas) | `R × %/100 × preço(tinta)`, com `R = A11A × A11B / 10000 × A09 / 450` |
+| A33 | Plástico (PV = 1 ou 3) | `FC1 × FC2 / 10000 × A08 × preço m²(plástico)` |
+| A34 | Verniz (PV = 2 ou 3) | `unit = A11A × A11B / 10000 / A07A × preço m²(verniz)`, mínimo = preço mínimo; `A34 = unit × A08 / 1000` |
+| A40A | Colagem | 2 = Manual: `A04 × (A06/100+1) × preço(*08)`; 3 = Automática: idem com `*08A` |
+| A36 | Chapa corte vinco | digitado |
+| A37A | Corte vinco | `preço(*06) × A08/P3 + preço(*17)` |
+| A38A | Relevo | `preço(*07) × A08/P4 + preço(*18)` |
+| A39 | Clichê | digitado |
+| A41A | Dobragem | `A04 × (A06/100+1) × preço(*09)` |
+| A42A | Empacotamento | `A04 × (A06/100+1) × preço(código do pacote)` |
+| A43 | Carreto | `preço(*12)` |
+| A44 | Clichê do hot stamping | digitado |
+| A46A | Hot stamping, matéria-prima | `A04 / (6000 / Σ formatos) × preço(*13 nacional / *15 importado)` |
+| A47 | Hot stamping, mão de obra | `A08 / P2 × vezes × preço(*14) + preço(*19)` |
+| GOFR1 | Gofragem | `A08 × preço(*GF) / 1000`. **Não entra no custo total**, igual ao sistema original. |
+
+## Totais
+
+```
+A49 Custo total     = soma de A13 A14 A15 A16 A17 A18 A19 A20, tintas, A33 A34 A35 A36
+                      A37A A38A A39 A40A A41A A42A A43 A44 A46A A47
+A48 Fator           = fator do mark-up do orçamento
+A51 Total de venda  = A49 × A48
+A50 Preço unitário  = A51 / A04
+```
+
+## Mark-up ("fator sobre preço de venda", TABORC)
+
+```
+Desp. financeira % = (média dos prazos de pagamento informados) × (desp. financeira p/ 30 dias %) / 30
+Total %            = ICMS + COFINS + PIS + Comissão (4 linhas) + desp. financeira + lucro
+Fator              = 100 / (100 − Total %)       (arredondado a 2 casas)
+```
+
+Cada orçamento tem o seu mark-up. Quando ainda não tem, ele é criado a partir do **Mark-up padrão** (antigo `TABFIX.DBF`).
+Para cliente de fora de SP aparece o aviso para verificar o ICMS do estado, e um ICMS zerado não é aceito.
+Alterar os percentuais exige a senha (antigo `TABELA.DBF`, campo `T_AC1`).
+
+## Arredondamentos
+
+Os valores são arredondados como o FoxPro faz ao gravar no campo: A08/A09 inteiros, valores em R$ com 2 casas, preço unitário com 4 casas, fator com 2 casas.
+Isso importa porque o cálculo seguinte usa o valor já arredondado (por exemplo, a impressão usa A08 inteiro).
+
+## Diferenças conhecidas do sistema antigo
+
+No sistema antigo, a tela e o botão **Ajuste** calculavam algumas coisas de jeitos diferentes. O aplicativo novo segue o que está gravado nos orçamentos reais:
+
+* **Impressão bicolor.** O Ajuste usa `⌈cores/2 + 0,5⌉` passadas e a tela usava `⌈cores/2⌉`. Os orçamentos gravados seguem o Ajuste.
+* **Corte vinco, relevo e empacotamento.** O custo segue o indicador S/N gravado (A37, A38, A42).
+* **Corte guilhotina.** É recalculado sempre que a quantidade muda. O Recálculo antigo mantinha o valor do orçamento de origem.
+
+Na conferência com os 60 orçamentos mais recentes, 55 deram resultado **idêntico em todos os campos**. Os 5 restantes têm valores que foram calculados pela tela antiga com regras diferentes das do Ajuste, como descrito acima.
+Para repetir a conferência: `node test/verifica.js "C:\caminho\do\sistema\antigo" 60`.
