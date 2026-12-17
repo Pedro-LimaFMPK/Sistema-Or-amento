@@ -1,6 +1,7 @@
 import './styles.css';
 import { sb, configurado, definirUsuario, tipoLink } from './api.js';
 import { iniciar, toast } from './app.js';
+import { iniciarUsuarios } from './usuarios.js';
 
 const $ = (s) => document.querySelector(s);
 let iniciado = false;
@@ -24,19 +25,19 @@ function mostrarDefinirSenha(sessao) {
 }
 
 async function entrarNoSistema(sessao) {
-  const email = sessao.user.email || '';
-  // Confere se o e-mail está na lista de usuários autorizados (tabela public.usuarios).
-  const { data, error } = await sb.from('usuarios').select('email').limit(1);
-  if (error || !data || !data.length) {
+  const email = (sessao.user.email || '').toLowerCase();
+  // Confere se o e-mail está na lista de usuários autorizados e ativos (tabela public.usuarios).
+  const { data, error } = await sb.from('usuarios').select('email, nome, admin, ativo').eq('email', email).maybeSingle();
+  if (error || !data || !data.ativo) {
     await sb.auth.signOut();
     mostrarLogin(error ? 'Erro ao conferir acesso: ' + error.message : `O usuário ${email} não tem acesso a este sistema. Fale com o administrador.`);
     return;
   }
   definirUsuario(email);
-  $('#usuario-email').textContent = email;
   $('#tela-login').hidden = true;
   if (!iniciado) {
     iniciado = true;
+    iniciarUsuarios({ email, nome: data.nome || sessao.user.user_metadata?.nome || '', admin: data.admin });
     try { await iniciar(); } catch (e) { toast('Erro ao iniciar: ' + e.message, true); }
   }
 }
@@ -77,10 +78,6 @@ async function começar() {
     $('#senha-nova').value = $('#senha-repete').value = '';
     const { data: s } = await sb.auth.getSession();
     await entrarNoSistema(s.session || { user: data.user });
-  });
-  $('#bt-sair').addEventListener('click', async () => {
-    await sb.auth.signOut();
-    location.reload();
   });
   sb.auth.onAuthStateChange((evento, sessao) => {
     if (evento === 'PASSWORD_RECOVERY' && sessao) mostrarDefinirSenha(sessao);

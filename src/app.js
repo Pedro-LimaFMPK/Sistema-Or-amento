@@ -538,7 +538,9 @@ function ligarConfig() {
 // ======================================================================
 // Navegação entre páginas e inicialização
 // ======================================================================
-async function irPagina(p) {
+const aoAbrir = {};
+export const registrarPagina = (p, fn) => (aoAbrir[p] = fn);
+export async function irPagina(p) {
   if (p !== 'orcamento' && $('#pag-orcamento').classList.contains('ativa') && sujo && !(await podeSair())) return;
   if (p !== 'orcamento' && sujo) { sujo = false; if (orc) orc = await api.orc.obter(String(orc.A02).trim()); }
   $$('.nav button').forEach((b) => b.classList.toggle('ativo', b.dataset.pag === p));
@@ -549,6 +551,7 @@ async function irPagina(p) {
   if (p === 'markuppadrao') abrirMarkupPadrao();
   if (p === 'config') abrirConfig();
   if (p === 'orcamento') renderOrc();
+  if (aoAbrir[p]) await aoAbrir[p]();
 }
 
 export async function iniciar() {

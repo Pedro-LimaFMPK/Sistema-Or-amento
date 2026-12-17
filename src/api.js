@@ -196,3 +196,23 @@ export const api = {
     versao: async () => __VERSAO__,
   },
 };
+
+// ---------- Usuários (função do servidor em /api/usuarios) ----------
+export async function servUsuarios(acao, dados = {}) {
+  const { data } = await sb.auth.getSession();
+  const token = data.session && data.session.access_token;
+  if (!token) throw new Error('Sessão expirada. Faça login novamente.');
+  let r;
+  try {
+    r = await fetch('/api/usuarios', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify({ ...dados, acao }),
+    });
+  } catch {
+    throw new Error('Sem conexão com o servidor.');
+  }
+  const j = await r.json().catch(() => ({ ok: false, erro: 'Resposta inválida do servidor (' + r.status + ').' }));
+  if (!j.ok) throw new Error(j.erro || 'Erro ' + r.status);
+  return j.dados;
+}
