@@ -5,6 +5,8 @@ import { lerDBF } from './dbf.js';
 const SB_URL = import.meta.env.VITE_SUPABASE_URL;
 const CHAVE = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
 
+// Tipo do link de e-mail (convite ou troca de senha), lido antes do Supabase limpar o endereço.
+export const tipoLink = new URLSearchParams(location.hash.slice(1)).get('type') || '';
 export const configurado = Boolean(SB_URL && CHAVE);
 export const sb = configurado ? createClient(SB_URL, CHAVE) : null;
 

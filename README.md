@@ -15,8 +15,9 @@ Funciona em qualquer navegador e os dados ficam num só lugar para todos os usu�
 1. Crie o projeto no Supabase.
 2. Abra **SQL Editor → New query**, cole todo o arquivo [`supabase/migrations/0001_inicial.sql`](supabase/migrations/0001_inicial.sql) e clique em **Run**.
 3. Em **Authentication → Sign In / Providers**, desligue **Allow new users to sign up**. Assim ninguém cria conta sozinho.
-4. Crie os usuários em **Authentication → Users → Add user → Create new user**, com e-mail e senha.
-   Marque *Auto Confirm User*.
+4. Convide os usuários em **Authentication → Users → Add user → Send invitation**.
+   A pessoa recebe um e-mail, clica no link e cria a própria senha no site.
+   Se esquecer a senha, ela mesma usa **Esqueci minha senha** na tela de entrada.
 5. Libere esses e-mails no sistema. No SQL Editor:
    ```sql
    insert into public.usuarios (email, nome) values
@@ -44,6 +45,9 @@ Na pasta do programa antigo, selecione:
 
 Os arquivos são lidos no próprio navegador e enviados ao Supabase. São cerca de 22 mil orçamentos, o que leva alguns minutos.
 A importação **substitui** os dados que já estão no sistema.
+
+O administrador também pode importar por linha de comando, com a chave secreta do Supabase (que nunca vai para o site):
+`SUPABASE_URL=... SUPABASE_SECRET_KEY=... node scripts/importar-dbf.mjs C:\custo`
 
 ## Desenvolvimento
 

@@ -353,7 +353,17 @@
       <label>E-mail<input id="login-email" type="email" autocomplete="username" required></label>
       <label>Senha<input id="login-senha" type="password" autocomplete="current-password" required></label>
       <button type="submit" class="primario" id="bt-entrar">Entrar</button>
+      <button type="button" class="link" id="bt-esqueci">Esqueci minha senha</button>
       <p id="login-msg" class="login-msg"></p>
+    </form>
+    <form id="form-senha" class="caixa-login" hidden>
+      <img src="/logo.bmp" alt="">
+      <h1>Defina sua senha</h1>
+      <p class="dica" id="senha-email"></p>
+      <label>Nova senha<input id="senha-nova" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Repita a senha<input id="senha-repete" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button type="submit" class="primario" id="bt-gravar-senha">Salvar senha e entrar</button>
+      <p id="senha-msg" class="login-msg"></p>
     </form>
   </div>
 

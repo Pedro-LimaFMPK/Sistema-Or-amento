@@ -68,6 +68,7 @@ begin
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon', t);
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);
+    execute format('grant all on public.%I to service_role', t);
     execute format('drop policy if exists acesso_autorizado on public.%I', t);
     execute format(
       'create policy acesso_autorizado on public.%I for all to authenticated using (public.autorizado()) with check (public.autorizado())', t);
@@ -77,6 +78,7 @@ end $$;
 alter table public.usuarios enable row level security;
 revoke all on public.usuarios from anon;
 grant select on public.usuarios to authenticated;
+grant all on public.usuarios to service_role;
 drop policy if exists ve_a_si_mesmo on public.usuarios;
 create policy ve_a_si_mesmo on public.usuarios for select to authenticated
   using (lower(email) = lower(coalesce(auth.jwt() ->> 'email', '')));
