@@ -1,0 +1,3055 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("reguiap") .OR. UPPER(FX20("REGUIAP")) == "REGUIAP.PJX" .OR. UPPER(FX20("REGUIAP")) == "REGUIAP.SCX" .OR. UPPER(FX20("REGUIAP")) == "REGUIAP.MNX" .OR. UPPER(FX20("REGUIAP")) == "REGUIAP.PRG" .OR. UPPER(FX20("REGUIAP")) == "REGUIAP.FRX" .OR. UPPER(FX20("REGUIAP")) == "REGUIAP.QPR"
+  DEFINE k2c REGUIAP k05 0.00 , 0.00 ke0 35.08 , 122.60 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 255 , 255 kcc kcb k27 "Guia de Produção" kca SAY k12 FX16("\BMP\PRINT.ICO", "ICO", "Where is print?") ke1
+  RELEASE k2c REGUIAP kca
+ENDIF
+IF WVISIBLE("reguiap")
+  ACTIVATE k2c kdc REGUIAP
+ELSE
+  ACTIVATE k2c kdb REGUIAP
+ENDIF
+@ 4.00 , 1.80 k0d k42 , , , 255 , 255 , 255 TO 15.77 , 120.60 k44 1 k43 2 , 8
+@ 0.77 , 35.20 k0d k42 , , , 255 , 255 , 0 TO 3.08 , 87.20 k41 "16" k44 1 k43 1 , 8
+@ 16.31 , 36.80 k0d k42 , , , 0 , 255 , 255 TO 19.46 , 85.40 k41 "16" k44 1 k43 2 , 8
+@ 5.23 , 8.40 k0d k42 0 , 0 , 255 , , , , SAY "Guia de Produção Nº :" k40 "Arial" , 10 k41 "BT"
+@ 1.23 , 37.20 k0d k42 0 , 0 , 255 , , , , SAY "Remissão da Guia de Produção" k40 "Arial" , 12 k41 "BT"
+@ 10.23 , 9.60 k0d k42 0 , 0 , 128 , , , , SAY "Quantidade à Produzir :" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 11.85 , 10.00 k0d k42 0 , 0 , 128 , , , , SAY "Preço R$ (negociado) :" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 13.46 , 6.60 k0d k42 0 , 0 , 128 , , , , SAY "Cond.Pagto. (negociado) :" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 20.00 , 1.80 k0d k42 , , , 255 , 255 , 255 TO 34.38 , 120.60 k44 1 k43 2 , 8
+@ 23.92 , 2.00 TO 23.92 , 120.40 k41 "1" k43 2 , 8
+@ 22.54 , 18.80 k0d k42 0 , 0 , 128 , , , , SAY "Data de Entrega" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 22.54 , 5.60 k0d k42 0 , 0 , 128 , , , , SAY "Nº" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 22.54 , 55.00 k0d k42 0 , 0 , 128 , , , , SAY "Quantidade" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 22.54 , 92.20 k0d k42 0 , 0 , 128 , , , , SAY "Nota Fiscal Nº" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 22.08 , 1.80 TO 22.08 , 120.20 k41 "1" k43 2 , 8
+@ 20.54 , 3.80 k0d k42 0 , 0 , 128 , , , , SAY "Total à Fabricar :" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 22.08 , 11.40 TO 34.23 , 11.40 k43 2 , 8
+@ 22.08 , 44.20 TO 34.23 , 44.20 k43 2 , 8
+@ 22.08 , 78.00 TO 34.23 , 78.00 k43 2 , 8
+@ 24.38 , 5.40 k0d k42 0 , 0 , 128 , , , , SAY "01" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 26.08 , 5.40 k0d k42 0 , 0 , 128 , , , , SAY "02" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 27.85 , 5.40 k0d k42 0 , 0 , 128 , , , , SAY "03" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 29.54 , 5.40 k0d k42 0 , 0 , 128 , , , , SAY "04" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 31.23 , 5.40 k0d k42 0 , 0 , 128 , , , , SAY "05" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 32.92 , 5.40 k0d k42 0 , 0 , 128 , , , , SAY "06" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 25.77 , 2.20 TO 25.77 , 120.40 k41 "1" k43 1 , 8
+@ 27.46 , 2.20 TO 27.46 , 120.40 k41 "1" k43 1 , 8
+@ 29.15 , 2.00 TO 29.15 , 120.20 k41 "1" k43 1 , 8
+@ 30.85 , 2.00 TO 30.85 , 120.20 k41 "1" k43 1 , 8
+@ 32.54 , 2.00 TO 32.54 , 120.20 k41 "1" k43 1 , 8
+@ 20.54 , 46.40 k0d k42 0 , 0 , 128 , , , , SAY "Fabricado :" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 20.54 , 80.20 k0d k42 0 , 0 , 128 , , , , SAY "Saldo à Fabricar :" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 19.92 , 44.20 TO 22.15 , 44.20 k43 2 , 8
+@ 20.00 , 78.00 TO 22.23 , 78.00 k43 2 , 8
+@ 7.08 , 27.00 k0d k42 0 , 0 , 128 , , , , SAY "Cliente :" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 8.61 , 26.00 k0d k42 0 , 0 , 128 , , , , SAY "Produto :" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 5.15 , 88.20 k0d k42 0 , 0 , 128 , , , , SAY "Orçamento Nº :" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 5.23 , 37.60 k0d , k42 , , , 255 , 255 , 255 GET M1 k0e " " k40 "Arial" , 10 k41 "B" ke0 1.000 , 8.333 GETS "@K XXXXX" k2a <MARK> ; F:_2770LOCZC
+@ 7.08 , 37.40 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY GUIAPRO.CLI k40 "MS Sans Serif" , 8 ke0 1.000 , 77.400
+@ 10.23 , 37.40 k0d , k42 0 , 0 , 128 , 255 , 255 , 255 GET GUIAPRO.A04 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 12.000 GETS "@K 9999999" k2a <MARK> ; F:_2770LOD4C
+@ 11.85 , 37.40 k0d , k42 0 , 0 , 128 , 255 , 255 , 255 GET GUIAPRO.NA52 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 16.000 GETS "@K"
+@ 13.46 , 37.40 k0d , k42 0 , 0 , 128 , 255 , 255 , 255 GET GUIAPRO.COND1 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 3.600 GETS "@K"
+@ 13.46 , 43.80 k0d , k42 0 , 0 , 128 , 255 , 255 , 255 GET GUIAPRO.COND2 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 3.600 GETS "@K"
+@ 13.46 , 50.20 k0d , k42 0 , 0 , 128 , 255 , 255 , 255 GET GUIAPRO.COND3 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 3.600 GETS "@K"
+@ 13.46 , 56.60 k0d , k42 0 , 0 , 128 , 255 , 255 , 255 GET GUIAPRO.COND4 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 3.600 GETS "@K"
+@ 20.54 , 25.00 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY ENTREGAS.TOTAL k40 "MS Sans Serif" , 8 ke0 1.000 , 16.000 GETS "99,999,999"
+@ 24.38 , 22.20 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.DT1 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K 99/99/99"
+@ 24.38 , 55.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.QT1 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODF4
+@ 24.38 , 94.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.NF1 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODFF
+@ 26.15 , 22.20 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.DT2 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K 99/99/99"
+@ 26.15 , 55.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.QT2 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODFR
+@ 26.15 , 94.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.NF2 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODG1
+@ 27.85 , 22.20 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.DT3 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K 99/99/99"
+@ 27.85 , 55.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.QT3 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODGD
+@ 27.85 , 94.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.NF3 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODGO
+@ 29.54 , 22.20 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.DT4 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K 99/99/99"
+@ 29.54 , 55.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.QT4 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODH1
+@ 29.54 , 94.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.NF4 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODHC
+@ 31.23 , 22.20 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.DT5 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K 99/99/99"
+@ 31.23 , 55.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.QT5 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODHN
+@ 31.23 , 94.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.NF5 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODHX
+@ 32.85 , 22.20 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.DT6 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K 99/99/99"
+@ 32.85 , 55.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.QT6 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODL2
+@ 32.85 , 94.80 k0d , k42 0 , 0 , 0 , 255 , 255 , 255 GET ENTREGAS.NF6 k0e " " k40 "MS Sans Serif" , 8 ke0 1.000 , 11.000 GETS "@K" k2a <MARK> ; F:_2770LODMC
+@ 20.54 , 60.40 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY ENTREGAS.QT1 + ENTREGAS.QT2 + ENTREGAS.QT3 + ENTREGAS.QT4 + ENTREGAS.QT5 + ENTREGAS.QT6 k40 "MS Sans Serif" , 8 ke0 1.000 , 15.400 GETS "99,999,999"
+@ 20.54 , 101.80 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY ENTREGAS.TOTAL - (ENTREGAS.QT1 + ENTREGAS.QT2 + ENTREGAS.QT3 + ENTREGAS.QT4 + ENTREGAS.QT5 + ENTREGAS.QT6) k40 "MS Sans Serif" , 8 ke0 1.000 , 16.000 GETS "99,999,999"
+@ 8.61 , 37.40 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY GUIAPRO.A03 k40 "MS Sans Serif" , 8 ke0 1.000 , 77.400
+@ 5.15 , 106.60 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY GUIAPRO.NF k40 "MS Sans Serif" , 8 ke0 1.000 , 8.600
+@ 16.92 , 39.00 GET Y k0e 1 k40 "MS Sans Serif" , 10 k41 "B" ke0 1.563 , 9.375 , 0.500 GETS "@*HN \<Imprimir" k2a <MARK> ; F:_2770LODMS
+@ 16.92 , 56.60 GET YV k0e 1 k40 "MS Sans Serif" , 10 k41 "B" ke0 1.563 , 8.625 , 0.500 GETS "@*HN \<Visor" k2a <MARK> ; F:_2770LOEDF
+@ 16.92 , 73.00 GET T k0e 1 k40 "MS Sans Serif" , 10 k41 "B" ke0 1.563 , 6.375 , 0.500 GETS "@*HN \<Sair" k2a <MARK> ; F:_2770LOES1
+IF !WVISIBLE("reguiap")
+  ACTIVATE k2c REGUIAP
+ENDIF
+READ kcb kd7 <MARK> ; F:_2770LOESC kdf <MARK> ; F:_2770LOESB
+RELEASE k2c REGUIAP
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LOCZC   && @2172
+PICMS = 0.00
+MICMS = SPACE(10)
+STORE SPACE(2) TO XOBS1 , XOBS2 , XOBS3 , XOBS4 , XOBS5 , XOBS6 , XOBS7 , XOBS8 , XOBS9 , XOBS10
+MFOTOL = SPACE(2)
+MCODF = SPACE(2)
+MDESCF = SPACE(2)
+MNFACAS = SPACE(2)
+MFFORM1 = SPACE(2)
+MFFORM2 = SPACE(2)
+MFLARG = 0
+MFALT = 0
+MFPROF = 0
+MCOND1 = SPACE(3)
+MCOND2 = SPACE(3)
+MCOND3 = SPACE(3)
+MCOND4 = SPACE(3)
+MNCOND1 = SPACE(3)
+MNCOND2 = SPACE(3)
+MNCOND3 = SPACE(3)
+MNCOND4 = SPACE(3)
+SELECT 9
+SET TO TO "Orc"
+MAPV = SPACE(40)
+MAPV1 = SPACE(40)
+CH1 = Faf(M1)
+IF !EMPTY(M1)
+  SELECT 9
+  IF VAL(M1) <> 0
+    A = VAL(M1) + 100000
+    B = STR(A, 6)
+    C = SUBSTR(B, 2, 5)
+  ELSE
+    C = M1
+  ENDIF
+  M1 = C
+  SHOW GETS
+  CH1 = C
+  SEEK CH1
+  IF EOF()
+    WAIT k2c kdb 1 "Não Existe"
+    DO "bclir.prg"
+    M1 = A02
+    ked k21 = 1
+    SHOW GETS
+  ELSE
+    MDTE = DTOC(DATE())
+    REPLACE ADT WITH MDTE
+    SELECT 9
+    SHOW GETS
+    MCH = SUBSTR(NF, 1, 5)
+    MENTREGA = ENTREGA
+    MA04 = A04
+    MGUIA = A02
+    MNA52 = NA52
+    MCLI = CLI
+    MTOTAL = TOTAL
+    SELECT 36
+    USE
+    USE "entregas" GET "entregas"
+    SET TO TO "Orc"
+    SEEK MCH
+    IF EOF()
+      CMD06 k08
+    ENDIF
+    REPLACE ORC WITH MCH
+    REPLACE CLIENTE WITH MCLI
+    REPLACE VLUNIT WITH MNA52
+    DESVIO = "s"
+    IF DESVIO <> "s"
+      VX = " "
+      IF VAL(GUIA1) = VAL(MGUIA)
+        REPLACE DT1 WITH MENTREGA
+        REPLACE QT1 WITH MA04
+        REPLACE GUIA1 WITH MGUIA
+        VX = "s"
+      ENDIF
+      IF VX <> "s"
+        IF VAL(GUIA2) = VAL(MGUIA)
+          REPLACE DT2 WITH MENTREGA
+          REPLACE QT2 WITH MA04
+          REPLACE GUIA2 WITH MGUIA
+          VX = "s"
+        ENDIF
+      ENDIF
+      IF VX <> "s"
+        IF VAL(GUIA3) = VAL(MGUIA)
+          REPLACE DT3 WITH MENTREGA
+          REPLACE QT3 WITH MA04
+          REPLACE GUIA3 WITH MGUIA
+          VX = "s"
+        ENDIF
+      ENDIF
+      IF VX <> "s"
+        IF VAL(GUIA4) = VAL(MGUIA)
+          REPLACE DT4 WITH MENTREGA
+          REPLACE QT4 WITH MA04
+          REPLACE GUIA4 WITH MGUIA
+          VX = "s"
+        ENDIF
+      ENDIF
+      IF VX <> "s"
+        IF VAL(GUIA5) = VAL(MGUIA)
+          REPLACE DT5 WITH MENTREGA
+          REPLACE QT5 WITH MA04
+          REPLACE GUIA5 WITH MGUIA
+          VX = "s"
+        ENDIF
+      ENDIF
+      IF VX <> "s"
+        IF VAL(GUIA6) = VAL(MGUIA)
+          REPLACE DT6 WITH MENTREGA
+          REPLACE QT6 WITH MA04
+          REPLACE GUIA6 WITH MGUIA
+          VX = "s"
+        ENDIF
+      ENDIF
+    ENDIF
+    REPLACE VLTOTAL WITH TOTAL * VLUNIT
+    REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+    IF !EMPTY(NF1)
+      REPLACE SALDO WITH TOTAL - QT1
+    ENDIF
+    IF !EMPTY(NF2)
+      REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+    ENDIF
+    IF !EMPTY(NF3)
+      REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+    ENDIF
+    IF !EMPTY(NF4)
+      REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+    ENDIF
+    IF !EMPTY(NF5)
+      REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+    ENDIF
+    IF !EMPTY(NF6)
+      REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+    ENDIF
+    REPLACE VLSALDO WITH SALDO * VLUNIT
+    SHOW GETS
+    SELECT 36
+    SHOW GETS
+    SELECT 9
+    SHOW GETS
+    SELECT 9
+    FOL = A09
+    FR1 = A11A / 100
+    FR2 = A11B / 100
+    GR1 = A12 / 1000
+    XPESO = FOL * ((FR1 * FR2) * GR1)
+    MPESO = STR(XPESO, 8, 1)
+    SELECT 9
+    IF !EOF()
+      XCH1 = Faf(NF)
+      SELECT 46
+      SET TO TO "nrorc"
+      &&MACRO: f i n d   & x c h 1
+      IF !EOF()
+        PICMS = 0.00
+        MICMS = SPACE(10)
+        IF SUBSTR(DESC1, 1, 4) = "ICMS"
+          IF PRIPORC1 <> 0.00
+            MICMS = "ICMS % :"
+            PICMS = PRIPORC1
+          ENDIF
+        ENDIF
+        IF SUBSTR(DESC2, 1, 4) = "ICMS"
+          IF PRIPORC2 <> 0.00
+            MICMS = "ICMS % :"
+            PICMS = PRIPORC2
+          ENDIF
+        ENDIF
+        IF SUBSTR(DESC3, 1, 4) = "ICMS"
+          IF PRIPORC3 <> 0.00
+            MICMS = "ICMS % :"
+            PICMS = PRIPORC3
+          ENDIF
+        ENDIF
+        IF SUBSTR(DESC4, 1, 4) = "ICMS"
+          IF PRIPORC4 <> 0.00
+            MICMS = "ICMS % :"
+            PICMS = PRIPORC4
+          ENDIF
+        ENDIF
+      ENDIF
+      SELECT 9
+      A = CONDPAG1 + 1000
+      B = STR(A, 4)
+      C = SUBSTR(B, 2, 3)
+      MCOND1 = C
+      A = CONDPAG2 + 1000
+      B = STR(A, 4)
+      C = SUBSTR(B, 2, 3)
+      MCOND2 = C
+      A = CONDPAG3 + 1000
+      B = STR(A, 4)
+      C = SUBSTR(B, 2, 3)
+      MCOND3 = C
+      A = CONDPAG4 + 1000
+      B = STR(A, 4)
+      C = SUBSTR(B, 2, 3)
+      MCOND4 = C
+      A = COND1 + 1000
+      B = STR(A, 4)
+      C = SUBSTR(B, 2, 3)
+      MNCOND1 = C
+      A = COND2 + 1000
+      B = STR(A, 4)
+      C = SUBSTR(B, 2, 3)
+      MNCOND2 = C
+      A = COND3 + 1000
+      B = STR(A, 4)
+      C = SUBSTR(B, 2, 3)
+      MNCOND3 = C
+      A = COND4 + 1000
+      B = STR(A, 4)
+      C = SUBSTR(B, 2, 3)
+      MNCOND4 = C
+    ENDIF
+    SELECT 9
+    MCDF = A03A
+    SELECT 7
+    USE "\custo\fictec" GET "\custo\fictec"
+    SET TO TO "cod"
+    SEEK MCDF
+    IF !EOF()
+      MFOTOL = FOTOL
+      MCODF = CODF
+      MDESCF = DESCF
+      MNFACAS = NFACAS
+      MFFORM1 = FFORM1
+      MFFORM2 = FFORM2
+      MFLARG = FLARG
+      MFALT = FALT
+      MFPROF = FPROF
+      XOBS1 = OBS1
+      XOBS2 = OBS2
+      XOBS3 = OBS3
+      XOBS4 = OBS4
+      XOBS5 = OBS5
+      XOBS6 = OBS6
+      XOBS7 = OBS7
+      XOBS8 = OBS8
+      XOBS9 = OBS9
+      XOBS10 = OBS10
+      SELECT 9
+      SHOW GETS
+      MCH = SUBSTR(NF, 1, 5)
+      MENTREGA = ENTREGA
+      MA04 = A04
+      MGUIA = A02
+      MNA52 = NA52
+      MCLI = CLI
+      MTOTAL = TOTAL
+      SELECT 36
+      USE
+      USE "entregas" GET "entregas"
+      SET TO TO "Orc"
+      SEEK MCH
+      IF EOF()
+        CMD06 k08
+      ENDIF
+      REPLACE ORC WITH MCH
+      REPLACE CLIENTE WITH MCLI
+      REPLACE VLUNIT WITH MNA52
+      DESVIO = "s"
+      IF DESVIO <> "s"
+        VX = " "
+        IF VAL(GUIA1) = VAL(MGUIA)
+          REPLACE DT1 WITH MENTREGA
+          REPLACE QT1 WITH MA04
+          REPLACE GUIA1 WITH MGUIA
+          VX = "s"
+        ENDIF
+        IF VX <> "s"
+          IF VAL(GUIA2) = VAL(MGUIA)
+            REPLACE DT2 WITH MENTREGA
+            REPLACE QT2 WITH MA04
+            REPLACE GUIA2 WITH MGUIA
+            VX = "s"
+          ENDIF
+        ENDIF
+        IF VX <> "s"
+          IF VAL(GUIA3) = VAL(MGUIA)
+            REPLACE DT3 WITH MENTREGA
+            REPLACE QT3 WITH MA04
+            REPLACE GUIA3 WITH MGUIA
+            VX = "s"
+          ENDIF
+        ENDIF
+        IF VX <> "s"
+          IF VAL(GUIA4) = VAL(MGUIA)
+            REPLACE DT4 WITH MENTREGA
+            REPLACE QT4 WITH MA04
+            REPLACE GUIA4 WITH MGUIA
+            VX = "s"
+          ENDIF
+        ENDIF
+        IF VX <> "s"
+          IF VAL(GUIA5) = VAL(MGUIA)
+            REPLACE DT5 WITH MENTREGA
+            REPLACE QT5 WITH MA04
+            REPLACE GUIA5 WITH MGUIA
+            VX = "s"
+          ENDIF
+        ENDIF
+        IF VX <> "s"
+          IF VAL(GUIA6) = VAL(MGUIA)
+            REPLACE DT6 WITH MENTREGA
+            REPLACE QT6 WITH MA04
+            REPLACE GUIA6 WITH MGUIA
+            VX = "s"
+          ENDIF
+        ENDIF
+      ENDIF
+      REPLACE VLTOTAL WITH TOTAL * VLUNIT
+      REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+      IF !EMPTY(NF1)
+        REPLACE SALDO WITH TOTAL - QT1
+      ENDIF
+      IF !EMPTY(NF2)
+        REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+      ENDIF
+      IF !EMPTY(NF3)
+        REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+      ENDIF
+      IF !EMPTY(NF4)
+        REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+      ENDIF
+      IF !EMPTY(NF5)
+        REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+      ENDIF
+      IF !EMPTY(NF6)
+        REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+      ENDIF
+      REPLACE VLSALDO WITH SALDO * VLUNIT
+      SHOW GETS
+      SELECT 9
+      SHOW GETS
+    ELSE
+      STORE SPACE(2) TO XOBS1 , XOBS2 , XOBS3 , XOBS4 , XOBS5 , XOBS6 , XOBS7 , XOBS8 , XOBS9 , XOBS10
+      MFOTOL = SPACE(2)
+      MCODF = SPACE(2)
+      MDESCF = SPACE(2)
+      MNFACAS = SPACE(2)
+      MFFORM1 = SPACE(2)
+      MFFORM2 = SPACE(2)
+      MFLARG = 0
+      MFALT = 0
+      MFPROF = 0
+    ENDIF
+    SELECT 9
+    IF Faf(APV) = "P"
+      SELECT 9
+      CH = TIPO
+      SELECT 6
+      SET TO TO "Cod"
+      SEEK CH
+      IF !EOF()
+        MAPV = "Plástico : " + Faf(DESC)
+      ENDIF
+    ENDIF
+    SELECT 9
+    IF Faf(APV) = "V"
+      SELECT 9
+      CH = TIPO1
+      SELECT 5
+      SET TO TO "Cod"
+      SEEK CH
+      IF !EOF()
+        MAPV1 = "Verniz : " + Faf(DESC)
+      ENDIF
+    ENDIF
+    SELECT 9
+    REPLACE CONDPAG1 WITH VAL(MCOND1)
+    REPLACE CONDPAG2 WITH VAL(MCOND2)
+    REPLACE CONDPAG3 WITH VAL(MCOND3)
+    REPLACE CONDPAG4 WITH VAL(MCOND4)
+    REPLACE COND1 WITH VAL(MNCOND1)
+    REPLACE COND2 WITH VAL(MNCOND2)
+    REPLACE COND3 WITH VAL(MNCOND3)
+    REPLACE COND4 WITH VAL(MNCOND4)
+    IF Faf(APV) = "*"
+      SELECT 9
+      CH = TIPO
+      SELECT 6
+      SET TO TO "Cod"
+      SEEK CH
+      IF !EOF()
+        MAPV = "Plástico : " + Faf(DESC)
+      ENDIF
+      SELECT 9
+      CH = TIPO1
+      SELECT 5
+      SET TO TO "Cod"
+      SEEK CH
+      IF !EOF()
+        MAPV1 = MAPV + "   Verniz : " + Faf(DESC)
+      ENDIF
+    ENDIF
+    SELECT 9
+  ENDIF
+  SELECT 9
+  SHOW GETS
+  MCH = SUBSTR(NF, 1, 5)
+  MENTREGA = ENTREGA
+  MA04 = A04
+  MGUIA = A02
+  MNA52 = NA52
+  MCLI = CLI
+  MTOTAL = TOTAL
+  SELECT 36
+  USE
+  USE "entregas" GET "entregas"
+  SET TO TO "Orc"
+  SEEK MCH
+  IF EOF()
+    CMD06 k08
+  ENDIF
+  REPLACE ORC WITH MCH
+  REPLACE CLIENTE WITH MCLI
+  REPLACE VLUNIT WITH MNA52
+  DESVIO = "s"
+  IF DESVIO <> "s"
+    VX = " "
+    IF VAL(GUIA1) = VAL(MGUIA)
+      REPLACE DT1 WITH MENTREGA
+      REPLACE QT1 WITH MA04
+      REPLACE GUIA1 WITH MGUIA
+      VX = "s"
+    ENDIF
+    IF VX <> "s"
+      IF VAL(GUIA2) = VAL(MGUIA)
+        REPLACE DT2 WITH MENTREGA
+        REPLACE QT2 WITH MA04
+        REPLACE GUIA2 WITH MGUIA
+        VX = "s"
+      ENDIF
+    ENDIF
+    IF VX <> "s"
+      IF VAL(GUIA3) = VAL(MGUIA)
+        REPLACE DT3 WITH MENTREGA
+        REPLACE QT3 WITH MA04
+        REPLACE GUIA3 WITH MGUIA
+        VX = "s"
+      ENDIF
+    ENDIF
+    IF VX <> "s"
+      IF VAL(GUIA4) = VAL(MGUIA)
+        REPLACE DT4 WITH MENTREGA
+        REPLACE QT4 WITH MA04
+        REPLACE GUIA4 WITH MGUIA
+        VX = "s"
+      ENDIF
+    ENDIF
+    IF VX <> "s"
+      IF VAL(GUIA5) = VAL(MGUIA)
+        REPLACE DT5 WITH MENTREGA
+        REPLACE QT5 WITH MA04
+        REPLACE GUIA5 WITH MGUIA
+        VX = "s"
+      ENDIF
+    ENDIF
+    IF VX <> "s"
+      IF VAL(GUIA6) = VAL(MGUIA)
+        REPLACE DT6 WITH MENTREGA
+        REPLACE QT6 WITH MA04
+        REPLACE GUIA6 WITH MGUIA
+        VX = "s"
+      ENDIF
+    ENDIF
+  ENDIF
+  REPLACE VLTOTAL WITH TOTAL * VLUNIT
+  REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+  IF !EMPTY(NF1)
+    REPLACE SALDO WITH TOTAL - QT1
+  ENDIF
+  IF !EMPTY(NF2)
+    REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+  ENDIF
+  IF !EMPTY(NF3)
+    REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+  ENDIF
+  IF !EMPTY(NF4)
+    REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+  ENDIF
+  IF !EMPTY(NF5)
+    REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+  ENDIF
+  IF !EMPTY(NF6)
+    REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+  ENDIF
+  REPLACE VLSALDO WITH SALDO * VLUNIT
+  SHOW GETS
+  SELECT 9
+  SHOW GETS
+ELSE
+  CLEAR kd5
+  RETURN
+ENDIF
+M2 = M1
+SHOW GETS
+
+PROCEDURE _2770LOD4C   && @4178
+SELECT 9
+PUBLIC XA04 , XA02 , XCOD , P1 , P2 , P3 , P4 , P1 , P2 , P3 , P4
+STORE 0 TO P1 , P2 , P3 , P4
+STORE 0 TO P1 , P2 , P3 , P4
+XA04 = 0
+XA02 = A02
+GO k36
+XCOD = RIGHT(STR((VAL(A02) + 100001), 6), 5)
+GO k29
+SEEK XA02
+LPG = " "
+DO WHILE LPG <> "S" 8661
+  SELECT 9
+  IF EOF()
+    LPG = "S"
+    LOOP
+  ENDIF
+  IF A04 = 0
+    LPG = "S"
+    LOOP
+  ENDIF
+  SHOW GETS
+  SET , TO
+  LP0 = " "
+  DO WHILE LP0 <> "S" 434
+    SELECT 9
+    CLEAR GETS
+    IF EMPTY(A01)
+      LP0 = "S"
+      LOOP
+    ENDIF
+    CH = A01
+    SELECT 4
+    &&MACRO: F I N D   & C H
+    LP0 = "S"
+  ENDDO
+  SELECT 9
+  STORE 0 TO P1 , P2 , P3 , P4
+  STORE 0 TO P1 , P2 , P3 , P4
+  IF MB = 1
+    IF A08 < 3001
+      P1 = 2800
+      P2 = 1000
+      P3 = 800
+      P4 = 750
+    ENDIF
+    IF A08 < 6001 .AND. A08 > 3000
+      P1 = 3000
+      P2 = 1200
+      P3 = 900
+      P4 = 850
+    ENDIF
+    IF A08 < 10001 .AND. A08 > 6000
+      P1 = 3100
+      P2 = 1250
+      P3 = 930
+      P4 = 870
+    ENDIF
+    IF A08 < 20001 .AND. A08 > 10000
+      P1 = 3300
+      P2 = 1350
+      P3 = 1000
+      P4 = 930
+    ENDIF
+    IF A08 > 20000
+      P1 = 3500
+      P2 = 1420
+      P3 = 1080
+      P4 = 1000
+    ENDIF
+  ENDIF
+  IF MB = 2
+    IF A08 < 5001
+      P1 = 6000
+      P2 = 1000
+      P3 = 800
+      P4 = 750
+    ENDIF
+    IF A08 < 10001 .AND. A08 > 5000
+      P1 = 7000
+      P2 = 1200
+      P3 = 900
+      P4 = 850
+    ENDIF
+    IF A08 < 30001 .AND. A08 > 10000
+      P1 = 7500
+      P2 = 1250
+      P3 = 930
+      P4 = 870
+    ENDIF
+    IF A08 > 30000
+      P1 = 8000
+      P2 = 1420
+      P3 = 1080
+      P4 = 1000
+    ENDIF
+  ENDIF
+  P1 = P1
+  P2 = P2
+  P3 = P3
+  P4 = P4
+  R4 = A04 * ((A06 / 100) + 1)
+  D8 = A07 * A07A
+  IF !EMPTY(A07)
+    REPLACE A08 WITH R4 / A07
+  ELSE
+    REPLACE A08 WITH 0
+  ENDIF
+  IF !EMPTY(D8)
+    REPLACE A09 WITH INT(R4 / D8) + 1
+  ELSE
+    REPLACE A09 WITH 0
+  ENDIF
+  SELECT 9
+  MPAP = A10
+  MPCO = 0.00
+  MDES = " "
+  IF !EMPTY(A10)
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK MPAP
+    MPCO = PCOME
+    MDES = DESC
+  ENDIF
+  SELECT 9
+  FM1 = A11A / 100
+  FM2 = A11B / 100
+  GR = A12 / 1000
+  KG = ((FM1 * FM2) * GR) * A09
+  REPLACE PDS1 WITH MDES
+  SELECT 9
+  CLEAR GETS
+  CM = (A17B * A17C) * A17A
+  SELECT 2
+  CH = "*21"
+  &&MACRO: F I N D   & C H
+  MPCO = PCOME
+  SELECT 9
+  IF MB = 1
+    CH = "*01"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    CH = "*02"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = MPCO * (A08 / P1)
+    M20 = M20 * A05
+    CH = "*16"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = M20 + (MPCO * A05)
+    R = ((A11A * A11B) / 10000) * A09
+    R = R / 450
+  ELSE
+    CH = "*01B"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    XP5 = (A08 / 30000)
+    XP = XP5 - INT(XP5)
+    IF XP > 0
+      XP5 = INT(XP5) + 1
+    ELSE
+      XP5 = INT(XP5)
+    ENDIF
+    CH = "*02B"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = MPCO * (A08 / P1)
+    XX5 = A05 / 2
+    XX = XX5 - INT(XX5)
+    IF XX > 0
+      XX5 = INT(XX5) + 1
+    ELSE
+      XX5 = INT(XX5)
+    ENDIF
+    M20 = M20 * XX5
+    CH = "*16B"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = M20 + (MPCO * XX5)
+    R = ((A11A * A11B) / 10000) * A09
+    R = R / 450
+  ENDIF
+  R = ((A11A * A11B) / 10000) * A09
+  R = R / 450
+  LPG = " "
+  DO WHILE LPG <> "S" 5439
+    LP0 = " "
+    DO WHILE LP0 <> "S" 2973
+      SELECT 9
+      IF EMPTY(A21)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A21
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A21A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A21)
+      REPLACE A21A WITH 0.00 , A22 WITH 0.00 , A23 WITH " " , A23A WITH 0.00 , A24 WITH 0.00
+      REPLACE A25 WITH " " , A25A WITH 0.00 , A26 WITH 0.00
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 3530
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A23)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A23
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      MM1 = A23A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A23)
+      REPLACE A23 WITH " " , A23A WITH 0.00 , A24 WITH 0.00
+      REPLACE A25 WITH " " , A25A WITH 0.00 , A26 WITH 0.00
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 4056
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A25)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A25
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A25A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A25)
+      REPLACE A25 WITH " " , A25A WITH 0.00 , A26 WITH 0.00
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 4532
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A27)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A27
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A27A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A27)
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 4958
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A29)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A29
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A29A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A29)
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 5334
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A31)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A31
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A31A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A31)
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LPG = "S"
+  ENDDO
+  SET , TO
+  SELECT 9
+  CLEAR GETS
+  REPLACE A33 WITH 0 , A34 WITH 0
+  IF PV = 1
+    REPLACE APV WITH "P"
+  ENDIF
+  IF PV = 2
+    REPLACE APV WITH "V"
+  ENDIF
+  IF PV = 3
+    REPLACE APV WITH "*"
+  ENDIF
+  IF APV = "P"
+    SELECT 9
+    MCOD = TIPO
+    SELECT 6
+    MCH = MCOD
+    SEEK MCH
+    MPCO = 0.00
+    IF !EOF()
+      SELECT 6
+      MPCO = PCOM2
+    ENDIF
+    SELECT 9
+    XA1 = (FC1 * FC2) / 10000
+    XA2 = XA1 * A08
+    XA3 = XA2 * MPCO
+    REPLACE A34 WITH 0.00 , APV WITH "P"
+  ENDIF
+  IF APV = "V"
+    SELECT 9
+    MCOD = TIPO1
+    SELECT 5
+    MCH = MCOD
+    SEEK MCH
+    MPM2 = 0.00
+    MPCOMIN = 0.00
+    IF !EOF()
+      MPM2 = PCOM2
+      MPCOMIN = PCOMIN
+    ENDIF
+    SELECT 9
+    MUNIT = ((((A11A * A11B) / 10000) / A07A) * MPM2)
+    IF MUNIT > MPCOMIN
+      SELECT 9
+    ELSE
+      MUNIT = MPCOMIN
+      SELECT 9
+    ENDIF
+  ENDIF
+  IF APV = "*"
+    SELECT 9
+    MCOD = TIPO
+    SELECT 6
+    MCH = MCOD
+    SEEK MCH
+    MPCO = 0.00
+    IF !EOF()
+      SELECT 6
+      MPCO = PCOM2
+    ENDIF
+    SELECT 9
+    XA1 = (FC1 * FC2) / 10000
+    XA2 = XA1 * A08
+    XA3 = XA2 * MPCO
+    MCOD = TIPO1
+    SELECT 5
+    MCH = MCOD
+    SEEK MCH
+    MPM2 = 0.00
+    MPCOMIN = 0.00
+    IF !EOF()
+      MPM2 = PCOM2
+      MPCOMIN = PCOMIN
+    ENDIF
+    SELECT 9
+    MUNIT = ((((A11A * A11B) / 10000) / A07A) * MPM2)
+    IF MUNIT > MPCOMIN
+      SELECT 9
+    ELSE
+      MUNIT = MPCOMIN
+      SELECT 9
+    ENDIF
+  ENDIF
+  SELECT 9
+  CLEAR GETS
+  IF A37 = "S"
+    CH = "*06"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    SELECT 9
+    M37 = MPCO * (A08 / P3)
+    CH = "*17"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    M37 = M37 + MPCO
+    SELECT 9
+  ELSE
+    REPLACE A37A WITH 0
+  ENDIF
+  CLEAR GETS
+  IF A38 = "S"
+    CH = "*07"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    SELECT 9
+    M38 = MPCO * (A08 / P4)
+    CH = "*18"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    M38 = M38 + MPCO
+    SELECT 9
+  ELSE
+    REPLACE A38A WITH 0
+  ENDIF
+  CLEAR GETS
+  IF X40 = 1
+    REPLACE A40A WITH 0.00
+  ENDIF
+  IF X40 = 2
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*08"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    R4 = A04 * ((A06 / 100) + 1)
+  ENDIF
+  IF X40 = 3
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*08A"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    R4 = A04 * ((A06 / 100) + 1)
+  ENDIF
+  IF X41 = 2
+    REPLACE A41A WITH 0.00
+    REPLACE A41 WITH "N"
+  ENDIF
+  IF X41 = 1
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*09"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    R4 = A04 * ((A06 / 100) + 1)
+    REPLACE A41 WITH "S"
+  ENDIF
+  SELECT 9
+  SHOW GETS
+  IF GOFR = 2
+    REPLACE GOFR1 WITH 0.00
+  ENDIF
+  IF GOFR = 1
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*GF"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+  ENDIF
+  IF A42 = "S"
+    CH = CODP
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    SELECT 9
+    M42 = MPCO * R4
+  ELSE
+    REPLACE A42A WITH 0
+  ENDIF
+  SELECT 2
+  CMD22 "*12"
+  MPCO = PCOME
+  SELECT 9
+  IF !EMPTY(H1A)
+    X2 = H1A * H1B
+    IF !EMPTY(H2A)
+      X3 = H2A * H2B
+    ELSE
+      X3 = 0
+    ENDIF
+    IF !EMPTY(H3A)
+      X4 = H3A * H3B
+    ELSE
+      X4 = 0
+    ENDIF
+    IF !EMPTY(H4A)
+      X5 = H4A * H4B
+    ELSE
+      X5 = 0
+    ENDIF
+    HTA = A04 / (6000 / (X2 + X3 + X4 + X5))
+    IF A46 = "N"
+      CH = "*13"
+    ELSE
+      CH = "*15"
+    ENDIF
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    IF !EOF()
+      MHOT = HTA * PCOME
+    ELSE
+      MHOT = 0.00
+    ENDIF
+    SELECT 9
+    IF VEZ = 0
+      MVZ = 1
+    ELSE
+      MVZ = VEZ
+    ENDIF
+    PED = (A08 / P2) * MVZ
+    SELECT 2
+    CH = "*14"
+    &&MACRO: F I N D   & C H
+    IF !EOF()
+      MPCO = PCOME
+    ELSE
+      MPCO = 0.00
+    ENDIF
+    SELECT 2
+    CH = "*19"
+    &&MACRO: F I N D   & C H
+    IF !EOF()
+      MPCO = PCOME
+    ELSE
+      MPCO = 0.00
+    ENDIF
+    SELECT 9
+  ENDIF
+  SET , TO
+  S = " "
+  SELECT 9
+  XCH = SUBSTR(NF, 1, 5)
+  SELECT 46
+  SET TO TO "nrorc"
+  &&MACRO: f i n d   & x c h
+  IF !EOF()
+    MFATOR = FAPRIPOR
+  ELSE
+    MFATOR = 0.00
+  ENDIF
+  SELECT 9
+  M49 = A13 + A14 + A15 + A16 + A17 + A18 + A19 + A20 + A22 + A24 + A26 + A28 + A30 + A32 + A32A + A32B
+  M49 = M49 + A33 + A34 + A35 + A36 + A37A + A38A + A39 + A40A + A41A + A42A + A43 + A44 + A46A + A47
+  M51 = M49 * A48
+  M50 = (M51 / A04)
+  M52 = (M51 / A04)
+  SELECT 9
+  LPG = "S"
+ENDDO
+SELECT 9
+SHOW GETS
+MCH = SUBSTR(NF, 1, 5)
+MENTREGA = ENTREGA
+MA04 = A04
+MGUIA = A02
+SELECT 36
+USE
+USE "entregas" GET "entregas"
+SET TO TO "Orc"
+SEEK MCH
+IF EOF()
+  CMD06 k08
+ENDIF
+REPLACE ORC WITH MCH
+VX = " "
+DESVIO = "s"
+IF DESVIO <> "s"
+  IF VAL(GUIA1) = VAL(MGUIA)
+    REPLACE DT1 WITH MENTREGA
+    REPLACE QT1 WITH MA04
+    REPLACE GUIA1 WITH MGUIA
+    VX = "s"
+  ENDIF
+  IF VX <> "s"
+    IF VAL(GUIA2) = VAL(MGUIA)
+      REPLACE DT2 WITH MENTREGA
+      REPLACE QT2 WITH MA04
+      REPLACE GUIA2 WITH MGUIA
+      VX = "s"
+    ENDIF
+  ENDIF
+  IF VX <> "s"
+    IF VAL(GUIA3) = VAL(MGUIA)
+      REPLACE DT3 WITH MENTREGA
+      REPLACE QT3 WITH MA04
+      REPLACE GUIA3 WITH MGUIA
+      VX = "s"
+    ENDIF
+  ENDIF
+  IF VX <> "s"
+    IF VAL(GUIA4) = VAL(MGUIA)
+      REPLACE DT4 WITH MENTREGA
+      REPLACE QT4 WITH MA04
+      REPLACE GUIA4 WITH MGUIA
+      VX = "s"
+    ENDIF
+  ENDIF
+  IF VX <> "s"
+    IF VAL(GUIA5) = VAL(MGUIA)
+      REPLACE DT5 WITH MENTREGA
+      REPLACE QT5 WITH MA04
+      REPLACE GUIA5 WITH MGUIA
+      VX = "s"
+    ENDIF
+  ENDIF
+  IF VX <> "s"
+    IF VAL(GUIA6) = VAL(MGUIA)
+      REPLACE DT6 WITH MENTREGA
+      REPLACE QT6 WITH MA04
+      REPLACE GUIA6 WITH MGUIA
+      VX = "s"
+    ENDIF
+  ENDIF
+ENDIF
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+SELECT 9
+FOL = A09
+FR1 = A11A / 100
+FR2 = A11B / 100
+GR1 = A12 / 1000
+XPESO = FOL * ((FR1 * FR2) * GR1)
+MPESO = STR(XPESO, 8, 1)
+SHOW GETS
+
+PROCEDURE _2770LODF4   && @6fd3
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODFF   && @71f0
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODFR   && @740d
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODG1   && @762a
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODGD   && @7847
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODGO   && @7a64
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODH1   && @7c81
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODHC   && @7e9e
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODHN   && @80bb
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODHX   && @82d8
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODL2   && @84f5
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODMC   && @8712
+SELECT 36
+REPLACE VLTOTAL WITH TOTAL * VLUNIT
+REPLACE SALDO WITH 0 , VLSALDO WITH 0.00
+IF !EMPTY(NF1)
+  REPLACE SALDO WITH TOTAL - QT1
+ENDIF
+IF !EMPTY(NF2)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2)
+ENDIF
+IF !EMPTY(NF3)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3)
+ENDIF
+IF !EMPTY(NF4)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4)
+ENDIF
+IF !EMPTY(NF5)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5)
+ENDIF
+IF !EMPTY(NF6)
+  REPLACE SALDO WITH TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+ENDIF
+REPLACE VLSALDO WITH SALDO * VLUNIT
+SHOW GETS
+
+PROCEDURE _2770LODMS   && @892f
+SELECT 9
+PUBLIC XA04 , XA02 , XCOD , P1 , P2 , P3 , P4 , P1 , P2 , P3 , P4
+STORE 0 TO P1 , P2 , P3 , P4
+STORE 0 TO P1 , P2 , P3 , P4
+XA04 = 0
+XA02 = A02
+GO k36
+XCOD = RIGHT(STR((VAL(A02) + 100001), 6), 5)
+GO k29
+SEEK XA02
+LPG = " "
+DO WHILE LPG <> "S" 8661
+  SELECT 9
+  IF EOF()
+    LPG = "S"
+    LOOP
+  ENDIF
+  IF A04 = 0
+    LPG = "S"
+    LOOP
+  ENDIF
+  SHOW GETS
+  SET , TO
+  LP0 = " "
+  DO WHILE LP0 <> "S" 434
+    SELECT 9
+    CLEAR GETS
+    IF EMPTY(A01)
+      LP0 = "S"
+      LOOP
+    ENDIF
+    CH = A01
+    SELECT 4
+    &&MACRO: F I N D   & C H
+    LP0 = "S"
+  ENDDO
+  SELECT 9
+  STORE 0 TO P1 , P2 , P3 , P4
+  STORE 0 TO P1 , P2 , P3 , P4
+  IF MB = 1
+    IF A08 < 3001
+      P1 = 2800
+      P2 = 1000
+      P3 = 800
+      P4 = 750
+    ENDIF
+    IF A08 < 6001 .AND. A08 > 3000
+      P1 = 3000
+      P2 = 1200
+      P3 = 900
+      P4 = 850
+    ENDIF
+    IF A08 < 10001 .AND. A08 > 6000
+      P1 = 3100
+      P2 = 1250
+      P3 = 930
+      P4 = 870
+    ENDIF
+    IF A08 < 20001 .AND. A08 > 10000
+      P1 = 3300
+      P2 = 1350
+      P3 = 1000
+      P4 = 930
+    ENDIF
+    IF A08 > 20000
+      P1 = 3500
+      P2 = 1420
+      P3 = 1080
+      P4 = 1000
+    ENDIF
+  ENDIF
+  IF MB = 2
+    IF A08 < 5001
+      P1 = 6000
+      P2 = 1000
+      P3 = 800
+      P4 = 750
+    ENDIF
+    IF A08 < 10001 .AND. A08 > 5000
+      P1 = 7000
+      P2 = 1200
+      P3 = 900
+      P4 = 850
+    ENDIF
+    IF A08 < 30001 .AND. A08 > 10000
+      P1 = 7500
+      P2 = 1250
+      P3 = 930
+      P4 = 870
+    ENDIF
+    IF A08 > 30000
+      P1 = 8000
+      P2 = 1420
+      P3 = 1080
+      P4 = 1000
+    ENDIF
+  ENDIF
+  P1 = P1
+  P2 = P2
+  P3 = P3
+  P4 = P4
+  R4 = A04 * ((A06 / 100) + 1)
+  D8 = A07 * A07A
+  IF !EMPTY(A07)
+    REPLACE A08 WITH R4 / A07
+  ELSE
+    REPLACE A08 WITH 0
+  ENDIF
+  IF !EMPTY(D8)
+    REPLACE A09 WITH INT(R4 / D8) + 1
+  ELSE
+    REPLACE A09 WITH 0
+  ENDIF
+  SELECT 9
+  MPAP = A10
+  MPCO = 0.00
+  MDES = " "
+  IF !EMPTY(A10)
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK MPAP
+    MPCO = PCOME
+    MDES = DESC
+  ENDIF
+  SELECT 9
+  FM1 = A11A / 100
+  FM2 = A11B / 100
+  GR = A12 / 1000
+  KG = ((FM1 * FM2) * GR) * A09
+  REPLACE PDS1 WITH MDES
+  SELECT 9
+  CLEAR GETS
+  CM = (A17B * A17C) * A17A
+  SELECT 2
+  CH = "*21"
+  &&MACRO: F I N D   & C H
+  MPCO = PCOME
+  SELECT 9
+  IF MB = 1
+    CH = "*01"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    CH = "*02"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = MPCO * (A08 / P1)
+    M20 = M20 * A05
+    CH = "*16"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = M20 + (MPCO * A05)
+    R = ((A11A * A11B) / 10000) * A09
+    R = R / 450
+  ELSE
+    CH = "*01B"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    XP5 = (A08 / 30000)
+    XP = XP5 - INT(XP5)
+    IF XP > 0
+      XP5 = INT(XP5) + 1
+    ELSE
+      XP5 = INT(XP5)
+    ENDIF
+    CH = "*02B"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = MPCO * (A08 / P1)
+    XX5 = A05 / 2
+    XX = XX5 - INT(XX5)
+    IF XX > 0
+      XX5 = INT(XX5) + 1
+    ELSE
+      XX5 = INT(XX5)
+    ENDIF
+    M20 = M20 * XX5
+    CH = "*16B"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = M20 + (MPCO * XX5)
+    R = ((A11A * A11B) / 10000) * A09
+    R = R / 450
+  ENDIF
+  R = ((A11A * A11B) / 10000) * A09
+  R = R / 450
+  LPG = " "
+  DO WHILE LPG <> "S" 5439
+    LP0 = " "
+    DO WHILE LP0 <> "S" 2973
+      SELECT 9
+      IF EMPTY(A21)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A21
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A21A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A21)
+      REPLACE A21A WITH 0.00 , A22 WITH 0.00 , A23 WITH " " , A23A WITH 0.00 , A24 WITH 0.00
+      REPLACE A25 WITH " " , A25A WITH 0.00 , A26 WITH 0.00
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 3530
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A23)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A23
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      MM1 = A23A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A23)
+      REPLACE A23 WITH " " , A23A WITH 0.00 , A24 WITH 0.00
+      REPLACE A25 WITH " " , A25A WITH 0.00 , A26 WITH 0.00
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 4056
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A25)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A25
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A25A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A25)
+      REPLACE A25 WITH " " , A25A WITH 0.00 , A26 WITH 0.00
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 4532
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A27)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A27
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A27A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A27)
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 4958
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A29)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A29
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A29A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A29)
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 5334
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A31)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A31
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A31A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A31)
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LPG = "S"
+  ENDDO
+  SET , TO
+  SELECT 9
+  CLEAR GETS
+  REPLACE A33 WITH 0 , A34 WITH 0
+  IF PV = 1
+    REPLACE APV WITH "P"
+  ENDIF
+  IF PV = 2
+    REPLACE APV WITH "V"
+  ENDIF
+  IF PV = 3
+    REPLACE APV WITH "*"
+  ENDIF
+  IF APV = "P"
+    SELECT 9
+    MCOD = TIPO
+    SELECT 6
+    MCH = MCOD
+    SEEK MCH
+    MPCO = 0.00
+    IF !EOF()
+      SELECT 6
+      MPCO = PCOM2
+    ENDIF
+    SELECT 9
+    XA1 = (FC1 * FC2) / 10000
+    XA2 = XA1 * A08
+    XA3 = XA2 * MPCO
+    REPLACE A34 WITH 0.00 , APV WITH "P"
+  ENDIF
+  IF APV = "V"
+    SELECT 9
+    MCOD = TIPO1
+    SELECT 5
+    MCH = MCOD
+    SEEK MCH
+    MPM2 = 0.00
+    MPCOMIN = 0.00
+    IF !EOF()
+      MPM2 = PCOM2
+      MPCOMIN = PCOMIN
+    ENDIF
+    SELECT 9
+    MUNIT = ((((A11A * A11B) / 10000) / A07A) * MPM2)
+    IF MUNIT > MPCOMIN
+      SELECT 9
+    ELSE
+      MUNIT = MPCOMIN
+      SELECT 9
+    ENDIF
+  ENDIF
+  IF APV = "*"
+    SELECT 9
+    MCOD = TIPO
+    SELECT 6
+    MCH = MCOD
+    SEEK MCH
+    MPCO = 0.00
+    IF !EOF()
+      SELECT 6
+      MPCO = PCOM2
+    ENDIF
+    SELECT 9
+    XA1 = (FC1 * FC2) / 10000
+    XA2 = XA1 * A08
+    XA3 = XA2 * MPCO
+    MCOD = TIPO1
+    SELECT 5
+    MCH = MCOD
+    SEEK MCH
+    MPM2 = 0.00
+    MPCOMIN = 0.00
+    IF !EOF()
+      MPM2 = PCOM2
+      MPCOMIN = PCOMIN
+    ENDIF
+    SELECT 9
+    MUNIT = ((((A11A * A11B) / 10000) / A07A) * MPM2)
+    IF MUNIT > MPCOMIN
+      SELECT 9
+    ELSE
+      MUNIT = MPCOMIN
+      SELECT 9
+    ENDIF
+  ENDIF
+  SELECT 9
+  CLEAR GETS
+  IF A37 = "S"
+    CH = "*06"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    SELECT 9
+    M37 = MPCO * (A08 / P3)
+    CH = "*17"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    M37 = M37 + MPCO
+    SELECT 9
+  ELSE
+    REPLACE A37A WITH 0
+  ENDIF
+  CLEAR GETS
+  IF A38 = "S"
+    CH = "*07"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    SELECT 9
+    M38 = MPCO * (A08 / P4)
+    CH = "*18"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    M38 = M38 + MPCO
+    SELECT 9
+  ELSE
+    REPLACE A38A WITH 0
+  ENDIF
+  CLEAR GETS
+  IF X40 = 1
+    REPLACE A40A WITH 0.00
+  ENDIF
+  IF X40 = 2
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*08"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    R4 = A04 * ((A06 / 100) + 1)
+  ENDIF
+  IF X40 = 3
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*08A"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    R4 = A04 * ((A06 / 100) + 1)
+  ENDIF
+  IF X41 = 2
+    REPLACE A41A WITH 0.00
+    REPLACE A41 WITH "N"
+  ENDIF
+  IF X41 = 1
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*09"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    R4 = A04 * ((A06 / 100) + 1)
+    REPLACE A41 WITH "S"
+  ENDIF
+  SELECT 9
+  SHOW GETS
+  IF GOFR = 2
+    REPLACE GOFR1 WITH 0.00
+  ENDIF
+  IF GOFR = 1
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*GF"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+  ENDIF
+  IF A42 = "S"
+    CH = CODP
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    SELECT 9
+    M42 = MPCO * R4
+  ELSE
+    REPLACE A42A WITH 0
+  ENDIF
+  SELECT 2
+  CMD22 "*12"
+  MPCO = PCOME
+  SELECT 9
+  IF !EMPTY(H1A)
+    X2 = H1A * H1B
+    IF !EMPTY(H2A)
+      X3 = H2A * H2B
+    ELSE
+      X3 = 0
+    ENDIF
+    IF !EMPTY(H3A)
+      X4 = H3A * H3B
+    ELSE
+      X4 = 0
+    ENDIF
+    IF !EMPTY(H4A)
+      X5 = H4A * H4B
+    ELSE
+      X5 = 0
+    ENDIF
+    HTA = A04 / (6000 / (X2 + X3 + X4 + X5))
+    IF A46 = "N"
+      CH = "*13"
+    ELSE
+      CH = "*15"
+    ENDIF
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    IF !EOF()
+      MHOT = HTA * PCOME
+    ELSE
+      MHOT = 0.00
+    ENDIF
+    SELECT 9
+    IF VEZ = 0
+      MVZ = 1
+    ELSE
+      MVZ = VEZ
+    ENDIF
+    PED = (A08 / P2) * MVZ
+    SELECT 2
+    CH = "*14"
+    &&MACRO: F I N D   & C H
+    IF !EOF()
+      MPCO = PCOME
+    ELSE
+      MPCO = 0.00
+    ENDIF
+    SELECT 2
+    CH = "*19"
+    &&MACRO: F I N D   & C H
+    IF !EOF()
+      MPCO = PCOME
+    ELSE
+      MPCO = 0.00
+    ENDIF
+    SELECT 9
+  ENDIF
+  SET , TO
+  S = " "
+  SELECT 9
+  XCH = SUBSTR(NF, 1, 5)
+  SELECT 46
+  SET TO TO "nrorc"
+  &&MACRO: f i n d   & x c h
+  IF !EOF()
+    MFATOR = FAPRIPOR
+  ELSE
+    MFATOR = 0.00
+  ENDIF
+  SELECT 9
+  M49 = A13 + A14 + A15 + A16 + A17 + A18 + A19 + A20 + A22 + A24 + A26 + A28 + A30 + A32 + A32A + A32B
+  M49 = M49 + A33 + A34 + A35 + A36 + A37A + A38A + A39 + A40A + A41A + A42A + A43 + A44 + A46A + A47
+  M51 = M49 * A48
+  M50 = (M51 / A04)
+  M52 = (M51 / A04)
+  SELECT 9
+  LPG = "S"
+ENDDO
+SELECT 9
+SHOW GETS
+XMES = DTOC(DATE())
+MESX = SUBSTR(XMES, 4, 2)
+IF MESX = "01"
+  ZME = "Janeiro"
+ENDIF
+IF MESX = "02"
+  ZME = "Fevereiro"
+ENDIF
+IF MESX = "03"
+  ZME = "Março"
+ENDIF
+IF MESX = "04"
+  ZME = "Abril"
+ENDIF
+IF MESX = "05"
+  ZME = "Maio"
+ENDIF
+IF MESX = "06"
+  ZME = "Junho"
+ENDIF
+IF MESX = "07"
+  ZME = "Julho"
+ENDIF
+IF MESX = "08"
+  ZME = "Agosto"
+ENDIF
+IF MESX = "09"
+  ZME = "Setembro"
+ENDIF
+IF MESX = "10"
+  ZME = "Outubro"
+ENDIF
+IF MESX = "11"
+  ZME = "Novembro"
+ENDIF
+IF MESX = "12"
+  ZME = "Dezembro"
+ENDIF
+YMES = "São Paulo, " + SUBSTR(XMES, 1, 2) + " de " + ZME + " de 20" + SUBSTR(XMES, 7, 2)
+SELECT 9
+CH1 = M1
+MA02 = A02
+CH = "*03"
+SELECT 2
+SET TO TO "Cod"
+SEEK CH
+SELECT 9
+SET k0a k1f
+CMD3f k14 "guiap" TO k21 k13 A02 = MA02
+CMD3f k14 "guiapa" TO k21 k13 A02 = MA02
+CMD3f k14 "guiapre" TO k21 k13 A02 = MA02
+SET k0a k20
+
+PROCEDURE _2770LOEDF   && @b465
+SELECT 9
+PUBLIC XA04 , XA02 , XCOD , P1 , P2 , P3 , P4 , P1 , P2 , P3 , P4
+STORE 0 TO P1 , P2 , P3 , P4
+STORE 0 TO P1 , P2 , P3 , P4
+XA04 = 0
+XA02 = A02
+GO k36
+XCOD = RIGHT(STR((VAL(A02) + 100001), 6), 5)
+GO k29
+SEEK XA02
+LPG = " "
+DO WHILE LPG <> "S" 8661
+  SELECT 9
+  IF EOF()
+    LPG = "S"
+    LOOP
+  ENDIF
+  IF A04 = 0
+    LPG = "S"
+    LOOP
+  ENDIF
+  SHOW GETS
+  SET , TO
+  LP0 = " "
+  DO WHILE LP0 <> "S" 434
+    SELECT 9
+    CLEAR GETS
+    IF EMPTY(A01)
+      LP0 = "S"
+      LOOP
+    ENDIF
+    CH = A01
+    SELECT 4
+    &&MACRO: F I N D   & C H
+    LP0 = "S"
+  ENDDO
+  SELECT 9
+  STORE 0 TO P1 , P2 , P3 , P4
+  STORE 0 TO P1 , P2 , P3 , P4
+  IF MB = 1
+    IF A08 < 3001
+      P1 = 2800
+      P2 = 1000
+      P3 = 800
+      P4 = 750
+    ENDIF
+    IF A08 < 6001 .AND. A08 > 3000
+      P1 = 3000
+      P2 = 1200
+      P3 = 900
+      P4 = 850
+    ENDIF
+    IF A08 < 10001 .AND. A08 > 6000
+      P1 = 3100
+      P2 = 1250
+      P3 = 930
+      P4 = 870
+    ENDIF
+    IF A08 < 20001 .AND. A08 > 10000
+      P1 = 3300
+      P2 = 1350
+      P3 = 1000
+      P4 = 930
+    ENDIF
+    IF A08 > 20000
+      P1 = 3500
+      P2 = 1420
+      P3 = 1080
+      P4 = 1000
+    ENDIF
+  ENDIF
+  IF MB = 2
+    IF A08 < 5001
+      P1 = 6000
+      P2 = 1000
+      P3 = 800
+      P4 = 750
+    ENDIF
+    IF A08 < 10001 .AND. A08 > 5000
+      P1 = 7000
+      P2 = 1200
+      P3 = 900
+      P4 = 850
+    ENDIF
+    IF A08 < 30001 .AND. A08 > 10000
+      P1 = 7500
+      P2 = 1250
+      P3 = 930
+      P4 = 870
+    ENDIF
+    IF A08 > 30000
+      P1 = 8000
+      P2 = 1420
+      P3 = 1080
+      P4 = 1000
+    ENDIF
+  ENDIF
+  P1 = P1
+  P2 = P2
+  P3 = P3
+  P4 = P4
+  R4 = A04 * ((A06 / 100) + 1)
+  D8 = A07 * A07A
+  IF !EMPTY(A07)
+    REPLACE A08 WITH R4 / A07
+  ELSE
+    REPLACE A08 WITH 0
+  ENDIF
+  IF !EMPTY(D8)
+    REPLACE A09 WITH INT(R4 / D8) + 1
+  ELSE
+    REPLACE A09 WITH 0
+  ENDIF
+  SELECT 9
+  MPAP = A10
+  MPCO = 0.00
+  MDES = " "
+  IF !EMPTY(A10)
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK MPAP
+    MPCO = PCOME
+    MDES = DESC
+  ENDIF
+  SELECT 9
+  FM1 = A11A / 100
+  FM2 = A11B / 100
+  GR = A12 / 1000
+  KG = ((FM1 * FM2) * GR) * A09
+  REPLACE PDS1 WITH MDES
+  SELECT 9
+  CLEAR GETS
+  CM = (A17B * A17C) * A17A
+  SELECT 2
+  CH = "*21"
+  &&MACRO: F I N D   & C H
+  MPCO = PCOME
+  SELECT 9
+  IF MB = 1
+    CH = "*01"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    CH = "*02"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = MPCO * (A08 / P1)
+    M20 = M20 * A05
+    CH = "*16"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = M20 + (MPCO * A05)
+    R = ((A11A * A11B) / 10000) * A09
+    R = R / 450
+  ELSE
+    CH = "*01B"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    XP5 = (A08 / 30000)
+    XP = XP5 - INT(XP5)
+    IF XP > 0
+      XP5 = INT(XP5) + 1
+    ELSE
+      XP5 = INT(XP5)
+    ENDIF
+    CH = "*02B"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = MPCO * (A08 / P1)
+    XX5 = A05 / 2
+    XX = XX5 - INT(XX5)
+    IF XX > 0
+      XX5 = INT(XX5) + 1
+    ELSE
+      XX5 = INT(XX5)
+    ENDIF
+    M20 = M20 * XX5
+    CH = "*16B"
+    SELECT 2
+    SET TO TO "Cod"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    M20 = M20 + (MPCO * XX5)
+    R = ((A11A * A11B) / 10000) * A09
+    R = R / 450
+  ENDIF
+  R = ((A11A * A11B) / 10000) * A09
+  R = R / 450
+  LPG = " "
+  DO WHILE LPG <> "S" 5439
+    LP0 = " "
+    DO WHILE LP0 <> "S" 2973
+      SELECT 9
+      IF EMPTY(A21)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A21
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A21A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A21)
+      REPLACE A21A WITH 0.00 , A22 WITH 0.00 , A23 WITH " " , A23A WITH 0.00 , A24 WITH 0.00
+      REPLACE A25 WITH " " , A25A WITH 0.00 , A26 WITH 0.00
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 3530
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A23)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A23
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      MM1 = A23A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A23)
+      REPLACE A23 WITH " " , A23A WITH 0.00 , A24 WITH 0.00
+      REPLACE A25 WITH " " , A25A WITH 0.00 , A26 WITH 0.00
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 4056
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A25)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A25
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A25A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A25)
+      REPLACE A25 WITH " " , A25A WITH 0.00 , A26 WITH 0.00
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 4532
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A27)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A27
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A27A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A27)
+      REPLACE A27 WITH " " , A27A WITH 0.00 , A28 WITH 0.00
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 4958
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A29)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A29
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A29A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A29)
+      REPLACE A29 WITH " " , A29A WITH 0.00 , A30 WITH 0.00
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LP0 = " "
+    DO WHILE LP0 <> "S" 5334
+      SELECT 9
+      CLEAR GETS
+      IF EMPTY(A31)
+        MDESC = " "
+        MPCO = 0.00
+        LP0 = "S"
+        LOOP
+      ENDIF
+      CH = A31
+      SELECT 2
+      &&MACRO: F I N D   & C H
+      MDESC = DESC
+      MPCO = PCOME
+      LP0 = "S"
+      SELECT 9
+      CLEAR GETS
+      MM1 = A31A / 100
+      MR = R * MM1
+    ENDDO
+    IF EMPTY(A31)
+      REPLACE A31 WITH " " , A31A WITH 0.00 , A32 WITH 0.00
+      LPG = "S"
+      LOOP
+    ENDIF
+    LPG = "S"
+  ENDDO
+  SET , TO
+  SELECT 9
+  CLEAR GETS
+  REPLACE A33 WITH 0 , A34 WITH 0
+  IF PV = 1
+    REPLACE APV WITH "P"
+  ENDIF
+  IF PV = 2
+    REPLACE APV WITH "V"
+  ENDIF
+  IF PV = 3
+    REPLACE APV WITH "*"
+  ENDIF
+  IF APV = "P"
+    SELECT 9
+    MCOD = TIPO
+    SELECT 6
+    MCH = MCOD
+    SEEK MCH
+    MPCO = 0.00
+    IF !EOF()
+      SELECT 6
+      MPCO = PCOM2
+    ENDIF
+    SELECT 9
+    XA1 = (FC1 * FC2) / 10000
+    XA2 = XA1 * A08
+    XA3 = XA2 * MPCO
+    REPLACE A34 WITH 0.00 , APV WITH "P"
+  ENDIF
+  IF APV = "V"
+    SELECT 9
+    MCOD = TIPO1
+    SELECT 5
+    MCH = MCOD
+    SEEK MCH
+    MPM2 = 0.00
+    MPCOMIN = 0.00
+    IF !EOF()
+      MPM2 = PCOM2
+      MPCOMIN = PCOMIN
+    ENDIF
+    SELECT 9
+    MUNIT = ((((A11A * A11B) / 10000) / A07A) * MPM2)
+    IF MUNIT > MPCOMIN
+      SELECT 9
+    ELSE
+      MUNIT = MPCOMIN
+      SELECT 9
+    ENDIF
+  ENDIF
+  IF APV = "*"
+    SELECT 9
+    MCOD = TIPO
+    SELECT 6
+    MCH = MCOD
+    SEEK MCH
+    MPCO = 0.00
+    IF !EOF()
+      SELECT 6
+      MPCO = PCOM2
+    ENDIF
+    SELECT 9
+    XA1 = (FC1 * FC2) / 10000
+    XA2 = XA1 * A08
+    XA3 = XA2 * MPCO
+    MCOD = TIPO1
+    SELECT 5
+    MCH = MCOD
+    SEEK MCH
+    MPM2 = 0.00
+    MPCOMIN = 0.00
+    IF !EOF()
+      MPM2 = PCOM2
+      MPCOMIN = PCOMIN
+    ENDIF
+    SELECT 9
+    MUNIT = ((((A11A * A11B) / 10000) / A07A) * MPM2)
+    IF MUNIT > MPCOMIN
+      SELECT 9
+    ELSE
+      MUNIT = MPCOMIN
+      SELECT 9
+    ENDIF
+  ENDIF
+  SELECT 9
+  CLEAR GETS
+  IF A37 = "S"
+    CH = "*06"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    SELECT 9
+    M37 = MPCO * (A08 / P3)
+    CH = "*17"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    M37 = M37 + MPCO
+    SELECT 9
+  ELSE
+    REPLACE A37A WITH 0
+  ENDIF
+  CLEAR GETS
+  IF A38 = "S"
+    CH = "*07"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    SELECT 9
+    M38 = MPCO * (A08 / P4)
+    CH = "*18"
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    M38 = M38 + MPCO
+    SELECT 9
+  ELSE
+    REPLACE A38A WITH 0
+  ENDIF
+  CLEAR GETS
+  IF X40 = 1
+    REPLACE A40A WITH 0.00
+  ENDIF
+  IF X40 = 2
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*08"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    R4 = A04 * ((A06 / 100) + 1)
+  ENDIF
+  IF X40 = 3
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*08A"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    R4 = A04 * ((A06 / 100) + 1)
+  ENDIF
+  IF X41 = 2
+    REPLACE A41A WITH 0.00
+    REPLACE A41 WITH "N"
+  ENDIF
+  IF X41 = 1
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*09"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+    R4 = A04 * ((A06 / 100) + 1)
+    REPLACE A41 WITH "S"
+  ENDIF
+  SELECT 9
+  SHOW GETS
+  IF GOFR = 2
+    REPLACE GOFR1 WITH 0.00
+  ENDIF
+  IF GOFR = 1
+    SELECT 2
+    SET TO TO "Cod"
+    CH = "*GF"
+    SEEK CH
+    MPCO = PCOME
+    SELECT 9
+  ENDIF
+  IF A42 = "S"
+    CH = CODP
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    MPCO = PCOME
+    SELECT 9
+    M42 = MPCO * R4
+  ELSE
+    REPLACE A42A WITH 0
+  ENDIF
+  SELECT 2
+  CMD22 "*12"
+  MPCO = PCOME
+  SELECT 9
+  IF !EMPTY(H1A)
+    X2 = H1A * H1B
+    IF !EMPTY(H2A)
+      X3 = H2A * H2B
+    ELSE
+      X3 = 0
+    ENDIF
+    IF !EMPTY(H3A)
+      X4 = H3A * H3B
+    ELSE
+      X4 = 0
+    ENDIF
+    IF !EMPTY(H4A)
+      X5 = H4A * H4B
+    ELSE
+      X5 = 0
+    ENDIF
+    HTA = A04 / (6000 / (X2 + X3 + X4 + X5))
+    IF A46 = "N"
+      CH = "*13"
+    ELSE
+      CH = "*15"
+    ENDIF
+    SELECT 2
+    &&MACRO: F I N D   & C H
+    IF !EOF()
+      MHOT = HTA * PCOME
+    ELSE
+      MHOT = 0.00
+    ENDIF
+    SELECT 9
+    IF VEZ = 0
+      MVZ = 1
+    ELSE
+      MVZ = VEZ
+    ENDIF
+    PED = (A08 / P2) * MVZ
+    SELECT 2
+    CH = "*14"
+    &&MACRO: F I N D   & C H
+    IF !EOF()
+      MPCO = PCOME
+    ELSE
+      MPCO = 0.00
+    ENDIF
+    SELECT 2
+    CH = "*19"
+    &&MACRO: F I N D   & C H
+    IF !EOF()
+      MPCO = PCOME
+    ELSE
+      MPCO = 0.00
+    ENDIF
+    SELECT 9
+  ENDIF
+  SET , TO
+  S = " "
+  SELECT 9
+  XCH = SUBSTR(NF, 1, 5)
+  SELECT 46
+  SET TO TO "nrorc"
+  &&MACRO: f i n d   & x c h
+  IF !EOF()
+    MFATOR = FAPRIPOR
+  ELSE
+    MFATOR = 0.00
+  ENDIF
+  SELECT 9
+  M49 = A13 + A14 + A15 + A16 + A17 + A18 + A19 + A20 + A22 + A24 + A26 + A28 + A30 + A32 + A32A + A32B
+  M49 = M49 + A33 + A34 + A35 + A36 + A37A + A38A + A39 + A40A + A41A + A42A + A43 + A44 + A46A + A47
+  M51 = M49 * A48
+  M50 = (M51 / A04)
+  M52 = (M51 / A04)
+  SELECT 9
+  LPG = "S"
+ENDDO
+SELECT 9
+SHOW GETS
+XMES = DTOC(DATE())
+MESX = SUBSTR(XMES, 4, 2)
+IF MESX = "01"
+  ZME = "Janeiro"
+ENDIF
+IF MESX = "02"
+  ZME = "Fevereiro"
+ENDIF
+IF MESX = "03"
+  ZME = "Março"
+ENDIF
+IF MESX = "04"
+  ZME = "Abril"
+ENDIF
+IF MESX = "05"
+  ZME = "Maio"
+ENDIF
+IF MESX = "06"
+  ZME = "Junho"
+ENDIF
+IF MESX = "07"
+  ZME = "Julho"
+ENDIF
+IF MESX = "08"
+  ZME = "Agosto"
+ENDIF
+IF MESX = "09"
+  ZME = "Setembro"
+ENDIF
+IF MESX = "10"
+  ZME = "Outubro"
+ENDIF
+IF MESX = "11"
+  ZME = "Novembro"
+ENDIF
+IF MESX = "12"
+  ZME = "Dezembro"
+ENDIF
+YMES = "São Paulo, " + SUBSTR(XMES, 1, 2) + " de " + ZME + " de 20" + SUBSTR(XMES, 7, 2)
+SELECT 9
+CH1 = M1
+MA02 = A02
+CH = "*03"
+SELECT 2
+SET TO TO "Cod"
+SEEK CH
+SELECT 9
+SET k0a k1f
+CMD3f k14 "guiap" GET k13 A02 = MA02
+CMD3f k14 "guiapa" GET k13 A02 = MA02
+CMD3f k14 "guiapre" GET k13 A02 = MA02
+SET k0a k20
+
+PROCEDURE _2770LOES1   && @df98
+SELECT 9
+IF A04 = 0
+  CMD14
+ENDIF
+CLEAR kd5
+RETURN
+
+PROCEDURE _2770LOESB   && @dfd2
+MCH = "//"
+SELECT 36
+USE
+USE "entregas" GET "entregas"
+SET TO TO "Orc"
+SEEK MCH
+SHOW GETS
+SELECT 9
+SEEK MCH
+SHOW GETS
+
+PROCEDURE _2770LOESC   && @e05b
+PRIVATE CURRWIND
+STORE Fd4() TO CURRWIND
+IF SYS(2016) = "REGUIAP" .OR. SYS(2016) = "*"
+  ACTIVATE k2c kdc REGUIAP
+  @ 7.08 , 37.40 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY GUIAPRO.CLI k40 "MS Sans Serif" , 8 ke0 1.000 , 77.400 , 0.000
+  @ 20.54 , 25.00 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY ENTREGAS.TOTAL k40 "MS Sans Serif" , 8 ke0 1.000 , 16.000 , 0.000 GETS "99,999,999"
+  @ 20.54 , 60.40 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY ENTREGAS.QT1 + ENTREGAS.QT2 + ENTREGAS.QT3 + ENTREGAS.QT4 + ENTREGAS.QT5 + ENTREGAS.QT6 k40 "MS Sans Serif" , 8 ke0 1.000 , 15.400 , 0.000 GETS "99,999,999"
+  @ 20.54 , 101.80 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY ENTREGAS.TOTAL - (ENTREGAS.QT1 + ENTREGAS.QT2 + ENTREGAS.QT3 + ENTREGAS.QT4 + ENTREGAS.QT5 + ENTREGAS.QT6) k40 "MS Sans Serif" , 8 ke0 1.000 , 16.000 , 0.000 GETS "99,999,999"
+  @ 8.61 , 37.40 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY GUIAPRO.A03 k40 "MS Sans Serif" , 8 ke0 1.000 , 77.400 , 0.000
+  @ 5.15 , 106.60 k0d k42 0 , 0 , 128 , 255 , 255 , 0 SAY GUIAPRO.NF k40 "MS Sans Serif" , 8 ke0 1.000 , 8.600 , 0.000
+ENDIF
+IF !EMPTY(CURRWIND)
+  ACTIVATE k2c kdc (CURRWIND)
+ENDIF

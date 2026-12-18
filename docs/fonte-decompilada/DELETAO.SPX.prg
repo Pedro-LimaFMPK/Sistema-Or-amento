@@ -1,0 +1,64 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("deletao") .OR. UPPER(FX20("DELETAO")) == "DELETAO.PJX" .OR. UPPER(FX20("DELETAO")) == "DELETAO.SCX" .OR. UPPER(FX20("DELETAO")) == "DELETAO.MNX" .OR. UPPER(FX20("DELETAO")) == "DELETAO.PRG" .OR. UPPER(FX20("DELETAO")) == "DELETAO.FRX" .OR. UPPER(FX20("DELETAO")) == "DELETAO.QPR"
+  DEFINE k2c DELETAO k05 0.00 , 0.00 ke0 13.77 , 72.60 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 0 , 0 kcc kd0 k27 "Exclui Orçamento" kd7 k0f
+  RELEASE k2c DELETAO kca
+ENDIF
+IF WVISIBLE("deletao")
+  ACTIVATE k2c kdc DELETAO
+ELSE
+  ACTIVATE k2c kdb DELETAO
+ENDIF
+@ 2.38 , 5.80 k0d k42 255 , 255 , 255 , , , , SAY "Tem  Certeza  em Excluir ?" k40 "Arial" , 18 k41 "BT"
+@ 7.00 , 20.00 GET X k0e 1 k40 "Arial" , 16 k41 "B" ke0 1.680 , 6.600 , 3.000 GETS "@*HT \<Sim ;\<Não" k2a <MARK> ; F:_2770LNXAM
+IF !WVISIBLE("deletao")
+  ACTIVATE k2c DELETAO
+ENDIF
+READ kcb
+RELEASE k2c DELETAO
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LNXAM   && @3fe
+SELECT 1
+IF X = 1
+  SELECT 1
+  MCOD = NUME
+  MCDF = MCOD
+  SELECT 20
+  USE "\precusto\fichaorc" GET "\precusto\fichaorc"
+  SET TO TO "orc"
+  SEEK MCDF
+  IF !EOF()
+    REPLACE NUME WITH SPACE(5)
+  ENDIF
+  SELECT 46
+  SET TO TO "nrorc"
+  GO k29
+  SEEK MCDF
+  IF !EOF()
+    CMD14
+  ENDIF
+  SELECT 1
+  CMD14
+  CMD48
+  IF EOF()
+    CMD48 -1
+  ENDIF
+ENDIF

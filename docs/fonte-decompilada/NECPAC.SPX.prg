@@ -1,0 +1,60 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("necpac") .OR. UPPER(FX20("NECPAC")) == "NECPAC.PJX" .OR. UPPER(FX20("NECPAC")) == "NECPAC.SCX" .OR. UPPER(FX20("NECPAC")) == "NECPAC.MNX" .OR. UPPER(FX20("NECPAC")) == "NECPAC.PRG" .OR. UPPER(FX20("NECPAC")) == "NECPAC.FRX" .OR. UPPER(FX20("NECPAC")) == "NECPAC.QPR"
+  DEFINE k2c NECPAC k05 0.00 , 0.00 ke0 15.77 , 84.00 k40 "MS Sans Serif" , 8 k0d k42 , , , 0 , 255 , 255 kcc kd0 k27 "Necessidades de Materiais" kca ke1
+  RELEASE k2c NECPAC kca
+ENDIF
+IF WVISIBLE("necpac")
+  ACTIVATE k2c kdc NECPAC
+ELSE
+  ACTIVATE k2c kdb NECPAC
+ENDIF
+@ 7.54 , 2.00 k0d k42 , , , 255 , 255 , 255 TO 12.31 , 81.40 k41 "16" k44 1 k43 1 , 8
+@ 8.69 , 5.40 GET OP1 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 10.556 , 0.444 GETS "@*HN \<Visor" k2a <MARK> ; F:_2770LOCNM
+@ 8.69 , 26.80 GET OP2 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 14.333 , 0.444 GETS "@*HN \<Imprimir" k2a <MARK> ; F:_2770LOCNU
+@ 8.69 , 59.40 GET OP3 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 10.556 , 0.444 GETS "@*HN \<Saída" k2a <MARK> ; F:_2770LOCO3
+@ 2.00 , 31.60 k0d k42 , , , 255 , 255 , 0 TO 4.77 , 52.20 k41 "16" k44 1 k43 1 , 8
+@ 2.54 , 33.80 SAY "PACOTE" k40 "Arial" , 14 k41 "BT"
+IF !WVISIBLE("necpac")
+  ACTIVATE k2c NECPAC
+ENDIF
+READ kcb
+RELEASE k2c NECPAC
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LOCNM   && @571
+SELECT 34
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "necpac" GET
+SET k0a k20
+
+PROCEDURE _2770LOCNU   && @5bf
+SELECT 34
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "necpac" TO k21
+SET k0a k20
+
+PROCEDURE _2770LOCO3   && @60e
+CLEAR kd5
+RETURN

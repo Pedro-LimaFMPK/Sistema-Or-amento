@@ -1,0 +1,60 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("nechot") .OR. UPPER(FX20("NECHOT")) == "NECHOT.PJX" .OR. UPPER(FX20("NECHOT")) == "NECHOT.SCX" .OR. UPPER(FX20("NECHOT")) == "NECHOT.MNX" .OR. UPPER(FX20("NECHOT")) == "NECHOT.PRG" .OR. UPPER(FX20("NECHOT")) == "NECHOT.FRX" .OR. UPPER(FX20("NECHOT")) == "NECHOT.QPR"
+  DEFINE k2c NECHOT k05 0.00 , 0.00 ke0 15.77 , 84.00 k40 "MS Sans Serif" , 8 k0d k42 , , , 0 , 255 , 255 kcc kd0 k27 "Necessidades de Materiais" kca ke1
+  RELEASE k2c NECHOT kca
+ENDIF
+IF WVISIBLE("nechot")
+  ACTIVATE k2c kdc NECHOT
+ELSE
+  ACTIVATE k2c kdb NECHOT
+ENDIF
+@ 7.54 , 2.00 k0d k42 , , , 255 , 255 , 255 TO 12.31 , 81.40 k41 "16" k44 1 k43 1 , 8
+@ 8.69 , 5.40 GET OP1 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 10.556 , 0.444 GETS "@*HN \<Visor" k2a <MARK> ; F:_2770LOCIZ
+@ 8.69 , 26.80 GET OP2 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 14.333 , 0.444 GETS "@*HN \<Imprimir" k2a <MARK> ; F:_2770LOCJ7
+@ 8.69 , 59.40 GET OP3 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 10.556 , 0.444 GETS "@*HN \<Saída" k2a <MARK> ; F:_2770LOCJG
+@ 2.00 , 25.20 k0d k42 , , , 255 , 255 , 0 TO 4.77 , 58.80 k41 "16" k44 1 k43 1 , 8
+@ 2.54 , 27.20 SAY "HOT STAMPING" k40 "Arial" , 14 k41 "BT"
+IF !WVISIBLE("nechot")
+  ACTIVATE k2c NECHOT
+ENDIF
+READ kcb
+RELEASE k2c NECHOT
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LOCIZ   && @577
+SELECT 35
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "nechot" GET
+SET k0a k20
+
+PROCEDURE _2770LOCJ7   && @5c5
+SELECT 35
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "nechot" TO k21
+SET k0a k20
+
+PROCEDURE _2770LOCJG   && @614
+CLEAR kd5
+RETURN

@@ -1,0 +1,48 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("procpro4") .OR. UPPER(FX20("PROCPRO4")) == "PROCPRO4.PJX" .OR. UPPER(FX20("PROCPRO4")) == "PROCPRO4.SCX" .OR. UPPER(FX20("PROCPRO4")) == "PROCPRO4.MNX" .OR. UPPER(FX20("PROCPRO4")) == "PROCPRO4.PRG" .OR. UPPER(FX20("PROCPRO4")) == "PROCPRO4.FRX" .OR. UPPER(FX20("PROCPRO4")) == "PROCPRO4.QPR"
+  DEFINE k2c PROCPRO4 k05 1.08 , 1.00 ke0 11.15 , 57.80 k40 "MS Sans Serif" , 8 k0d k42 , , , 0 , 255 , 0 kcc kcb k27 "Procura da Medida" kd7 ke1
+  RELEASE k2c PROCPRO4 kca
+ENDIF
+IF WVISIBLE("procpro4")
+  ACTIVATE k2c kdc PROCPRO4
+ELSE
+  ACTIVATE k2c kdb PROCPRO4
+ENDIF
+@ 1.92 , 10.60 k0d k42 0 , 0 , 0 , , , , SAY "Imposte a Profundidade" k40 "Arial" , 12 k41 "BT"
+@ 5.69 , 34.40 k0d , k42 , , , 255 , 255 , 255 GET m.COD k0e " " k40 "Arial" , 12 k41 "B" ke0 0.950 , 7.250 GETS "@K 99.99" k2a <MARK> ; F:_2770LO3L5
+@ 4.85 , 9.60 k0d k42 0 , 0 , 0 , , , , TO 8.23 , 48.00 k43 1 , 8
+@ 5.69 , 11.20 k0d k42 0 , 0 , 0 , , , , SAY "Profundidade :" k40 "Arial" , 12 k41 "BT"
+IF !WVISIBLE("procpro4")
+  ACTIVATE k2c PROCPRO4
+ENDIF
+READ kcb
+RELEASE k2c PROCPRO4
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LO3L5   && @49e
+MCDF = m.COD
+SELECT 8
+SET TO TO "profu"
+GO k29
+CMD2d k13 PROF >= MCDF
+XX = 1
+CLEAR kd5
+RETURN

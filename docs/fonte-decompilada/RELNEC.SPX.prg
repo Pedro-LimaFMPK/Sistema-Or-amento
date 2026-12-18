@@ -1,0 +1,135 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("relnec") .OR. UPPER(FX20("RELNEC")) == "RELNEC.PJX" .OR. UPPER(FX20("RELNEC")) == "RELNEC.SCX" .OR. UPPER(FX20("RELNEC")) == "RELNEC.MNX" .OR. UPPER(FX20("RELNEC")) == "RELNEC.PRG" .OR. UPPER(FX20("RELNEC")) == "RELNEC.FRX" .OR. UPPER(FX20("RELNEC")) == "RELNEC.QPR"
+  DEFINE k2c RELNEC k05 0.00 , 0.00 ke0 35.23 , 74.80 k40 "MS Sans Serif" , 8 k0d k42 , , , 0 , 0 , 255 kcc kd0 k27 "Relatório das Necessidades" kca ke1
+  RELEASE k2c RELNEC kca
+ENDIF
+IF WVISIBLE("relnec")
+  ACTIVATE k2c kdc RELNEC
+ELSE
+  ACTIVATE k2c kdb RELNEC
+ENDIF
+@ 28.69 , 13.40 k0d k42 , , , 255 , 255 , 255 TO 32.61 , 61.40 k41 "16" k44 1 k43 1 , 8
+@ 2.15 , 15.80 GET PAP k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.522 , 24.000 , 0.444 GETS "@*HN \<Papel" k2a <MARK> ; F:_2770LOB6L
+@ 5.69 , 15.80 GET TIN k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.522 , 24.000 , 0.444 GETS "@*HN \<Tinta" k2a <MARK> ; F:_2770LOB6R
+@ 9.23 , 15.80 GET PLA k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.522 , 24.000 , 0.444 GETS "@*HN \<Plástico" k2a <MARK> ; F:_2770LOB6Y
+@ 12.77 , 15.80 GET VER k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.522 , 24.000 , 0.444 GETS "@*HN \<Verniz" k2a <MARK> ; F:_2770LOB74
+@ 16.31 , 15.80 GET HOT k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.522 , 24.000 , 0.444 GETS "@*HN \<Hot Stamping" k2a <MARK> ; F:_2770LOB7A
+@ 19.85 , 15.80 GET PAC k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.522 , 24.000 , 0.444 GETS "@*HN \<Pacote" k2a <MARK> ; F:_2770LOB7H
+@ 23.38 , 15.80 GET TODOS k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.522 , 24.000 , 0.444 GETS "@*HN \<Geral" k2a <MARK> ; F:_2770LOB7M
+@ 29.31 , 15.80 GET SAI k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.522 , 24.000 , 0.444 GETS "@*HN \<Saída" k2a <MARK> ; F:_2770LOB7S
+IF !WVISIBLE("relnec")
+  ACTIVATE k2c RELNEC
+ENDIF
+READ kcb kdf <MARK> ; F:_2770LOB8C
+RELEASE k2c RELNEC
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LOB6L   && @7b5
+SELECT 30
+DO "necpap.spr"
+ked k21 = 8
+SHOW GETS
+
+PROCEDURE _2770LOB6R   && @7f9
+SELECT 31
+DO "nectin.spr"
+ked k21 = 8
+SHOW GETS
+
+PROCEDURE _2770LOB6Y   && @83d
+SELECT 32
+DO "necpla.spr"
+ked k21 = 8
+SHOW GETS
+
+PROCEDURE _2770LOB74   && @881
+SELECT 33
+DO "necver.spr"
+ked k21 = 8
+SHOW GETS
+
+PROCEDURE _2770LOB7A   && @8c5
+SELECT 35
+DO "nechot.spr"
+ked k21 = 8
+SHOW GETS
+
+PROCEDURE _2770LOB7H   && @909
+SELECT 34
+DO "necpac.spr"
+ked k21 = 8
+SHOW GETS
+
+PROCEDURE _2770LOB7M   && @94d
+DO "necto.spr"
+ked k21 = 8
+SHOW GETS
+
+PROCEDURE _2770LOB7S   && @989
+SELECT 30
+USE
+USE "necpap" GET "necpap"
+SET TO TO "norc"
+GO k29
+SELECT 31
+USE
+SELECT 32
+USE
+SELECT 33
+USE
+SELECT 34
+USE
+SELECT 35
+USE
+CLEAR kd5
+RETURN
+
+PROCEDURE _2770LOB8C   && @a18
+SELECT 30
+USE
+USE "necpap" GET "necpap"
+SET TO TO "norc"
+GO k29
+SELECT 31
+USE
+USE "nectin" GET "nectin"
+SET TO TO "norc"
+GO k29
+SELECT 32
+USE
+USE "necpla" GET "necpla"
+SET TO TO "norc"
+GO k29
+SELECT 33
+USE
+USE "necver" GET "necver"
+SET TO TO "norc"
+GO k29
+SELECT 34
+USE
+USE "necpac" GET "necpac"
+SET TO TO "norc"
+GO k29
+SELECT 35
+USE
+USE "nechot" GET "nechot"
+SET TO TO "norc"
+GO k29

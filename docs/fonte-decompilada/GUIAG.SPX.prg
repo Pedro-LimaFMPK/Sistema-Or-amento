@@ -1,0 +1,70 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("guiag") .OR. UPPER(FX20("GUIAG")) == "GUIAG.PJX" .OR. UPPER(FX20("GUIAG")) == "GUIAG.SCX" .OR. UPPER(FX20("GUIAG")) == "GUIAG.MNX" .OR. UPPER(FX20("GUIAG")) == "GUIAG.PRG" .OR. UPPER(FX20("GUIAG")) == "GUIAG.FRX" .OR. UPPER(FX20("GUIAG")) == "GUIAG.QPR"
+  DEFINE k2c GUIAG k05 0.00 , 0.00 ke0 15.77 , 84.00 k40 "MS Sans Serif" , 8 k0d k42 , , , 0 , 255 , 255 kcc kd0 k27 "Posição dos Orçamentos" kca ke1
+  RELEASE k2c GUIAG kca
+ENDIF
+IF WVISIBLE("guiag")
+  ACTIVATE k2c kdc GUIAG
+ELSE
+  ACTIVATE k2c kdb GUIAG
+ENDIF
+@ 7.54 , 2.00 k0d k42 , , , 255 , 255 , 255 TO 12.31 , 81.40 k41 "16" k44 1 k43 1 , 8
+@ 8.69 , 5.40 GET OP1 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 10.556 , 0.444 GETS "@*HN \<Visor" k2a <MARK> ; F:_2770LOA5U
+@ 8.69 , 26.80 GET OP2 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 14.333 , 0.444 GETS "@*HN \<Imprimir" k2a <MARK> ; F:_2770LOAAF
+@ 8.69 , 59.40 GET OP3 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 10.556 , 0.444 GETS "@*HN \<Saída" k2a <MARK> ; F:_2770LOAB7
+@ 2.00 , 30.60 k0d k42 , , , 255 , 255 , 0 TO 4.77 , 53.20 k41 "16" k44 1 k43 1 , 8
+@ 2.54 , 35.40 SAY "GERAL" k40 "Arial" , 14 k41 "BT"
+IF !WVISIBLE("guiag")
+  ACTIVATE k2c GUIAG
+ENDIF
+READ kcb kdf <MARK> ; F:_2770LOAHB
+RELEASE k2c GUIAG
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LOA5U   && @56f
+SELECT 36
+SET TO TO "orc"
+GO k29
+SET k0a k1f
+CMD3f k14 "guias" GET
+SET k0a k20
+
+PROCEDURE _2770LOAAF   && @5bc
+SELECT 36
+SET TO TO "orc"
+SET k0a k1f
+CMD3f k14 "guias" TO k21
+SET k0a k20
+
+PROCEDURE _2770LOAB7   && @605
+SELECT 36
+USE
+USE "entregas" GET "entregas"
+SET TO TO "Orc"
+CLEAR kd5
+RETURN
+
+PROCEDURE _2770LOAHB   && @65b
+SELECT 36
+USE
+USE "entregas" GET "entregas"
+SET TO TO "Orc"
+SET k2d TO ENTREGAS.ORC kc9 FICHAORC k01

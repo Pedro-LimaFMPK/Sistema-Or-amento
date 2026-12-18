@@ -1,0 +1,96 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("procpro2") .OR. UPPER(FX20("PROCPRO2")) == "PROCPRO2.PJX" .OR. UPPER(FX20("PROCPRO2")) == "PROCPRO2.SCX" .OR. UPPER(FX20("PROCPRO2")) == "PROCPRO2.MNX" .OR. UPPER(FX20("PROCPRO2")) == "PROCPRO2.PRG" .OR. UPPER(FX20("PROCPRO2")) == "PROCPRO2.FRX" .OR. UPPER(FX20("PROCPRO2")) == "PROCPRO2.QPR"
+  DEFINE k2c PROCPRO2 k05 1.08 , 1.00 ke0 12.08 , 68.80 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 255 , 0 kcc kcb k27 "Procura do Pré-Orçamento" kd7 ke1
+  RELEASE k2c PROCPRO2 kca
+ENDIF
+IF WVISIBLE("procpro2")
+  ACTIVATE k2c kdc PROCPRO2
+ELSE
+  ACTIVATE k2c kdb PROCPRO2
+ENDIF
+@ 1.61 , 5.60 SAY "Imposte o Nº Pré-Orçamento" k40 "Arial" , 16 k41 "BT"
+@ 6.23 , 27.20 k0d , k42 , , , 255 , 255 , 255 GET MCOD k0e " " k40 "Arial" , 16 k41 "B" ke0 1.000 , 7.000 GETS "@K XXXXX" k2a <MARK> ; F:_2770LNWUC
+@ 5.31 , 23.20 TO 9.23 , 45.60 k43 1 , 8
+IF !WVISIBLE("procpro2")
+  ACTIVATE k2c PROCPRO2
+ENDIF
+READ
+RELEASE k2c PROCPRO2
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LNWUC   && @425
+MCDF = MCOD
+SELECT 20
+USE "\precusto\fichaorc" GET "\precusto\fichaorc"
+SET TO TO "orc"
+IF !EMPTY(MCOD)
+  A = VAL(MCDF) + 100000
+  B = STR(A, 6)
+  C = SUBSTR(B, 2, 5)
+  MCDF = C
+  MCOD = C
+  SHOW GETS
+  SEEK MCDF
+  IF EOF()
+    WAIT k2c kdb 1 "Não Cadastrado"
+    DO "brfic.prg"
+    SELECT 20
+    CMD5e GETS
+    SELECT 1
+    SET TO TO "Orc"
+    GO k36
+    m.COD = RIGHT(STR((VAL(A02) + 100001), 6), 5)
+    CMD06 k08
+    m.A02 = m.COD
+    CMD5f GETS
+    REPLACE A02 WITH m.A02
+    REPLACE NUME WITH MCDF
+    SELECT 20
+    REPLACE NUME WITH m.COD
+    SELECT 1
+    SHOW GETS
+    CLEAR kd5
+    RETURN
+  ELSE
+    SELECT 20
+    CMD5e GETS
+    SELECT 1
+    SET TO TO "Orc"
+    GO k36
+    m.COD = RIGHT(STR((VAL(A02) + 100001), 6), 5)
+    CMD06 k08
+    m.A02 = m.COD
+    CMD5f GETS
+    REPLACE A02 WITH m.A02
+    REPLACE NUME WITH MCDF
+    SELECT 20
+    REPLACE NUME WITH m.COD
+    SELECT 1
+    SHOW GETS
+    CLEAR kd5
+    RETURN
+  ENDIF
+ELSE
+  SELECT 1
+  SHOW GETS
+  CLEAR kd5
+  RETURN
+ENDIF

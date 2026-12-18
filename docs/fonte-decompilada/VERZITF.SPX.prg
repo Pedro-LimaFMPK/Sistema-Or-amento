@@ -1,0 +1,91 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("vrzitf") .OR. UPPER(FX20("VRZITF")) == "VRZITF.PJX" .OR. UPPER(FX20("VRZITF")) == "VRZITF.SCX" .OR. UPPER(FX20("VRZITF")) == "VRZITF.MNX" .OR. UPPER(FX20("VRZITF")) == "VRZITF.PRG" .OR. UPPER(FX20("VRZITF")) == "VRZITF.FRX" .OR. UPPER(FX20("VRZITF")) == "VRZITF.QPR"
+  DEFINE k2c VRZITF k05 0.00 , 0.00 ke0 13.61 , 89.80 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 0 , 255 kcc kcb k27 "Tipo de Verniz" kca ke1
+  RELEASE k2c VRZITF kca
+ENDIF
+IF WVISIBLE("vrzitf")
+  ACTIVATE k2c kdc VRZITF
+ELSE
+  ACTIVATE k2c kdb VRZITF
+ENDIF
+@ 8.61 , 38.60 k0d k42 192 , 192 , 192 , 0 , 255 , 255 TO 11.54 , 51.20 k41 "16" k44 1 k43 2 , 8
+@ 2.69 , 4.40 k0d k42 255 , 255 , 255 , , , , SAY "Código................:" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 4.54 , 4.40 k0d k42 255 , 255 , 255 , , , , SAY "Descrição ..........:" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 2.69 , 26.80 k0d , k42 , , , 255 , 255 , 255 GET MCOD k0e " " k40 "Times New Roman" , 9 k41 "B" ke0 1.000 , 4.000 GETS "@K XX" k2a <MARK> ; F:_2770LO1D2
+@ 4.61 , 26.80 k0d k42 0 , 0 , 0 , 255 , 255 , 0 SAY VERNIZ.DESC k40 "Times New Roman" , 8 k41 "B" ke0 1.000 , 54.800
+@ 9.23 , 40.40 GET SR k0e 1 k40 "MS Sans Serif" , 8 k41 "B" ke0 1.769 , 7.500 , 0.667 GETS "@*HN \<Saida" k2a <MARK> ; F:_2770LO1F6
+IF !WVISIBLE("vrzitf")
+  ACTIVATE k2c VRZITF
+ENDIF
+READ kcb kd7 <MARK> ; F:_2770LO1IB
+RELEASE k2c VRZITF
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LO1D2   && @5e6
+IF EMPTY(MCOD)
+  ked k21 = 4
+  SHOW GETS
+ELSE
+  SELECT 5
+  MCH = MCOD
+  SEEK MCH
+  IF EOF()
+    WAIT k2c kdb 2 " Código Não Existe "
+    DO "bverniz.prg"
+    MCOD = COD
+    ked k21 = 1
+    SHOW GETS
+  ELSE
+    SELECT 7
+    REPLACE TIPO1 WITH MCOD
+    SELECT 5
+    MPM2 = PCOM2
+    SELECT 7
+    MUNIT = ((((A11A * A11B) / 10000) / A07A) * MPM2)
+    SELECT 5
+    IF MUNIT > PCOMIN
+      SELECT 7
+      REPLACE A34 WITH 0.00
+    ELSE
+      MUNIT = PCOMIN
+      SELECT 7
+      REPLACE A34 WITH 0.00
+    ENDIF
+    SELECT 5
+    ked k21 = 2
+    SHOW GETS
+  ENDIF
+ENDIF
+
+PROCEDURE _2770LO1F6   && @7ff
+CLEAR kd5
+RETURN
+
+PROCEDURE _2770LO1IB   && @80f
+PRIVATE CURRWIND
+STORE Fd4() TO CURRWIND
+IF SYS(2016) = "VRZITF" .OR. SYS(2016) = "*"
+  ACTIVATE k2c kdc VRZITF
+  @ 4.61 , 26.80 k0d k42 0 , 0 , 0 , 255 , 255 , 0 SAY VERNIZ.DESC k40 "Times New Roman" , 8 k41 "B" ke0 1.000 , 54.800 , 0.000
+ENDIF
+IF !EMPTY(CURRWIND)
+  ACTIVATE k2c kdc (CURRWIND)
+ENDIF

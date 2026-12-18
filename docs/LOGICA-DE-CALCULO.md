@@ -2,7 +2,7 @@
 
 Esta lógica foi reconstruída a partir do programa original `CUSTO.EXE` (FoxPro 2.6 para Windows, 2007).
 O executável foi aberto e o código compilado de cada tela foi decompilado (a pasta `fonte-decompilada/` traz o resultado).
-A implementação nova está em [`src/shared/calc.js`](../src/shared/calc.js).
+A implementação nova está em [`public/calc.js`](../public/calc.js). Os outros módulos do programa antigo estão em [SISTEMA-COMPLETO.md](SISTEMA-COMPLETO.md).
 
 Os nomes dos campos são os mesmos do arquivo `FICHAORC.DBF` (A01, A04, A13…), para manter a rastreabilidade.
 Os preços vêm do cadastro de **Materiais / Mão de obra** (`MATER.DBF`, campo `PCOME`). Os códigos iniciados por `*` são parâmetros de mão de obra.
@@ -94,7 +94,7 @@ No sistema antigo, a tela e o botão **Ajuste** calculavam algumas coisas de jei
 
 * **Impressão bicolor.** O Ajuste usa `⌈cores/2 + 0,5⌉` passadas e a tela usava `⌈cores/2⌉`. Os orçamentos gravados seguem o Ajuste.
 * **Corte vinco, relevo e empacotamento.** O custo segue o indicador S/N gravado (A37, A38, A42).
-* **Corte guilhotina.** É recalculado sempre que a quantidade muda. O Recálculo antigo mantinha o valor do orçamento de origem.
+* **Corte guilhotina.** É recalculado sempre que a quantidade muda, como no Recálculo (RECALC) antigo. Só o Recálculo geral (RECALGER) mantinha o valor gravado.
 
 Na conferência com os 60 orçamentos mais recentes, 55 deram resultado **idêntico em todos os campos**. Os 5 restantes têm valores que foram calculados pela tela antiga com regras diferentes das do Ajuste, como descrito acima.
 Para repetir a conferência: `node test/verifica.js "C:\caminho\do\sistema\antigo" 60`.

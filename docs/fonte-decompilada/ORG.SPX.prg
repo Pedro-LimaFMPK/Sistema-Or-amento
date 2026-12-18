@@ -1,0 +1,223 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("organiza1") .OR. UPPER(FX20("ORGANIZA1")) == "ORGANIZA1.PJX" .OR. UPPER(FX20("ORGANIZA1")) == "ORGANIZA1.SCX" .OR. UPPER(FX20("ORGANIZA1")) == "ORGANIZA1.MNX" .OR. UPPER(FX20("ORGANIZA1")) == "ORGANIZA1.PRG" .OR. UPPER(FX20("ORGANIZA1")) == "ORGANIZA1.FRX" .OR. UPPER(FX20("ORGANIZA1")) == "ORGANIZA1.QPR"
+  DEFINE k2c ORGANIZA1 k05 0.00 , 0.00 ke0 5.23 , 60.40 k40 "MS Sans Serif" , 8 k0d k42 , , , 192 , 192 , 192 kcc kcb k27 "Organização de Arquivos" kca ke1
+  RELEASE k2c ORGANIZA1 kca
+ENDIF
+IF WVISIBLE("organiza1")
+  ACTIVATE k2c kdc ORGANIZA1
+ELSE
+  ACTIVATE k2c kdb ORGANIZA1
+ENDIF
+@ 1.46 , 37.40 GET R10 k0e 1 k40 "MS Sans Serif" , 8 k41 "B" ke0 1.769 , 13.167 , 0.667 GETS "@*HN \<Saida" k2a <MARK> ; F:_2770LNRPY
+@ 1.54 , 4.00 GET R1 k0e 1 k40 "MS Sans Serif" , 8 k41 "B" ke0 1.769 , 23.000 , 0.667 GETS "@*HN \<Organiza Geral" k2a <MARK> ; F:_2770LNRQ7
+IF !WVISIBLE("organiza1")
+  ACTIVATE k2c ORGANIZA1
+ENDIF
+READ kcb
+RELEASE k2c ORGANIZA1
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LNRPY   && @460
+CLEAR
+CLEAR kd5
+RETURN
+
+PROCEDURE _2770LNRQ7   && @474
+CMD0f GETS
+SELECT 1
+MARQ = "FICHAORC" + ".DBF"
+XARQ = "FICHAORC" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 143
+CMD14 kd7 REF
+CMD14 kd7 ORC
+CMD14 kd7 CLI
+CMD14 kd7 DATA
+ENDIF
+CMD26 k20 A01 + A03 + STR(A04, 8) + A02 kd7 REF k01
+CMD26 k20 A02 kd7 ORC k01
+CMD26 k20 A01 + A03A kd7 CLI k01
+CMD26 k20 SUBSTR(ADT, 7, 2) + SUBSTR(ADT, 4, 2) + SUBSTR(ADT, 1, 2) + A02 kd7 DATA k01
+SELECT 2
+MARQ = "MATER" + ".DBF"
+XARQ = "MATER" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 372
+CMD14 kd7 COD
+ENDIF
+CMD26 k20 COD kd7 COD k01
+SELECT 3
+MARQ = "Norca" + ".DBF"
+XARQ = "Norca" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 499
+CMD14 kd7 ORCA
+ENDIF
+CMD26 k20 N_ORCA kd7 ORCA k01
+SELECT 4
+MARQ = "Cliorc" + ".DBF"
+XARQ = "Cliorc" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 676
+CMD14 kd7 COD
+CMD14 kd7 NOME
+CMD14 kd7 CIDADE
+CMD14 kd7 ESTADO
+CMD14 kd7 CGC
+CMD14 kd7 VENDE
+CMD14 kd7 REDUZIDO
+ENDIF
+CMD26 k20 C_COD kd7 COD k01
+CMD26 k20 C_NOME kd7 NOME k01
+CMD26 k20 C_CIDADE + C_ESTADO kd7 CIDADE k01
+CMD26 k20 C_ESTADO + C_CIDADE kd7 ESTADO k01
+CMD26 k20 C_CGC kd7 CGC k01
+CMD26 k20 C_VENDE kd7 VENDE k01
+CMD26 k20 C_REDUZIDO + C_NOME kd7 REDUZIDO k01
+SELECT 5
+MARQ = "Verniz" + ".DBF"
+XARQ = "Verniz" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 907
+CMD14 kd7 COD
+ENDIF
+CMD26 k20 COD kd7 COD k01
+SELECT 7
+MARQ = "FICTEC" + ".DBF"
+XARQ = "FICTEC" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 1044
+CMD14 kd7 COD
+CMD14 kd7 DESC
+ENDIF
+CMD26 k20 A03A kd7 COD k01
+CMD26 k20 A03 kd7 DESC k01
+SELECT 9
+MARQ = "GUIAPRO" + ".DBF"
+XARQ = "GUIAPRO" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD14 k03 k13 A04 = 0
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 1237
+CMD14 kd7 REF
+CMD14 kd7 ORC
+CMD14 kd7 CLI
+CMD14 kd7 DATA
+CMD14 kd7 ORCAME
+ENDIF
+CMD26 k20 A01 + A03 + STR(A04, 8) + A02 kd7 REF k01
+CMD26 k20 A02 kd7 ORC k01
+CMD26 k20 A01 + A03A kd7 CLI k01
+CMD26 k20 SUBSTR(ADT, 7, 2) + SUBSTR(ADT, 4, 2) + SUBSTR(ADT, 1, 2) + A02 kd7 DATA k01
+CMD26 k20 NF kd7 ORCAME k01
+SELECT 46
+MARQ = "TABORC" + ".DBF"
+XARQ = "TABORC" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 1483
+CMD14 kd7 NRORC
+ENDIF
+CMD26 k20 NRORC kd7 NRORC k01
+SELECT 30
+MARQ = "NECPAP" + ".DBF"
+XARQ = "NECPAP" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 1620
+CMD14 kd7 NORC
+CMD14 kd7 DSC
+ENDIF
+CMD26 k20 NORC kd7 NORC k01
+CMD26 k20 DSC + NORC kd7 DSC k01
+SELECT 31
+MARQ = "NECTIN" + ".DBF"
+XARQ = "NECTIN" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 1776
+CMD14 kd7 NORC
+CMD14 kd7 DSC
+ENDIF
+CMD26 k20 NORC kd7 NORC k01
+CMD26 k20 DSC + NORC kd7 DSC k01
+SELECT 32
+MARQ = "NECPLA" + ".DBF"
+XARQ = "NECPLA" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 1932
+CMD14 kd7 NORC
+CMD14 kd7 DSC
+ENDIF
+CMD26 k20 NORC kd7 NORC k01
+CMD26 k20 DSC + NORC kd7 DSC k01
+SELECT 33
+MARQ = "NECVER" + ".DBF"
+XARQ = "NECVER" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 2088
+CMD14 kd7 NORC
+CMD14 kd7 DSC
+ENDIF
+CMD26 k20 NORC kd7 NORC k01
+CMD26 k20 DSC + NORC kd7 DSC k01
+SELECT 34
+MARQ = "NECPAC" + ".DBF"
+XARQ = "NECPAC" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 2244
+CMD14 kd7 NORC
+CMD14 kd7 DSC
+ENDIF
+CMD26 k20 NORC kd7 NORC k01
+CMD26 k20 DSC + NORC kd7 DSC k01
+SELECT 35
+MARQ = "NECHOT" + ".DBF"
+XARQ = "NECHOT" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 2400
+CMD14 kd7 NORC
+CMD14 kd7 DSC
+ENDIF
+CMD26 k20 NORC kd7 NORC k01
+CMD26 k20 DSC + NORC kd7 DSC k01
+SELECT 36
+MARQ = "ENTREGAS" + ".DBF"
+XARQ = "ENTREGAS" + ".CDX"
+&&MACRO: u s e   & m a r q
+CMD33
+&&MACRO: i f   f i l e ( ' & x a r q ' ) 2552
+CMD14 kd7 ORC
+ENDIF
+CMD26 k20 ORC kd7 ORC k01
+CMD0f GETS
+CLEAR kd5
+RETURN

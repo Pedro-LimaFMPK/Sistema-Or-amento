@@ -1,0 +1,60 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("encguia") .OR. UPPER(FX20("ENCGUIA")) == "ENCGUIA.PJX" .OR. UPPER(FX20("ENCGUIA")) == "ENCGUIA.SCX" .OR. UPPER(FX20("ENCGUIA")) == "ENCGUIA.MNX" .OR. UPPER(FX20("ENCGUIA")) == "ENCGUIA.PRG" .OR. UPPER(FX20("ENCGUIA")) == "ENCGUIA.FRX" .OR. UPPER(FX20("ENCGUIA")) == "ENCGUIA.QPR"
+  DEFINE k2c ENCGUIA k05 0.00 , 0.00 ke0 19.69 , 76.60 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 0 , 255 kcc kd0 k27 "Encerramento das Guias" kca ke1
+  RELEASE k2c ENCGUIA kca
+ENDIF
+IF WVISIBLE("encguia")
+  ACTIVATE k2c kdc ENCGUIA
+ELSE
+  ACTIVATE k2c kdb ENCGUIA
+ENDIF
+@ 3.08 , 10.60 GET MDF k0e 1 k40 "Arial" , 16 k41 "B" ke0 1.600 , 27.600 , 0.800 GETS "@*VN \<Encerramento Individual;\<Encerramento Geral;\<Saída" k2a <MARK> ; F:_2770LOHEZ
+IF !WVISIBLE("encguia")
+  ACTIVATE k2c ENCGUIA
+ENDIF
+READ kcb kdf <MARK> ; F:_2770LOHF9
+RELEASE k2c ENCGUIA
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LOHEZ   && @3e0
+IF MDF = 3
+  CLEAR kd5
+  RETURN
+ENDIF
+IF MDF = 1
+  MORC = SPACE(5)
+  SN = 1
+  DO "encei.spr"
+  CLEAR kd5
+  RETURN
+ENDIF
+IF MDF = 2
+  SN = 1
+  MORC = SPACE(5)
+  DO "enceg.spr"
+  CLEAR kd5
+  RETURN
+ENDIF
+
+PROCEDURE _2770LOHF9   && @4d5
+MDF = 3
+SN = 1
+MORC = SPACE(5)

@@ -1,0 +1,79 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("enceg") .OR. UPPER(FX20("ENCEG")) == "ENCEG.PJX" .OR. UPPER(FX20("ENCEG")) == "ENCEG.SCX" .OR. UPPER(FX20("ENCEG")) == "ENCEG.MNX" .OR. UPPER(FX20("ENCEG")) == "ENCEG.PRG" .OR. UPPER(FX20("ENCEG")) == "ENCEG.FRX" .OR. UPPER(FX20("ENCEG")) == "ENCEG.QPR"
+  DEFINE k2c ENCEG k05 19.83 , 16.88 ke0 14.77 , 102.60 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 0 , 0 kcc kd0 k27 "Encerramento Geral" kca ke1
+  RELEASE k2c ENCEG kca
+ENDIF
+IF WVISIBLE("enceg")
+  ACTIVATE k2c kdc ENCEG
+ELSE
+  ACTIVATE k2c kdb ENCEG
+ENDIF
+@ 2.85 , 46.40 GET SN k0e 1 k40 "Arial" , 16 k41 "B" ke0 1.480 , 6.800 , 2.000 GETS "@*HN \<Não;\<Sim" k2a <MARK> ; F:_2770LOHJJ
+@ 3.38 , 22.00 k0d k42 255 , 255 , 255 , , , , SAY "Confirma ?" k40 "Arial" , 16 k41 "BT"
+@ 8.46 , 1.00 k0d k42 255 , 255 , 255 , 255 , 255 , 255 TO 12.69 , 101.20 k41 "16" k44 1 k43 1 , 8
+@ 9.54 , 2.00 SAY "Cliente :" k40 "Arial" , 16 k41 "BT"
+@ 9.61 , 19.40 k0d k42 , , , 255 , 255 , 255 SAY ENTREGAS.CLIENTE k40 "Arial" , 16 k41 "B" ke0 0.960 , 39.900
+IF !WVISIBLE("enceg")
+  ACTIVATE k2c ENCEG
+ENDIF
+READ kcb kd7 <MARK> ; F:_2770LOHK4
+RELEASE k2c ENCEG
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LOHJJ   && @4e9
+IF SN = 1
+  CLEAR kd5
+  RETURN
+ENDIF
+IF SN = 2
+  SELECT 36
+  USE
+  USE "entregas" GET "entregas"
+  SET TO TO "Orc"
+  GO k29
+  DW = " "
+  DO WHILE DW <> "s" 248
+    SELECT 36
+    IF EOF()
+      DW = "s"
+      LOOP
+    ENDIF
+    SHOW GETS
+    MGER = TOTAL - (QT1 + QT2 + QT3 + QT4 + QT5 + QT6)
+    IF SALDO <= 0
+      CMD14
+    ENDIF
+    CMD48
+  ENDDO
+  CLEAR kd5
+  RETURN
+ENDIF
+
+PROCEDURE _2770LOHK4   && @67b
+PRIVATE CURRWIND
+STORE Fd4() TO CURRWIND
+IF SYS(2016) = "ENCEG" .OR. SYS(2016) = "*"
+  ACTIVATE k2c kdc ENCEG
+  @ 9.61 , 19.40 k0d k42 , , , 255 , 255 , 255 SAY ENTREGAS.CLIENTE k40 "Arial" , 16 k41 "B" ke0 0.960 , 39.900 , 0.000
+ENDIF
+IF !EMPTY(CURRWIND)
+  ACTIVATE k2c kdc (CURRWIND)
+ENDIF

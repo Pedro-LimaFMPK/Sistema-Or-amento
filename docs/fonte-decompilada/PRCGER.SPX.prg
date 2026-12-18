@@ -1,0 +1,57 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("prcger") .OR. UPPER(FX20("PRCGER")) == "PRCGER.PJX" .OR. UPPER(FX20("PRCGER")) == "PRCGER.SCX" .OR. UPPER(FX20("PRCGER")) == "PRCGER.MNX" .OR. UPPER(FX20("PRCGER")) == "PRCGER.PRG" .OR. UPPER(FX20("PRCGER")) == "PRCGER.FRX" .OR. UPPER(FX20("PRCGER")) == "PRCGER.QPR"
+  DEFINE k2c PRCGER k05 0.00 , 0.00 ke0 20.38 , 140.60 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 0 , 0 kcc kd0 k27 "Procura Geral" kca ke1
+  RELEASE k2c PRCGER kca
+ENDIF
+IF WVISIBLE("prcger")
+  ACTIVATE k2c kdc PRCGER
+ELSE
+  ACTIVATE k2c kdb PRCGER
+ENDIF
+@ 3.85 , 57.00 k0d k42 255 , 255 , 255 , , , , SAY "Procura por :" k40 "Arial" , 16 k41 "BT"
+@ 9.92 , 7.00 GET PRC k0e 1 k40 "Arial" , 12 k41 "B" ke0 2.250 , 24.625 , 2.500 GETS "@*HN \<Pré-Orçamento;\<Produto (Ficha Técnica);\<Saída" k2a <MARK> ; F:_2770LO5TY
+IF !WVISIBLE("prcger")
+  ACTIVATE k2c PRCGER
+ENDIF
+READ kcb kdf <MARK> ; F:_2770LO5W4
+RELEASE k2c PRCGER
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LO5TY   && @415
+IF PRC = 3
+  CLEAR kd5
+  RETURN
+ENDIF
+IF PRC = 1
+  m.COD = SPACE(5)
+  MCOD = SPACE(5)
+  DO "prcpre.spr"
+ENDIF
+IF PRC = 2
+  m.COD = SPACE(40)
+  MCOD = SPACE(40)
+  DO "prcref.spr"
+ENDIF
+CLEAR kd5
+RETURN
+
+PROCEDURE _2770LO5W4   && @50b
+PRC = 1

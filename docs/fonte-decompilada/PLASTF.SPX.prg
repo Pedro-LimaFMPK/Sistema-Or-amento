@@ -1,0 +1,82 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("tplastf") .OR. UPPER(FX20("TPLASTF")) == "TPLASTF.PJX" .OR. UPPER(FX20("TPLASTF")) == "TPLASTF.SCX" .OR. UPPER(FX20("TPLASTF")) == "TPLASTF.MNX" .OR. UPPER(FX20("TPLASTF")) == "TPLASTF.PRG" .OR. UPPER(FX20("TPLASTF")) == "TPLASTF.FRX" .OR. UPPER(FX20("TPLASTF")) == "TPLASTF.QPR"
+  DEFINE k2c TPLASTF k05 0.00 , 0.00 ke0 13.61 , 89.80 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 255 , 0 kcc kcb k27 "Tipo de Plástico" kca ke1
+  RELEASE k2c TPLASTF kca
+ENDIF
+IF WVISIBLE("tplastf")
+  ACTIVATE k2c kdc TPLASTF
+ELSE
+  ACTIVATE k2c kdb TPLASTF
+ENDIF
+@ 8.54 , 38.60 k0d k42 192 , 192 , 192 , 0 , 255 , 255 TO 11.46 , 51.20 k41 "16" k44 1 k43 2 , 8
+@ 2.61 , 4.40 k0d k42 0 , 0 , 0 , , , , SAY "Código................:" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 4.92 , 4.40 k0d k42 0 , 0 , 0 , , , , SAY "Descrição ..........:" k40 "MS Sans Serif" , 8 k41 "BT"
+@ 2.61 , 26.80 k0d , k42 , , , 255 , 255 , 255 GET MCOD k0e " " k40 "Times New Roman" , 9 k41 "B" ke0 1.000 , 4.000 GETS "@K XX" k2a <MARK> ; F:_2770LO05N
+@ 5.00 , 26.80 k0d k42 0 , 0 , 0 , 0 , 255 , 255 SAY PLASTICO.DESC k40 "Times New Roman" , 8 k41 "B" ke0 1.000 , 54.800
+@ 9.15 , 40.40 GET SR k0e 1 k40 "MS Sans Serif" , 8 k41 "B" ke0 1.769 , 7.500 , 0.667 GETS "@*HN \<Saida" k2a <MARK> ; F:_2770LO088
+IF !WVISIBLE("tplastf")
+  ACTIVATE k2c TPLASTF
+ENDIF
+READ kcb kd7 <MARK> ; F:_2770LO08F
+RELEASE k2c TPLASTF
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LO05N   && @5f7
+IF EMPTY(MCOD)
+  ked k21 = 4
+  SHOW GETS
+ELSE
+  SELECT 6
+  MCH = MCOD
+  SEEK MCH
+  IF EOF()
+    WAIT k2c kdb 2 " Código Não Existe "
+    DO "bplas.prg"
+    MCOD = COD
+    ked k21 = 1
+    SHOW GETS
+  ELSE
+    SELECT 7
+    REPLACE TIPO WITH MCOD
+    SELECT 6
+    MPCO = PCOM2
+    SELECT 7
+    REPLACE A33 WITH 0.00 , A34 WITH 0.00 , APV WITH "P"
+    SELECT 6
+    ked k21 = 2
+    SHOW GETS
+  ENDIF
+ENDIF
+
+PROCEDURE _2770LO088   && @797
+CLEAR kd5
+RETURN
+
+PROCEDURE _2770LO08F   && @7a7
+PRIVATE CURRWIND
+STORE Fd4() TO CURRWIND
+IF SYS(2016) = "TPLASTF" .OR. SYS(2016) = "*"
+  ACTIVATE k2c kdc TPLASTF
+  @ 5.00 , 26.80 k0d k42 0 , 0 , 0 , 0 , 255 , 255 SAY PLASTICO.DESC k40 "Times New Roman" , 8 k41 "B" ke0 1.000 , 54.800 , 0.000
+ENDIF
+IF !EMPTY(CURRWIND)
+  ACTIVATE k2c kdc (CURRWIND)
+ENDIF

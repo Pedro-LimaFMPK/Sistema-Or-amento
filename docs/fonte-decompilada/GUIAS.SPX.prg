@@ -1,0 +1,75 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("posorc") .OR. UPPER(FX20("POSORC")) == "POSORC.PJX" .OR. UPPER(FX20("POSORC")) == "POSORC.SCX" .OR. UPPER(FX20("POSORC")) == "POSORC.MNX" .OR. UPPER(FX20("POSORC")) == "POSORC.PRG" .OR. UPPER(FX20("POSORC")) == "POSORC.FRX" .OR. UPPER(FX20("POSORC")) == "POSORC.QPR"
+  DEFINE k2c POSORC k05 0.00 , 0.00 ke0 26.77 , 80.60 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 255 , 0 kcc kd0 k27 "Posição das Entregas" kca ke1
+  RELEASE k2c POSORC kca
+ENDIF
+IF WVISIBLE("posorc")
+  ACTIVATE k2c kdc POSORC
+ELSE
+  ACTIVATE k2c kdb POSORC
+ENDIF
+@ 19.08 , 16.60 k0d k42 , , , 255 , 255 , 255 TO 24.85 , 63.80 k41 "16" k44 1 k43 1 , 8
+@ 2.38 , 19.80 GET OC k0e 1 k40 "Arial" , 14 k41 "B" ke0 2.130 , 22.778 , 0.444 GETS "@*HN \<Orçamento" k2a <MARK> ; F:_2770LO8O8
+@ 7.23 , 19.80 GET AB k0e 1 k40 "Arial" , 14 k41 "B" ke0 2.130 , 22.778 , 0.444 GETS "@*HN \<Em Aberto" k2a <MARK> ; F:_2770LO8OF
+@ 12.31 , 19.80 GET GER k0e 1 k40 "Arial" , 14 k41 "B" ke0 2.130 , 22.778 , 0.444 GETS "@*HN \<Geral" k2a <MARK> ; F:_2770LO8OP
+@ 20.08 , 19.80 GET SAI k0e 1 k40 "Arial" , 14 k41 "B" ke0 2.130 , 22.778 , 0.444 GETS "@*HN \<Saída" k2a <MARK> ; F:_2770LO8OW
+IF !WVISIBLE("posorc")
+  ACTIVATE k2c POSORC
+ENDIF
+READ kcb kdf <MARK> ; F:_2770LO8P2
+RELEASE k2c POSORC
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LO8O8   && @58b
+SELECT 36
+SET TO TO "orc"
+GO k29
+MORC = SPACE(5)
+MDS = "Por Orçamento"
+DO "guiaorc.spr"
+ked k21 = 4
+SHOW GETS
+
+PROCEDURE _2770LO8OF   && @628
+SELECT 36
+SET TO TO "orc"
+GO k29
+MDS = "Em Aberto"
+DO "guiaabe.spr"
+ked k21 = 4
+SHOW GETS
+
+PROCEDURE _2770LO8OP   && @6a8
+SELECT 36
+SET TO TO "orc"
+GO k29
+MDS = "Geral"
+DO "guiag.spr"
+ked k21 = 4
+SHOW GETS
+
+PROCEDURE _2770LO8OW   && @722
+CLEAR kd5
+RETURN
+
+PROCEDURE _2770LO8P2   && @732
+ked k21 = 4
+SHOW GETS

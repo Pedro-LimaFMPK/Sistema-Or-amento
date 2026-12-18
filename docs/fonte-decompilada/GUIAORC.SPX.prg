@@ -1,0 +1,90 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("guiaorc") .OR. UPPER(FX20("GUIAORC")) == "GUIAORC.PJX" .OR. UPPER(FX20("GUIAORC")) == "GUIAORC.SCX" .OR. UPPER(FX20("GUIAORC")) == "GUIAORC.MNX" .OR. UPPER(FX20("GUIAORC")) == "GUIAORC.PRG" .OR. UPPER(FX20("GUIAORC")) == "GUIAORC.FRX" .OR. UPPER(FX20("GUIAORC")) == "GUIAORC.QPR"
+  DEFINE k2c GUIAORC k05 0.00 , 0.00 ke0 15.77 , 84.00 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 255 , 255 kcc kd0 k27 "Posição dos Orçamentos" kca ke1
+  RELEASE k2c GUIAORC kca
+ENDIF
+IF WVISIBLE("guiaorc")
+  ACTIVATE k2c kdc GUIAORC
+ELSE
+  ACTIVATE k2c kdb GUIAORC
+ENDIF
+@ 8.77 , 2.20 k0d k42 , , , 255 , 255 , 0 TO 12.54 , 81.60 k41 "16" k44 1 k43 1 , 8
+@ 3.85 , 12.20 SAY "Nº do Orçamento :" k40 "Arial" , 14 k41 "BT"
+@ 3.85 , 47.40 k0d , k42 , , , 255 , 255 , 255 GET MORC k0e " " k40 "Arial" , 14 k41 "B" ke0 1.000 , 9.778 GETS "@K 99999" k2a <MARK> ; F:_2770LO94C
+@ 9.38 , 5.40 GET OP1 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 10.556 , 0.444 GETS "@*HN \<Visor" k2a <MARK> ; F:_2770LO97S
+@ 9.38 , 26.80 GET OP2 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 14.333 , 0.444 GETS "@*HN \<Imprimir" k2a <MARK> ; F:_2770LO97Z
+@ 9.38 , 59.40 GET OP3 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 10.556 , 0.444 GETS "@*HN \<Saída" k2a <MARK> ; F:_2770LO986
+IF !WVISIBLE("guiaorc")
+  ACTIVATE k2c GUIAORC
+ENDIF
+READ kcb kdf <MARK> ; F:_2770LO9AA
+RELEASE k2c GUIAORC
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LO94C   && @5dc
+SELECT 36
+SET TO TO "orc"
+IF VAL(MORC) <> 0
+  A = VAL(MORC) + 100000
+  B = STR(A, 6)
+  C = SUBSTR(B, 2, 5)
+  MORC = C
+  SHOW GETS
+  CH1 = C
+  SEEK CH1
+  IF EOF()
+    WAIT k2c kdb 2 "Não Existe"
+    ked k21 = 1
+    SHOW GETS
+  ENDIF
+ELSE
+  CLEAR kd5
+  RETURN
+ENDIF
+
+PROCEDURE _2770LO97S   && @6fa
+SELECT 36
+SET TO TO "orc"
+SET k0a k1f
+CMD3f k14 "guias" GET k13 ORC = MORC
+SET k0a k20
+
+PROCEDURE _2770LO97Z   && @756
+SELECT 36
+SET TO TO "orc"
+SET k0a k1f
+CMD3f k14 "guias" TO k21 k13 ORC = MORC
+SET k0a k20
+
+PROCEDURE _2770LO986   && @7b3
+SELECT 36
+USE
+USE "entregas" GET "entregas"
+SET TO TO "Orc"
+CLEAR kd5
+RETURN
+
+PROCEDURE _2770LO9AA   && @809
+SELECT 36
+USE
+USE "entregas" GET "entregas"
+SET TO TO "Orc"
+SET k2d TO ENTREGAS.ORC kc9 FICHAORC k01

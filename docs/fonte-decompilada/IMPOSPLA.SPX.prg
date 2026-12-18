@@ -1,0 +1,48 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("procpro1") .OR. UPPER(FX20("PROCPRO1")) == "PROCPRO1.PJX" .OR. UPPER(FX20("PROCPRO1")) == "PROCPRO1.SCX" .OR. UPPER(FX20("PROCPRO1")) == "PROCPRO1.MNX" .OR. UPPER(FX20("PROCPRO1")) == "PROCPRO1.PRG" .OR. UPPER(FX20("PROCPRO1")) == "PROCPRO1.FRX" .OR. UPPER(FX20("PROCPRO1")) == "PROCPRO1.QPR"
+  DEFINE k2c PROCPRO1 k05 1.08 , 1.00 ke0 11.38 , 57.40 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 255 , 0 kcc kcb k27 "Procura da Medida" kd7 ke1
+  RELEASE k2c PROCPRO1 kca
+ENDIF
+IF WVISIBLE("procpro1")
+  ACTIVATE k2c kdc PROCPRO1
+ELSE
+  ACTIVATE k2c kdb PROCPRO1
+ENDIF
+@ 1.85 , 14.80 k0d k42 0 , 0 , 0 , , , , SAY "Imposte a Largura" k40 "Arial" , 12 k41 "BT"
+@ 6.08 , 29.80 k0d , k42 , , , 255 , 255 , 255 GET m.COD k0e " " k40 "Arial" , 12 k41 "B" ke0 0.950 , 8.000 GETS "@K 99.99" k2a <MARK> ; F:_2770LO3BA
+@ 5.23 , 10.40 k0d k42 0 , 0 , 0 , , , , TO 8.62 , 46.80 k43 1 , 8
+@ 6.08 , 13.20 k0d k42 0 , 0 , 0 , , , , SAY "Largura...:" k40 "Arial" , 12 k41 "BT"
+IF !WVISIBLE("procpro1")
+  ACTIVATE k2c PROCPRO1
+ENDIF
+READ kcb
+RELEASE k2c PROCPRO1
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LO3BA   && @496
+MCDF = m.COD
+SELECT 8
+SET TO TO "largura"
+GO k29
+CMD2d k13 LARG >= MCDF
+XX = 1
+CLEAR kd5
+RETURN

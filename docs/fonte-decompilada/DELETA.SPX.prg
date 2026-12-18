@@ -1,0 +1,45 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("deleta") .OR. UPPER(FX20("DELETA")) == "DELETA.PJX" .OR. UPPER(FX20("DELETA")) == "DELETA.SCX" .OR. UPPER(FX20("DELETA")) == "DELETA.MNX" .OR. UPPER(FX20("DELETA")) == "DELETA.PRG" .OR. UPPER(FX20("DELETA")) == "DELETA.FRX" .OR. UPPER(FX20("DELETA")) == "DELETA.QPR"
+  DEFINE k2c DELETA k05 0.00 , 0.00 ke0 8.54 , 52.60 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 0 , 0 kcc kd0 k27 "Deletar" kd7 k0f
+  RELEASE k2c DELETA kca
+ENDIF
+IF WVISIBLE("deleta")
+  ACTIVATE k2c kdc DELETA
+ELSE
+  ACTIVATE k2c kdb DELETA
+ENDIF
+@ 1.77 , 7.80 k0d k42 255 , 255 , 255 , , , , SAY "Tem  Certeza  em Excluir ?" k40 "MS Sans Serif" , 10 k41 "BT"
+@ 4.23 , 18.40 GET X k0e 1 k40 "MS Sans Serif" , 8 k41 "B" ke0 1.769 , 6.167 , 0.667 GETS "@*HT \<Sim ;\<Não" k2a <MARK> ; F:_2770LNTTK
+IF !WVISIBLE("deleta")
+  ACTIVATE k2c DELETA
+ENDIF
+READ kcb
+RELEASE k2c DELETA
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LNTTK   && @3f6
+IF X = 1
+  CMD14
+  CMD48
+  IF EOF()
+    CMD48 -1
+  ENDIF
+ENDIF

@@ -1,0 +1,129 @@
+
+PROCEDURE MAIN   && @1e
+PUBLIC m.M1 , m.M2 , MCOD , MCDF , MCOPIA , YMES , M1 , M2 , M3 , QT1 , QT2 , QT3 , MDE , MPARA , MATT , MDESCRI , MFERR , MOBS1 , MOBS2 , MCOND , MPRAZO , VL1 , VL2 , VL3 , XMES , LPG , MAPV , MHOT , MAPV1 , MAPV2 , LAP , LAP , PRC
+PUBLIC MFOTOL , MCODF , MDESCF , MNFACAS , MFFORM1 , MFFORM2 , MFLARG , MFALT , MFPROF , XOBS1 , XOBS2 , XOBS3 , XOBS4 , XOBS5 , XOBS6 , XOBS7 , XOBS8 , XOBS9 , XOBS10
+PUBLIC MDESC1 , MDESC2 , MDESC3 , MDESC4 , MPC1 , MPC2 , MPC3 , MPC4 , MDF , MLUCRO , MTOTAL , MD30 , MCP1 , MCP2 , MCP3 , MCP4 , MFATOR , MORC
+PUBLIC THO , TMI , TOTAL , A , B , C , RES , HORA , MINUTO , GHO , GMI , MTOT , MDTA , MHORA , MDT1 , MDT2 , MNCP1 , MNCP2 , MNCP3 , MNCP4 , MPESO
+PUBLIC PICMS , MICMS , MESTADO
+MESTADO = SPACE(2)
+PICMS = 0.00
+MICMS = SPACE(10)
+MDESC1 = " "
+MDESC2 = " "
+MDESC3 = " "
+MDESC4 = " "
+MPESO = " "
+MPC1 = 0
+MPC2 = 0
+MPC3 = 0
+MPC4 = 0
+MDF = 0
+MLUCRO = 0
+MTOTAL = 0
+MD30 = 0
+MCP1 = 0
+MCP2 = 0
+MCP3 = 0
+MCP4 = 0
+MNCP1 = 0
+MNCP2 = 0
+MNCP3 = 0
+MNCP4 = 0
+MFATOR = 0
+STORE SPACE(2) TO XOBS1 , XOBS2 , XOBS3 , XOBS4 , XOBS5 , XOBS6 , XOBS7 , XOBS8 , XOBS9 , XOBS10
+MFOTOL = SPACE(2)
+MCODF = SPACE(2)
+MDESCF = SPACE(2)
+MNFACAS = SPACE(2)
+MFFORM1 = SPACE(2)
+MFFORM2 = SPACE(2)
+MFLARG = 0
+MFALT = 0
+MFPROF = 0
+STORE 0 TO QT1 , QT2 , QT3 , VL1 , VL2 , VL3 , LAP , LAP
+STORE 4 TO LAP , LAP
+STORE " " TO MDE , MPARA , MATT , MFERR , MOBS1 , MOBS2 , MCOND , MPRAZO , MDESCRI , XMES , LPG , MAPV , MAPV1 , MHOT
+PRC = 1
+MCOPIA = 0
+YMES = " "
+STORE SPACE(20) TO m.M1 , m.M2 , MCDF
+STORE SPACE(10) TO MAPV1 , MAPV2
+MCOD = SPACE(5)
+STORE SPACE(5) TO M1 , M2 , M3 , MORC
+CLEAR
+SET k0f k20
+SET k0b "BRITISH"
+SET k32 k1f
+SET k13 k1f
+SET k2f k1f
+SET k17 k1f
+SET WHILE TO "probrow"
+SET WHILE TO "proceorc"
+C = "0"
+A = "2"
+E = "0"
+F = "1"
+B = "0"
+D = "9"
+A = 0
+D = DTOC(DATE())
+C = VAL(SUBSTR(D, 7, 2) + SUBSTR(D, 4, 2) + SUBSTR(D, 1, 2))
+IF A <> 0
+  IF C >= A
+    USE "norca:"
+    QUIT
+  ENDIF
+ENDIF
+SELECT 1
+USE "fichaorc" GET "fichaorc"
+SET TO TO "Orc"
+SELECT 2
+USE "mater" GET "mater"
+SET TO TO "Cod"
+SELECT 3
+USE "norca" GET "norca"
+SET TO TO "Orca"
+SELECT 4
+USE "\softway\cliorc" GET "\softway\cliorc"
+SET TO TO "Cod"
+SELECT 5
+USE "verniz" GET "verniz"
+SET TO TO "Cod"
+SELECT 6
+USE "plastico" GET "plastico"
+SET TO TO "Cod"
+SELECT 7
+USE "fictec" GET "fictec"
+SET TO TO "Cod"
+SELECT 8
+USE "faca" GET "faca"
+SET TO TO "Cod"
+SELECT 9
+USE "guiapro" GET "guiapro"
+SET TO TO "Orc"
+SELECT 36
+USE "entregas" GET "entregas"
+SET TO TO "Orc"
+SELECT 45
+USE "tabfix"
+SELECT 46
+USE "taborc" GET "taborc"
+SET TO TO "nrorc"
+SELECT 50
+USE "tabela"
+GO k29
+SELECT 1
+DO "custo.mpr"
+@ 36 , 1 SAY (FX16("logo.bmp", "bmp|ico|pct|icn")) WITH k41 "T" ke0 7 , 11 kd5
+@ 40.80 , 10 SAY " - Sociedade Gráfica e Editora Ltda." k40 "times new roman" , 10
+SET k22 k1f
+SET k5d k1f
+SK = " "
+@ 24 , 0 GET SK
+SET k5d k20
+SET k22 k20
+READ
+CLEAR kd5
+QUIT
+CLEAR kd5
+RETURN

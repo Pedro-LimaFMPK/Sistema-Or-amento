@@ -1,0 +1,104 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("cfina") .OR. UPPER(FX20("CFINA")) == "CFINA.PJX" .OR. UPPER(FX20("CFINA")) == "CFINA.SCX" .OR. UPPER(FX20("CFINA")) == "CFINA.MNX" .OR. UPPER(FX20("CFINA")) == "CFINA.PRG" .OR. UPPER(FX20("CFINA")) == "CFINA.FRX" .OR. UPPER(FX20("CFINA")) == "CFINA.QPR"
+  DEFINE k2c CFINA k05 0.00 , 0.00 ke0 24.92 , 107.60 k40 "MS Sans Serif" , 8 k0d k42 , , , 255 , 255 , 255 kcc kcb k27 "Custo Final" kca ke1
+  RELEASE k2c CFINA kca
+ENDIF
+IF WVISIBLE("cfina")
+  ACTIVATE k2c kdc CFINA
+ELSE
+  ACTIVATE k2c kdb CFINA
+ENDIF
+@ 1.23 , 37.60 k0d k42 0 , 0 , 255 , , , , SAY "CUSTO FINAL" k40 "Arial" , 18 k41 "BT"
+@ 6.15 , 7.00 k0d k42 0 , 0 , 0 , 0 , 0 , 0 SAY "Preço de Custo....$ :" k40 "Arial" , 16 k41 "BT"
+@ 9.08 , 6.40 k0d k42 0 , 0 , 0 , 0 , 0 , 0 SAY "Preço de Venda....$ :" k40 "Arial" , 16 k41 "BT"
+@ 12.00 , 7.00 k0d k42 0 , 0 , 0 , 0 , 0 , 0 SAY "Total de Venda.....$ :" k40 "Arial" , 16 k41 "BT"
+@ 14.69 , 6.80 k0d k42 0 , 0 , 0 , 0 , 0 , 0 SAY "Preço Real............$ :" k40 "Arial" , 16 k41 "BT"
+@ 6.08 , 50.80 k0d k42 0 , 0 , 0 , 255 , 255 , 255 SAY FICHAORC.A49 k40 "Arial" , 16 k41 "B" ke0 0.960 , 18.100 GETS "999,999,999.99"
+@ 8.85 , 50.80 k0d k42 0 , 0 , 0 , 255 , 255 , 255 SAY FICHAORC.A50 k40 "Arial" , 16 k41 "B" ke0 0.960 , 18.100 GETS "999,999.9999"
+@ 11.61 , 50.80 k0d k42 0 , 0 , 0 , 255 , 255 , 255 SAY FICHAORC.A51 k40 "Arial" , 16 k41 "B" ke0 0.960 , 18.100 GETS "999,999,999.99"
+@ 14.38 , 50.80 k0d k42 0 , 0 , 0 , 255 , 255 , 255 SAY FICHAORC.A52 k40 "Arial" , 16 k41 "B" ke0 0.960 , 18.200 GETS "999,999.9999"
+@ 20.15 , 30.20 GET CF1 k0e 1 k40 "MS Sans Serif" , 8 ke0 2.769 , 9.200 , 0.800 GETS "@*BHN " + (FX16("\bmp\wzclose.bmp", "BMP|ICO|PCT|ICN", "Where is wzclose?")) k2a <MARK> ; F:_2770LNTBG
+@ 20.77 , 41.00 k0d k42 255 , 0 , 0 , , , , SAY "Volta à tela Principal" k40 "Arial" , 14 k41 "BT"
+@ 19.15 , 27.00 TO 23.92 , 80.60 k41 "16" k43 1 , 8
+@ 0.92 , 35.20 k0d k42 0 , 0 , 255 , , , , TO 3.77 , 72.00 k41 "16" k43 2 , 8
+IF !WVISIBLE("cfina")
+  ACTIVATE k2c CFINA
+ENDIF
+READ kcb kd7 <MARK> ; F:_2770LNTBX kdf <MARK> ; F:_2770LNTBW
+RELEASE k2c CFINA
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LNTBG   && @8d9
+SELECT 1
+XCH = A02
+SELECT 46
+SET TO TO "nrorc"
+&&MACRO: f i n d   & x c h
+IF !EOF()
+  MFATOR = FAPRIPOR
+ELSE
+  MFATOR = 0.00
+ENDIF
+SELECT 1
+REPLACE A48 WITH MFATOR
+M49 = A13 + A14 + A15 + A16 + A17 + A18 + A19 + A20 + A22 + A24 + A26 + A28 + A30 + A32 + A32A + A32B
+M49 = M49 + A33 + A34 + A35 + A36 + A37A + A38A + A39 + A40A + A41A + A42A + A43 + A44 + A46A + A47
+M51 = M49 * A48
+M50 = (M51 / A04)
+M52 = (M51 / A04)
+REPLACE A49 WITH M49 , A50 WITH M50 , A51 WITH M51 , A52 WITH M52
+CLEAR kd5
+RETURN
+
+PROCEDURE _2770LNTBW   && @c1e
+SELECT 1
+XCH = A02
+SELECT 46
+SET TO TO "nrorc"
+&&MACRO: f i n d   & x c h
+IF !EOF()
+  MFATOR = FAPRIPOR
+ELSE
+  MFATOR = 0.00
+ENDIF
+SELECT 1
+REPLACE A48 WITH MFATOR
+M49 = A13 + A14 + A15 + A16 + A17 + A18 + A19 + A20 + A22 + A24 + A26 + A28 + A30 + A32 + A32A + A32B
+M49 = M49 + A33 + A34 + A35 + A36 + A37A + A38A + A39 + A40A + A41A + A42A + A43 + A44 + A46A + A47
+M51 = M49 * A48
+M50 = (M51 / A04)
+M52 = (M51 / A04)
+REPLACE A49 WITH M49 , A50 WITH M50 , A51 WITH M51 , A52 WITH M52
+SHOW GETS
+
+PROCEDURE _2770LNTBX   && @f5f
+PRIVATE CURRWIND
+STORE Fd4() TO CURRWIND
+IF SYS(2016) = "CFINA" .OR. SYS(2016) = "*"
+  ACTIVATE k2c kdc CFINA
+  @ 6.08 , 50.80 k0d k42 0 , 0 , 0 , 255 , 255 , 255 SAY FICHAORC.A49 k40 "Arial" , 16 k41 "B" ke0 0.960 , 18.100 , 0.000 GETS "999,999,999.99"
+  @ 8.85 , 50.80 k0d k42 0 , 0 , 0 , 255 , 255 , 255 SAY FICHAORC.A50 k40 "Arial" , 16 k41 "B" ke0 0.960 , 18.100 , 0.000 GETS "999,999.9999"
+  @ 11.61 , 50.80 k0d k42 0 , 0 , 0 , 255 , 255 , 255 SAY FICHAORC.A51 k40 "Arial" , 16 k41 "B" ke0 0.960 , 18.100 , 0.000 GETS "999,999,999.99"
+  @ 14.38 , 50.80 k0d k42 0 , 0 , 0 , 255 , 255 , 255 SAY FICHAORC.A52 k40 "Arial" , 16 k41 "B" ke0 0.960 , 18.200 , 0.000 GETS "999,999.9999"
+ENDIF
+IF !EMPTY(CURRWIND)
+  ACTIVATE k2c kdc (CURRWIND)
+ENDIF

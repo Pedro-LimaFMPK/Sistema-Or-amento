@@ -1,0 +1,120 @@
+
+PROCEDURE MAIN   && @1e
+PRIVATE m.CURRAREA , m.TALKSTAT , m.COMPSTAT
+IF SET("TALK") = "ON"
+  SET k32 k1f
+  m.TALKSTAT = "ON"
+ELSE
+  m.TALKSTAT = "OFF"
+ENDIF
+m.COMPSTAT = SET("COMPATIBLE")
+SET k41 k1f
+m.RBORDER = SET("READBORDER")
+SET k6a k20
+IF !WEXIST("necto") .OR. UPPER(FX20("NECTO")) == "NECTO.PJX" .OR. UPPER(FX20("NECTO")) == "NECTO.SCX" .OR. UPPER(FX20("NECTO")) == "NECTO.MNX" .OR. UPPER(FX20("NECTO")) == "NECTO.PRG" .OR. UPPER(FX20("NECTO")) == "NECTO.FRX" .OR. UPPER(FX20("NECTO")) == "NECTO.QPR"
+  DEFINE k2c NECTO k05 0.00 , 0.00 ke0 15.77 , 84.00 k40 "MS Sans Serif" , 8 k0d k42 , , , 192 , 192 , 192 kcc kd0 k27 "Necessidades de Materiais" kca ke1
+  RELEASE k2c NECTO kca
+ENDIF
+IF WVISIBLE("necto")
+  ACTIVATE k2c kdc NECTO
+ELSE
+  ACTIVATE k2c kdb NECTO
+ENDIF
+@ 7.54 , 2.00 k0d k42 , , , 255 , 255 , 255 TO 12.31 , 81.40 k41 "16" k44 1 k43 1 , 8
+@ 8.69 , 5.40 GET OP1 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 10.556 , 0.444 GETS "@*HN \<Visor" k2a <MARK> ; F:_2770LOCSQ
+@ 8.69 , 26.80 GET OP2 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 14.333 , 0.444 GETS "@*HN \<Imprimir" k2a <MARK> ; F:_2770LOCT4
+@ 8.69 , 59.40 GET OP3 k0e 1 k40 "Arial" , 14 k41 "B" ke0 1.391 , 10.556 , 0.444 GETS "@*HN \<Saída" k2a <MARK> ; F:_2770LOCTH
+@ 2.00 , 33.40 k0d k42 , , , 255 , 255 , 0 TO 4.77 , 50.60 k41 "16" k44 1 k43 1 , 8
+@ 2.54 , 35.40 SAY "GERAL" k40 "Arial" , 14 k41 "BT"
+IF !WVISIBLE("necto")
+  ACTIVATE k2c NECTO
+ENDIF
+READ kcb
+RELEASE k2c NECTO
+&&MACRO: S E T   R E A D B O R D E R   & r b o r d e r
+IF m.TALKSTAT = "ON"
+  SET k32 k20
+ENDIF
+IF m.COMPSTAT = "ON"
+  SET k41 k20
+ENDIF
+
+PROCEDURE _2770LOCSQ   && @561
+SELECT 30
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "necpap" GET
+SET k0a k20
+SELECT 31
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "nectin" GET
+SET k0a k20
+SELECT 32
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "necpla" GET
+SET k0a k20
+SELECT 33
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "necver" GET
+SET k0a k20
+SELECT 34
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "necpac" GET
+SET k0a k20
+SELECT 35
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "nechot" GET
+SET k0a k20
+
+PROCEDURE _2770LOCT4   && @6e0
+SELECT 30
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "necpap" TO k21
+SET k0a k20
+SELECT 31
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "nectin" TO k21
+SET k0a k20
+SELECT 32
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "necpla" TO k21
+SET k0a k20
+SELECT 33
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "necver" TO k21
+SET k0a k20
+SELECT 34
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "necpac" TO k21
+SET k0a k20
+SELECT 35
+SET TO TO "dsc"
+GO k29
+SET k0a k1f
+CMD3f k14 "nechot" TO k21
+SET k0a k20
+
+PROCEDURE _2770LOCTH   && @865
+CLEAR kd5
+RETURN
