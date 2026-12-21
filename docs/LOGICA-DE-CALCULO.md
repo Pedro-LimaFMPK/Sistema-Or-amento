@@ -107,7 +107,7 @@ cálculo do site:
 
 | Causa | Orçamentos | Explicação |
 |---|---|---|
-| Preço do papel mudou no cadastro | 90 | Papéis 240 g (240IA, 240IB) estavam a R$ 9,00/kg e hoje estão a R$ 8,50; papéis 280 g (280IA, 280IB) estavam a R$ 8,50 e hoje a R$ 9,00. Os preços parecem ter sido trocados entre si. Um orçamento (260N1) usou R$ 9,317/kg. |
+| Preço do papel mudou no cadastro | 90 | Papéis 240 g (240IA, 240IB) estavam a R$ 9,00/kg e hoje estão a R$ 8,50; papéis 280 g (280IA, 280IB) estavam a R$ 8,50 e hoje a R$ 9,00. Confirmado em 21/12/2026: os preços atuais do cadastro estão certos. Um orçamento (260N1) usou R$ 9,317/kg. |
 | Valor velho no sistema antigo depois de mudar a quantidade | 10 | O corte guilhotina (A35) e as tintas 7 e 8 (A32A, A32B) não eram recalculados quando a quantidade ou a quebra mudava, e a impressão e o corte e vinco às vezes usavam a faixa de produtividade da quantidade anterior. O site recalcula certo. |
 | Bicolor gravado sem o "Ajuste" | 4 | No sistema antigo, a tela e o Recálculo usam passadas = cores ÷ 2 (4 cores = 2 passadas); só o botão Ajuste soma 0,5 (4 cores = 3 passadas). Em 2026, 596 orçamentos bicolor usaram a regra do Ajuste e 6 não. O site usa sempre a regra do Ajuste. |
 | Opção de colagem inválida (X40 = 5) | 1 | O sistema antigo mantinha o valor digitado; o site zera. |
