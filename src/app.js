@@ -226,7 +226,10 @@ async function abrirOrc(o) {
   }
   orc = o;
   markup = await api.markup.obter(String(o.A02).trim());
-  marcarSujo(false);
+  // Orçamento sem mark-up e com fator zerado: usa o mark-up padrão, senão o preço de venda fica zero.
+  let ajustado = false;
+  if (!markup && !(+orc.A48)) { markup = await markupPadrao(String(o.A02).trim()); Calc.totais(orc, markup); ajustado = true; }
+  marcarSujo(ajustado);
   renderOrc();
   $('#ir-numero').value = '';
   return true;
@@ -302,12 +305,17 @@ async function salvar() {
   } catch (e) { toast('Erro ao salvar: ' + e.message, true); }
 }
 
+// Mark-up de um orçamento novo: cópia do mark-up padrão (antigo TABFIX), já calculado.
+async function markupPadrao(num) {
+  const m = { ...(await api.cfg.get('markup_padrao', {})), NRORC: num };
+  return Calc.calcularMarkup(m);
+}
 async function novo() {
   if (!(await podeSair())) return;
   const num = await api.orc.proximoNumero();
   orc = Calc.novoOrcamento(num, hoje());
-  markup = null;
-  Calc.recalcular(orc, ctxCalc, null, null);
+  markup = await markupPadrao(num);
+  Calc.recalcular(orc, ctxCalc, null, markup);
   marcarSujo(true);
   renderOrc();
   $('[data-f="A01"]').focus();
@@ -375,7 +383,7 @@ let mkDestravado = false;
 async function abrirMarkup() {
   if (!orc) return;
   const num = String(orc.A02).trim();
-  mkEdit = markup ? { ...markup } : { ...(await api.cfg.get('markup_padrao', {})), NRORC: num };
+  mkEdit = markup ? { ...markup } : await markupPadrao(num);
   if (!(+orc.NA52)) orc.NA52 = orc.A50;
   const senha = await api.cfg.get('senha_markup', '');
   mkDestravado = !senha;
