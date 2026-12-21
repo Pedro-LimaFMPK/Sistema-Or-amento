@@ -1,5 +1,5 @@
 // Menu da conta (canto superior direito), tela "Minha conta" e tela "Usuários".
-import { sb, servUsuarios, definirUsuario } from './api.js';
+import { sb, servUsuarios, definirUsuario, usuario } from './api.js';
 import { irPagina, registrarPagina, toast } from './app.js';
 
 const $ = (s) => document.querySelector(s);
@@ -17,6 +17,7 @@ const dataHora = (iso) => (iso ? new Date(iso).toLocaleString('pt-BR', { dateSty
 let eu = null;
 
 function atualizarTopo() {
+  Object.assign(usuario, eu);
   const ini = iniciais(eu.nome, eu.email);
   $('#bt-conta').textContent = ini;
   $('#bt-conta').title = `${eu.nome || eu.email} — Minha conta`;

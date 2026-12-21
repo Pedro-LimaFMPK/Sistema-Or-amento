@@ -40,7 +40,7 @@ Produtividade da máquina (P1…P4), fixa no programa, conforme a máquina (MB) 
 | Campo | Item | Fórmula |
 |---|---|---|
 | A13 | Papel | `preço(A10) × (A11A/100) × (A11B/100) × (A12/1000) × A09` (kg × R$/kg) |
-| A14, A15, A16, A18 | Arte final, composição, fotolito, montagem | digitados |
+| A14, A15, A16, A18 | Acerto de máquina (era "Arte final"), composição, fotolito, montagem | digitados |
 | A17 | Contato | `A17A × A17B × A17C × preço(*21)` |
 | A35 | Corte guilhotina | `A04 × (A06/100+1) × preço(*05)` |
 | A19 | Copiagem | mono: `A05 × LAMI × preço(*01)`; bi: `A05 × LAMI × preço(*01B) × ⌈A08/30000⌉` |
@@ -59,13 +59,13 @@ Produtividade da máquina (P1…P4), fixa no programa, conforme a máquina (MB) 
 | A44 | Clichê do hot stamping | digitado |
 | A46A | Hot stamping, matéria-prima | `A04 / (6000 / Σ formatos) × preço(*13 nacional / *15 importado)` |
 | A47 | Hot stamping, mão de obra | `A08 / P2 × vezes × preço(*14) + preço(*19)` |
-| GOFR1 | Gofragem | `A08 × preço(*GF) / 1000`. **Não entra no custo total**, igual ao sistema original. |
+| GOFR1 | Gofragem | `A08 × preço(*GF) / 1000`. **Entra no custo total** (no sistema original era calculada mas ficava de fora). |
 
 ## Totais
 
 ```
 A49 Custo total     = soma de A13 A14 A15 A16 A17 A18 A19 A20, tintas, A33 A34 A35 A36
-                      A37A A38A A39 A40A A41A A42A A43 A44 A46A A47
+                      A37A A38A A39 A40A A41A A42A A43 A44 A46A A47 GOFR1
 A48 Fator           = fator do mark-up do orçamento
 A51 Total de venda  = A49 × A48
 A50 Preço unitário  = A51 / A04

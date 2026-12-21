@@ -70,7 +70,7 @@
             <div class="linha">
               <label class="w1">Orçamento<output data-f="A02" class="numero-orc"></output></label>
               <label class="w1">Data<input data-f="ADT" data-t="s" maxlength="8" placeholder="dd/mm/aa"></label>
-              <label class="w1">Cód. cliente<input data-f="A01" data-t="s" maxlength="6" list="dl-clientes"></label>
+              <label class="w2">CNPJ do cliente<input data-f="A01" data-t="s" maxlength="18" list="dl-clientes" placeholder="com ou sem pontuação" title="Digite o CNPJ (com ou sem ponto, barra e hífen) ou escolha o cliente na lista"></label>
               <label class="w4">Cliente<input data-f="CLI" data-t="s" maxlength="40"></label>
               <label class="w1">UF<output id="uf-cliente"></output></label>
             </div>
@@ -122,7 +122,7 @@
           <div class="card">
             <h3>Pré-impressão e impressão</h3>
             <div class="linha">
-              <label class="w1">Arte final<input data-f="A14" data-t="n2"></label>
+              <label class="w1">Acerto de máquina<input data-f="A14" data-t="n2"></label>
               <label class="w1">Composição<input data-f="A15" data-t="n2"></label>
               <label class="w1">Fotolito<input data-f="A16" data-t="n2"></label>
               <label class="w1">Montagem<input data-f="A18" data-t="n2"></label>
@@ -180,7 +180,7 @@
               <output data-f="A41A" data-t="n2"></output>
 
               <label>Gofragem<select data-f="GOFR" data-t="i"><option value="1">Sim</option><option value="2">Não</option></select></label>
-              <output data-f="GOFR1" data-t="n2" title="Como no sistema original, a gofragem é exibida mas não entra no custo total"></output>
+              <output data-f="GOFR1" data-t="n2"></output>
 
               <label>Empacotar<select data-f="X42" data-t="i"><option value="1">Sim</option><option value="2">Não</option></select></label>
               <output data-f="A42A" data-t="n2"></output>
@@ -225,6 +225,12 @@
             <div class="grande"><span>Total de venda</span><output data-f="A51" data-t="n2"></output></div>
             <div class="grande"><span>Preço unitário</span><output data-f="A50" data-t="n4"></output></div>
             <div><span>Preço negociado</span><output data-f="NA52" data-t="n4"></output></div>
+          </div>
+          <div class="multi-qtd">
+            <h3>Várias quantidades</h3>
+            <p class="dica">Veja o preço do mesmo produto em outras quantidades finais. Elas ficam salvas no orçamento e saem na impressão.</p>
+            <div class="mq-add"><input id="mq-nova" placeholder="Ex.: 20.000 (ou 20.000; 50.000)" aria-label="Nova quantidade"><button type="button" id="mq-add">Adicionar</button></div>
+            <table id="tb-mq"><thead><tr><th>Qtde.</th><th class="num">Total</th><th class="num">Unit.</th><th></th></tr></thead><tbody></tbody></table>
           </div>
         </aside>
       </div>
@@ -397,6 +403,7 @@
       </div>
       <footer>
         <button id="mk-destravar" type="button">🔒 Destravar percentuais</button>
+        <span id="mk-senha-msg" class="mk-senha-msg" role="status"></span>
         <span class="espaco"></span>
         <button value="cancel" type="button" id="mk-cancelar">Cancelar</button>
         <button id="mk-ok" class="primario" type="button">Aplicar</button>

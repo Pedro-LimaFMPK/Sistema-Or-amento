@@ -54,6 +54,8 @@
     'A22', 'A24', 'A26', 'A28', 'A30', 'A32', 'A32A', 'A32B',
     'A33', 'A34', 'A35', 'A36', 'A37A', 'A38A', 'A39', 'A40A',
     'A41A', 'A42A', 'A43', 'A44', 'A46A', 'A47',
+    // Gofragem: no sistema antigo era calculada mas ficava fora do custo; agora entra no preço.
+    'GOFR1',
   ];
 
   // Parâmetros de produtividade da máquina (P1..P4), por tipo de máquina (MB)

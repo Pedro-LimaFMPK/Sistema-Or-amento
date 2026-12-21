@@ -1,5 +1,5 @@
 /* global Calc */
-import { api } from './api.js';
+import { api, usuario, servUsuarios } from './api.js';
 
 // ======================================================================
 // Utilidades
@@ -21,10 +21,17 @@ function parseNum(t) {
   return isFinite(v) ? v : 0;
 }
 const casasDe = (t) => (t === 'n0' || t === 'i' ? 0 : t === 'n4' ? 4 : 2);
+// Quantidades inteiras: "10.000" é dez mil (ponto de milhar), não dez.
+function parseInteiro(t) {
+  t = String(t ?? '').trim();
+  if (/^\d{1,3}(\.\d{3})+(,\d*)?$/.test(t)) t = t.replace(/\./g, '');
+  return parseNum(t);
+}
 function lerCampo(el) {
   const t = el.dataset.t;
   if (t === 's') return el.value;
   if (t === 'i') return parseInt(el.value, 10) || 0;
+  if (t === 'n0') return parseInteiro(el.value);
   return parseNum(el.value);
 }
 function mostrar(el, v) {
@@ -59,7 +66,9 @@ function perguntar(titulo, texto, valor = '', tipo = 'text') {
   inp.type = tipo;
   inp.value = valor;
   return new Promise((ok) => {
-    dlg.onclose = () => ok(dlg.returnValue === 'ok' ? inp.value : null);
+    dlg.onclose = () => { inp.onkeydown = null; ok(dlg.returnValue === 'ok' ? inp.value : null); };
+    // Enter confirma (antes o Enter acionava o botão Cancelar, que vem primeiro no formulário).
+    inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); dlg.close('ok'); } };
     dlg.returnValue = '';
     dlg.showModal();
     inp.select();
@@ -71,6 +80,22 @@ function perguntar(titulo, texto, valor = '', tipo = 'text') {
 // ======================================================================
 const cache = { materiais: new Map(), vernizes: new Map(), plasticos: new Map(), clientes: new Map() };
 const chaveDe = (tab) => (tab === 'clientes' ? 'C_COD' : 'COD');
+// ---------- CNPJ: o cliente é identificado pelo CNPJ, com ou sem pontuação ----------
+const soDigitos = (v) => String(v ?? '').replace(/\D/g, '');
+function formatarCnpj(v) {
+  const d = soDigitos(v);
+  if (d.length === 14) return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+  if (d.length === 11) return d.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
+  return String(v ?? '').trim();
+}
+let porCnpj = new Map();
+// Acha o cliente pelo CNPJ (qualquer formatação) ou pelo código antigo (orçamentos antigos).
+function clienteDe(v) {
+  const t = String(v ?? '').trim();
+  if (!t) return null;
+  const d = soDigitos(t);
+  return (d.length >= 11 && porCnpj.get(d)) || cache.clientes.get(t) || (d && porCnpj.get(d)) || null;
+}
 async function carregarCadastros() {
   for (const tab of Object.keys(cache)) {
     const lista = await api.cad.listar(tab);
@@ -81,7 +106,9 @@ async function carregarCadastros() {
   $('#dl-papeis').innerHTML = ops(mats.filter((m) => m.GRAMA > 0 || (m.FORMA1 > 0 && !m.COD.startsWith('*'))).map((m) => [m.COD, `${m.DESC} — ${m.FORMA1}×${m.FORMA2} ${m.GRAMA}g`]));
   $('#dl-tintas').innerHTML = ops(mats.filter((m) => /^T/i.test(m.COD)).map((m) => [m.COD, m.DESC]));
   $('#dl-materiais').innerHTML = ops(mats.map((m) => [m.COD, m.DESC]));
-  $('#dl-clientes').innerHTML = ops([...cache.clientes.values()].map((c) => [c.C_COD, `${c.C_NOME} (${c.C_ESTADO || ''})`]));
+  porCnpj = new Map();
+  for (const c of cache.clientes.values()) { const d = soDigitos(c.C_CGC); if (d.length >= 11 && !porCnpj.has(d)) porCnpj.set(d, c); }
+  $('#dl-clientes').innerHTML = ops([...cache.clientes.values()].map((c) => [soDigitos(c.C_CGC).length >= 11 ? formatarCnpj(c.C_CGC) : c.C_COD, `${c.C_NOME} (${c.C_ESTADO || ''})`]));
   const sel = (tab) => '<option value="">—</option>' + ops([...cache[tab].values()].map((v) => [v.COD, `${v.COD} — ${v.DESC} (${fmt(v.PCOM2, 3)}/m²)`]));
   $('#sel-plastico').innerHTML = sel('plasticos');
   $('#sel-verniz').innerHTML = sel('vernizes');
@@ -108,10 +135,10 @@ function montarTintas() {
 }
 
 const ROTULOS = {
-  A13: 'Papel', A14: 'Arte final', A15: 'Composição', A16: 'Fotolito', A17: 'Contato', A18: 'Montagem',
+  A13: 'Papel', A14: 'Acerto de máquina', A15: 'Composição', A16: 'Fotolito', A17: 'Contato', A18: 'Montagem',
   A19: 'Copiagem', A20: 'Impressão', TINTAS: 'Tintas', A33: 'Plástico', A34: 'Verniz', A35: 'Corte guilhotina',
   A36: 'Chapa corte vinco', A37A: 'Corte vinco', A38A: 'Relevo', A39: 'Clichê', A40A: 'Colagem', A41A: 'Dobragem',
-  A42A: 'Empacotamento', A43: 'Carreto', A44: 'Clichê hot stamping', A46A: 'Hot stamping (m.p.)', A47: 'Hot stamping (m.o.)',
+  A42A: 'Empacotamento', A43: 'Carreto', A44: 'Clichê hot stamping', A46A: 'Hot stamping (m.p.)', A47: 'Hot stamping (m.o.)', GOFR1: 'Gofragem',
 };
 function linhasResumo(o) {
   const tintas = Calc.TINTAS.reduce((a, t) => a + (+o[t[2]] || 0), 0);
@@ -127,9 +154,61 @@ function renderOrc() {
   $$('.so-verniz').forEach((e) => (e.style.display = pv === 2 || pv === 3 ? '' : 'none'));
   $$('.so-empacotar').forEach((e) => (e.style.visibility = +orc.X42 === 1 ? '' : 'hidden'));
   $$('.so-hot').forEach((e) => (e.style.display = +orc.HS === 1 ? '' : 'none'));
-  const cli = cache.clientes.get(String(orc.A01 || '').trim());
+  const cli = clienteDe(orc.A01);
   $('#uf-cliente').textContent = cli ? cli.C_ESTADO || '' : '';
+  desenharQuantidades();
   marcarSujo(sujo);
+}
+
+// ---------- Várias quantidades finais (ex.: 10.000 e 20.000 cartuchos) ----------
+// O mesmo produto é recalculado em cada quantidade, com o mesmo mark-up.
+function calcularQuantidade(q) {
+  const c = JSON.parse(JSON.stringify(orc));
+  delete c.QTDS;
+  c.A04 = q;
+  return Calc.recalcular(c, ctxCalc, ['A04'], markup);
+}
+function quantidadesExtras() {
+  return [...new Set((orc.QTDS || []).map(Number).filter((q) => q > 0 && q !== +orc.A04))].sort((a, b) => a - b);
+}
+function tabelaQuantidades(o = orc) {
+  const lista = [{ ...o, _principal: true }, ...quantidadesExtras().map(calcularQuantidade)].sort((a, b) => a.A04 - b.A04);
+  return lista.map((c) => ({ qtd: +c.A04, custo: +c.A49, total: +c.A51, unit: +c.A50, principal: !!c._principal }));
+}
+function desenharQuantidades() {
+  const tb = $('#tb-mq tbody');
+  if (!orc || !+orc.A04) { tb.innerHTML = ''; return; }
+  tb.innerHTML = tabelaQuantidades().map((r) => `<tr class="${r.principal ? 'principal' : ''}">
+      <td>${fmt(r.qtd, 0)}${r.principal ? ' <span class="dica">(atual)</span>' : ''}</td>
+      <td class="num">${fmt(r.total)}</td><td class="num">${fmt(r.unit, 4)}</td>
+      <td>${r.principal ? '' : `<button type="button" class="mini" data-mq-usar="${r.qtd}" title="Usar esta quantidade como principal">usar</button><button type="button" class="mini perigo" data-mq-tirar="${r.qtd}" title="Remover esta quantidade" aria-label="Remover ${fmt(r.qtd, 0)}">×</button>`}</td>
+    </tr>`).join('');
+}
+function ligarQuantidades() {
+  const add = () => {
+    if (!orc) return;
+    const qs = $('#mq-nova').value.split(/[;\s/]+/).map(parseInteiro).filter((q) => q > 0);
+    if (!qs.length) return toast('Digite uma quantidade, por exemplo 20.000', true);
+    orc.QTDS = [...new Set([...(orc.QTDS || []), ...qs])];
+    $('#mq-nova').value = '';
+    marcarSujo(true);
+    desenharQuantidades();
+  };
+  $('#mq-add').onclick = add;
+  $('#mq-nova').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); add(); } });
+  $('#tb-mq').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || !orc) return;
+    if (b.dataset.mqTirar) orc.QTDS = (orc.QTDS || []).filter((q) => +q !== +b.dataset.mqTirar);
+    if (b.dataset.mqUsar) {
+      // troca: a quantidade escolhida vira a principal e a atual vai para a lista
+      orc.QTDS = [...(orc.QTDS || []).filter((q) => +q !== +b.dataset.mqUsar), +orc.A04];
+      aoEditar('A04', +b.dataset.mqUsar);
+      return;
+    }
+    marcarSujo(true);
+    desenharQuantidades();
+  });
 }
 function marcarSujo(v) {
   sujo = v;
@@ -166,9 +245,12 @@ function aoEditar(campo, valor) {
     if (m) { orc.PDS1 = m.DESC; orc.A11A = m.FORMA1; orc.A11B = m.FORMA2; orc.A12 = m.GRAMA; alterados.push('A11A', 'A11B', 'A12'); }
     else if (String(valor).trim()) toast(`Papel "${valor}" não existe no cadastro`, true);
   }
-  if (campo === 'A01') { // cliente
-    const c = cache.clientes.get(String(valor).trim());
-    if (c) orc.CLI = c.C_NOME;
+  if (campo === 'A01') { // cliente, pelo CNPJ (com ou sem pontuação) ou código antigo
+    const c = clienteDe(valor);
+    if (c) {
+      orc.CLI = c.C_NOME;
+      if (soDigitos(c.C_CGC).length >= 11) orc.A01 = formatarCnpj(c.C_CGC);
+    } else if (String(valor).trim()) toast(`Cliente "${valor}" não encontrado no cadastro`, true);
     if (!String(orc.ADT || '').trim()) orc.ADT = hoje();
   }
   const t = Calc.TINTAS.find((x) => x[0] === campo);
@@ -297,9 +379,10 @@ async function abrirMarkup() {
   if (!(+orc.NA52)) orc.NA52 = orc.A50;
   const senha = await api.cfg.get('senha_markup', '');
   mkDestravado = !senha;
+  $('#mk-senha-msg').textContent = '';
   $('#mk-num').textContent = `Orçamento ${num}`;
   // Cliente de fora de SP: verificar ICMS (XTABORC/TABICM do sistema original).
-  const cli = cache.clientes.get(String(orc.A01 || '').trim());
+  const cli = clienteDe(orc.A01);
   const uf = cli ? String(cli.C_ESTADO || '').trim().toUpperCase() : '';
   const aviso = $('#mk-aviso-icms');
   aviso.hidden = !uf || uf === 'SP';
@@ -326,10 +409,34 @@ function ligarMarkup() {
     if (el.dataset.m) { mkEdit[el.dataset.m] = lerCampo(el); calcMarkupDlg(); }
   });
   $('#mk-destravar').onclick = async () => {
-    const s = await perguntar('Senha de acesso', 'Informe a senha para alterar os percentuais:', '', 'password');
+    const texto = usuario.admin
+      ? 'Digite a sua senha de login (administrador) ou a senha do mark-up para alterar os percentuais:'
+      : 'Digite a senha do mark-up para alterar os percentuais (administradores podem usar a própria senha de login):';
+    const s = await perguntar('Liberar percentuais', texto, '', 'password');
     if (s === null) return;
-    if (s === (await api.cfg.get('senha_markup', ''))) { mkDestravado = true; travarMarkup(); }
-    else toast('Senha incorreta', true);
+    const msg = $('#mk-senha-msg');
+    msg.className = 'mk-senha-msg';
+    msg.textContent = 'Conferindo a senha…';
+    let certa = false;
+    try {
+      const senhaMk = String((await api.cfg.get('senha_markup', '')) || '').trim();
+      certa = (senhaMk && s.trim() === senhaMk) || (usuario.admin && s && (await servUsuarios('conferir-senha', { senha: s })).ok);
+    } catch (e) {
+      msg.className = 'mk-senha-msg erro';
+      msg.textContent = 'Não foi possível conferir a senha: ' + e.message;
+      return;
+    }
+    if (certa) {
+      mkDestravado = true;
+      travarMarkup();
+      msg.className = 'mk-senha-msg ok';
+      msg.textContent = '🔓 Senha correta: percentuais liberados para alteração.';
+      toast('Senha correta: percentuais liberados');
+    } else {
+      msg.className = 'mk-senha-msg erro';
+      msg.textContent = '✖ Senha incorreta. Os percentuais continuam bloqueados.';
+      toast('Senha incorreta', true);
+    }
   };
   $('#mk-cancelar').onclick = () => $('#dlg-markup').close();
   $('#mk-ok').onclick = () => {
@@ -354,7 +461,7 @@ function ligarMarkup() {
 async function imprimir(comoPdf) {
   if (!orc) return;
   const o = orc;
-  const cli = cache.clientes.get(String(o.A01 || '').trim()) || {};
+  const cli = clienteDe(o.A01) || {};
   const linha = (r, v, c = 2) => `<tr><td>${esc(r)}</td><td class="num">${fmt(v, c)}</td></tr>`;
   const tintas = Calc.TINTAS.filter((t) => String(o[t[0]] || '').trim())
     .map((t) => `<tr><td>${esc(o[t[0]])}</td><td>${esc(o[t[3]])}</td><td class="num">${fmt(o[t[1]])}%</td><td class="num">${fmt(o[t[2]])}</td></tr>`).join('');
@@ -370,6 +477,7 @@ async function imprimir(comoPdf) {
     ${tintas ? `<table><tr><th>Tinta</th><th>Descrição</th><th class="num">%</th><th class="num">Valor</th></tr>${tintas}</table>` : ''}
     <div class="dupla"><table><tr><th>Item de custo</th><th class="num">Valor</th></tr>
       ${linhasResumo(o).filter(([, v]) => v).map(([r, v]) => linha(r, v)).join('')}</table>
+    ${quantidadesExtras().length ? `<table><tr><th>Quantidade</th><th class="num">Custo total</th><th class="num">Total de venda</th><th class="num">Preço unitário</th></tr>${tabelaQuantidades(o).map((r) => `<tr${r.principal ? ' class="tot"' : ''}><td>${fmt(r.qtd, 0)}</td><td class="num">${fmt(r.custo)}</td><td class="num">${fmt(r.total)}</td><td class="num">${fmt(r.unit, 4)}</td></tr>`).join('')}</table>` : ''}
     <table class="tot">${linha('Custo total', o.A49)}${linha('Fator', o.A48)}${linha('Total de venda', o.A51)}${linha('Preço unitário', o.A50, 4)}${+o.NA52 ? linha('Preço negociado', o.NA52, 4) : ''}</table></div>`;
   if (comoPdf) await api.sis.pdf(`orcamento-${String(o.A02).trim()}`);
   else await api.sis.imprimir();
@@ -399,11 +507,12 @@ const CADASTROS = {
   plasticos: { titulo: 'Plástico', campos: [['COD', 'Código', 's', 2], ['DESC', 'Descrição', 's', 40], ['PCOM2', 'Preço por m²', 'n4'], ['PCOMIN', 'Preço mínimo', 'n2']], colunas: ['COD', 'DESC', 'PCOM2'] },
   clientes: {
     titulo: 'Clientes',
-    campos: [['C_COD', 'Código', 's', 6], ['C_NOME', 'Nome', 's', 40], ['C_REDUZIDO', 'Nome reduzido', 's', 20], ['C_CGC', 'CNPJ', 's', 19], ['C_INSC', 'Inscrição estadual', 's', 15],
+    campos: [['C_CGC', 'CNPJ', 's', 18], ['C_NOME', 'Nome', 's', 40], ['C_REDUZIDO', 'Nome reduzido', 's', 20], ['C_COD', 'Código interno (automático)', 's', 6], ['C_INSC', 'Inscrição estadual', 's', 15],
       ['C_ENDE', 'Endereço', 's', 40], ['C_BAIRRO', 'Bairro', 's', 40], ['C_CIDADE', 'Cidade', 's', 20], ['C_ESTADO', 'UF', 's', 2], ['C_CEP', 'CEP', 's', 9],
       ['C_FONE', 'Telefone', 's', 20], ['C_CONTATO', 'Contato', 's', 15], ['C_FUNCAO', 'Função', 's', 15], ['C_VENDE', 'Vendedor', 's', 3], ['C_PGTO', 'Cond. pagamento', 's', 15],
       ['C_LOCAL', 'Local de entrega', 's', 40], ['C_COBRA', 'Endereço de cobrança', 's', 40]],
-    colunas: ['C_COD', 'C_NOME', 'C_CIDADE', 'C_ESTADO', 'C_FONE', 'C_CONTATO'],
+    colunas: ['C_CGC', 'C_NOME', 'C_CIDADE', 'C_ESTADO', 'C_FONE', 'C_CONTATO'],
+    dica: 'O cliente é identificado pelo CNPJ. Na busca e no orçamento, pode digitar o CNPJ com ou sem ponto, barra e hífen.',
   },
 };
 let cadAtual = null;
@@ -422,8 +531,11 @@ function abrirCadastro(tab) {
 }
 function listarCadastro() {
   const def = CADASTROS[cadAtual];
-  const filtro = $('#cad-busca').value.toLowerCase();
-  const itens = [...cache[cadAtual].values()].filter((r) => !filtro || def.colunas.some((c) => String(r[c] ?? '').toLowerCase().includes(filtro)));
+  const filtro = $('#cad-busca').value.toLowerCase().trim();
+  const fd = soDigitos(filtro);
+  const itens = [...cache[cadAtual].values()].filter((r) => !filtro
+    || def.colunas.some((c) => String(r[c] ?? '').toLowerCase().includes(filtro))
+    || (cadAtual === 'clientes' && fd.length >= 3 && soDigitos(r.C_CGC).includes(fd)));
   $('#cad-tabela tbody').innerHTML = itens.map((r) => {
     const k = r[chaveDe(cadAtual)];
     return `<tr data-cod="${esc(k)}" class="${k === cadSel ? 'sel' : ''}">` + def.colunas.map((c) => {
@@ -444,6 +556,17 @@ function editarItem(cod) {
   $('#cad-salvar').onclick = async () => {
     const novo = { ...item };
     $$('#cad-form [data-c]').forEach((el) => { novo[el.dataset.c] = el.dataset.t === 's' ? el.value.trim() : parseNum(el.value); });
+    if (cadAtual === 'clientes') {
+      const d = soDigitos(novo.C_CGC);
+      if (d.length !== 14 && d.length !== 11) return toast('Informe um CNPJ válido (14 números) ou CPF (11 números).', true);
+      const outro = porCnpj.get(d);
+      if (outro && String(outro.C_COD).trim() !== String(cod ?? '').trim()) return toast(`Este CNPJ já está cadastrado para ${outro.C_NOME}.`, true);
+      novo.C_CGC = formatarCnpj(d);
+      if (!String(novo.C_COD || '').trim()) {
+        const maior = Math.max(0, ...[...cache.clientes.keys()].map((k) => parseInt(k, 10) || 0));
+        novo.C_COD = String(maior + 1).padStart(5, '0');
+      }
+    }
     try {
       await api.cad.salvar(cadAtual, novo, cod);
       await carregarCadastros();
@@ -559,6 +682,7 @@ export async function iniciar() {
   ligarFormulario();
   ligarMarkup();
   ligarConfig();
+  ligarQuantidades();
   $$('.nav button').forEach((b) => (b.onclick = () => irPagina(b.dataset.pag)));
   $$('[data-nav]').forEach((b) => (b.onclick = () => navegar(b.dataset.nav)));
   $('#ir-numero').addEventListener('keydown', (e) => { if (e.key === 'Enter') irPara(e.target.value); });

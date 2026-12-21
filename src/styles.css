@@ -212,3 +212,20 @@ label.check input { width: auto; }
 #form-usuario input:not([type="checkbox"]) { padding: 7px 9px; font-size: 13.5px; }
 #form-usuario footer { flex-wrap: wrap; }
 @media print { .conta-topo { display: none !important; } }
+
+/* Aviso da senha do mark-up */
+.mk-senha-msg { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+.mk-senha-msg:empty { display: none; }
+.mk-senha-msg.ok { background: #dcfce7; color: #166534; }
+.mk-senha-msg.erro { background: #fee2e2; color: var(--vermelho); }
+
+/* Várias quantidades */
+.multi-qtd { margin-top: 16px; border-top: 1px solid var(--borda); padding-top: 12px; }
+.multi-qtd .dica { margin: 0 0 8px; }
+.mq-add { display: flex; gap: 6px; margin-bottom: 8px; }
+#tb-mq { width: 100%; border-collapse: collapse; font-size: 12px; }
+#tb-mq th { text-align: left; font-weight: 600; color: var(--suave); padding: 3px 2px; border-bottom: 1px solid var(--borda); }
+#tb-mq td { padding: 4px 2px; border-bottom: 1px dotted #e5e7eb; white-space: nowrap; }
+#tb-mq tr.principal td { font-weight: 700; color: var(--azul); }
+#tb-mq td:last-child { text-align: right; }
+button.mini { padding: 1px 6px; font-size: 11px; margin-left: 3px; }

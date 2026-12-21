@@ -17,6 +17,8 @@ const ok = ({ data, error }) => {
 const agora = () => new Date().toISOString();
 let emailAtual = '';
 export const definirUsuario = (email) => (emailAtual = email || '');
+// Usuário logado (nome, e-mail e se é administrador), preenchido no login.
+export const usuario = { email: '', nome: '', admin: false };
 
 function linhaOrc(o) {
   return {

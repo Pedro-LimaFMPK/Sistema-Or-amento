@@ -201,7 +201,11 @@ export default async function handler(req, res) {
     const origem = `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
     let r;
     if (b.acao === 'minha-conta') r = await minhaConta(sb, eu, b);
-    else {
+    else if (b.acao === 'conferir-senha') {
+      // Libera o mark-up: confere a senha de login de um administrador.
+      exigir(eu.linha.admin, 403, 'Só administradores podem liberar com a própria senha.');
+      r = { ok: await senhaConfere(eu.email, String(b.senha || '')) };
+    } else {
       exigir(eu.linha.admin, 403, 'Só administradores podem gerenciar usuários.');
       if (b.acao === 'listar') r = await listar(sb);
       else if (b.acao === 'criar') r = await criar(sb, b, origem);
