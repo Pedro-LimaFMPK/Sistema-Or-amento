@@ -98,3 +98,20 @@ No sistema antigo, a tela e o botão **Ajuste** calculavam algumas coisas de jei
 
 Na conferência com os 60 orçamentos mais recentes, 55 deram resultado **idêntico em todos os campos**. Os 5 restantes têm valores que foram calculados pela tela antiga com regras diferentes das do Ajuste, como descrito acima.
 Para repetir a conferência: `node test/verifica.js "C:\caminho\do\sistema\antigo" 60`.
+
+## Comparação com os orçamentos reais (dez/2026)
+
+Recalculei os últimos 300 orçamentos do FICHAORC.DBF com o cálculo do site.
+197 deram exatamente o valor gravado. Nenhuma das 103 diferenças é erro do
+cálculo do site:
+
+| Causa | Orçamentos | Explicação |
+|---|---|---|
+| Preço do papel mudou no cadastro | 90 | Papéis 240 g (240IA, 240IB) estavam a R$ 9,00/kg e hoje estão a R$ 8,50; papéis 280 g (280IA, 280IB) estavam a R$ 8,50 e hoje a R$ 9,00. Os preços parecem ter sido trocados entre si. Um orçamento (260N1) usou R$ 9,317/kg. |
+| Valor velho no sistema antigo depois de mudar a quantidade | 10 | O corte guilhotina (A35) e as tintas 7 e 8 (A32A, A32B) não eram recalculados quando a quantidade ou a quebra mudava, e a impressão e o corte e vinco às vezes usavam a faixa de produtividade da quantidade anterior. O site recalcula certo. |
+| Bicolor gravado sem o "Ajuste" | 4 | No sistema antigo, a tela e o Recálculo usam passadas = cores ÷ 2 (4 cores = 2 passadas); só o botão Ajuste soma 0,5 (4 cores = 3 passadas). Em 2026, 596 orçamentos bicolor usaram a regra do Ajuste e 6 não. O site usa sempre a regra do Ajuste. |
+| Opção de colagem inválida (X40 = 5) | 1 | O sistema antigo mantinha o valor digitado; o site zera. |
+| Hot stamping sem a mão de obra preenchida | 1 | Orçamento incompleto no sistema antigo. |
+
+Alguns orçamentos têm mais de uma causa. Os casos que batem viraram os testes
+automáticos (`test/`).

@@ -1,5 +1,6 @@
 /* global Calc */
 import { api, usuario, servUsuarios } from './api.js';
+import { parseNum, parseInteiro, soDigitos, formatarCnpj } from './numeros.js';
 
 // ======================================================================
 // Utilidades
@@ -12,21 +13,7 @@ const fmt = (v, casas) => {
   nf[c] = nf[c] || new Intl.NumberFormat('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
   return nf[c].format(+v || 0);
 };
-// Aceita "1.234,56", "1234,56" ou "1234.56".
-function parseNum(t) {
-  t = String(t ?? '').trim();
-  if (!t) return 0;
-  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
-  const v = parseFloat(t);
-  return isFinite(v) ? v : 0;
-}
 const casasDe = (t) => (t === 'n0' || t === 'i' ? 0 : t === 'n4' ? 4 : 2);
-// Quantidades inteiras: "10.000" é dez mil (ponto de milhar), não dez.
-function parseInteiro(t) {
-  t = String(t ?? '').trim();
-  if (/^\d{1,3}(\.\d{3})+(,\d*)?$/.test(t)) t = t.replace(/\./g, '');
-  return parseNum(t);
-}
 function lerCampo(el) {
   const t = el.dataset.t;
   if (t === 's') return el.value;
@@ -81,13 +68,6 @@ function perguntar(titulo, texto, valor = '', tipo = 'text') {
 const cache = { materiais: new Map(), vernizes: new Map(), plasticos: new Map(), clientes: new Map() };
 const chaveDe = (tab) => (tab === 'clientes' ? 'C_COD' : 'COD');
 // ---------- CNPJ: o cliente é identificado pelo CNPJ, com ou sem pontuação ----------
-const soDigitos = (v) => String(v ?? '').replace(/\D/g, '');
-function formatarCnpj(v) {
-  const d = soDigitos(v);
-  if (d.length === 14) return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
-  if (d.length === 11) return d.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
-  return String(v ?? '').trim();
-}
 let porCnpj = new Map();
 // Acha o cliente pelo CNPJ (qualquer formatação) ou pelo código antigo (orçamentos antigos).
 function clienteDe(v) {

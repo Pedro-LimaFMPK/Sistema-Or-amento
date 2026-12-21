@@ -55,8 +55,18 @@ O administrador também pode importar por linha de comando, com a chave secreta 
 npm install
 copy .env.example .env.local   # e preencha com os dados do Supabase
 npm run dev                    # http://localhost:5173
-npm run build                  # gera a pasta dist/
+npm test                       # testes do cálculo
+npm run build                  # roda os testes e gera a pasta dist/
 ```
+
+### Testes do cálculo
+
+`npm test` confere o motor de cálculo contra 40 orçamentos reais gravados pelo
+sistema antigo (`test/casos-reais.json`: só campos de cálculo, sem dados de
+cliente, com os preços congelados). Também confere as regras: mudar a
+quantidade, totais, gofragem, impressão bicolor, mark-up e leitura de números e
+CNPJ. O `npm run build` roda os testes antes: se algum falhar, a Vercel não
+publica a versão nova e o site continua na anterior.
 
 ## Estrutura
 
@@ -66,7 +76,9 @@ src/main.js              login (Supabase Auth) e inicialização
 src/app.js               lógica das telas
 src/api.js               acesso ao Supabase (orçamentos, mark-up, cadastros, importação, cópia de segurança)
 src/dbf.js               leitor dos arquivos .DBF do sistema antigo
+src/numeros.js           leitura de números e CNPJ digitados
 public/calc.js           motor de cálculo
+test/                    testes do cálculo (npm test)
 supabase/migrations/     estrutura do banco e regras de acesso
 docs/                    lógica de cálculo e código decompilado do sistema antigo
 ```
