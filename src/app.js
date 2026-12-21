@@ -351,7 +351,7 @@ async function recalculo() {
   if (sujo) await salvar();
   const q = await perguntar('Recálculo', `Orçamento anterior: ${orc.A02}. Informe a nova quantidade:`, String(orc.A04 || ''));
   if (q === null) return;
-  const qtd = parseNum(q);
+  const qtd = parseInteiro(q);
   if (!qtd) return toast('Quantidade inválida', true);
   const num = await api.orc.proximoNumero();
   const novoOrc = { ...JSON.parse(JSON.stringify(orc)), A02: num, A04: qtd, A13: 0, ADT: hoje() };
@@ -563,7 +563,7 @@ function editarItem(cod) {
   $$('#cad-form [data-c]').forEach((el) => { el.value = el.dataset.t === 's' ? item[el.dataset.c] ?? '' : item[el.dataset.c] != null ? fmt(item[el.dataset.c], casasDe(el.dataset.t)) : ''; });
   $('#cad-salvar').onclick = async () => {
     const novo = { ...item };
-    $$('#cad-form [data-c]').forEach((el) => { novo[el.dataset.c] = el.dataset.t === 's' ? el.value.trim() : parseNum(el.value); });
+    $$('#cad-form [data-c]').forEach((el) => { novo[el.dataset.c] = el.dataset.t === 's' ? el.value.trim() : el.dataset.t === 'n0' ? parseInteiro(el.value) : parseNum(el.value); });
     if (cadAtual === 'clientes') {
       const d = soDigitos(novo.C_CGC);
       if (d.length !== 14 && d.length !== 11) return toast('Informe um CNPJ válido (14 números) ou CPF (11 números).', true);
