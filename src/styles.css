@@ -229,3 +229,7 @@ label.check input { width: auto; }
 #tb-mq tr.principal td { font-weight: 700; color: var(--azul); }
 #tb-mq td:last-child { text-align: right; }
 button.mini { padding: 1px 6px; font-size: 11px; margin-left: 3px; }
+
+/* Partes só para administradores (as permissões valem também no banco) */
+body:not(.admin) .so-admin { display: none !important; }
+body.admin .so-comum { display: none !important; }

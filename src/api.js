@@ -29,28 +29,33 @@ function linhaOrc(o) {
 }
 
 // ---------- Orçamentos ----------
+// O registro aberto leva a versão do banco em "_versao" (campos com _ não são gravados).
+const comVersao = (r) => (r ? { ...r.dados, _versao: r.versao } : null);
 async function obter(numero) {
-  const r = ok(await sb.from('orcamentos').select('dados').eq('numero', String(numero).trim()).maybeSingle());
-  return r ? r.dados : null;
+  return comVersao(ok(await sb.from('orcamentos').select('dados, versao').eq('numero', String(numero).trim()).maybeSingle()));
 }
-async function salvar(o) {
-  const l = linhaOrc(o);
-  if (!l.numero) throw new Error('Orçamento sem número');
-  ok(await sb.from('orcamentos').upsert({ ...l, atualizado_em: agora(), atualizado_por: emailAtual }));
-  return l.numero;
+// Salva orçamento e mark-up juntos. Orçamento novo (sem _versao) nunca sobrescreve outro número;
+// orçamento aberto só grava se ninguém salvou por cima desde que foi aberto.
+async function salvar(o, markup = null) {
+  const numero = String(o.A02 || '').trim();
+  if (!numero) throw new Error('Orçamento sem número');
+  const r = ok(await sb.rpc('salvar_orcamento', { p_dados: o, p_markup: markup, p_versao: o._versao ?? null }));
+  o._versao = r[0].versao;
+  return numero;
 }
 async function excluir(numero) {
-  ok(await sb.from('markup').delete().eq('numero', numero));
+  // o mark-up do orçamento é apagado junto (e os dois ficam no histórico)
   ok(await sb.from('orcamentos').delete().eq('numero', numero));
 }
 async function navegar(numero, direcao) {
-  let q = sb.from('orcamentos').select('dados');
-  if (direcao === 'primeiro') q = q.order('numero', { ascending: true });
-  else if (direcao === 'ultimo') q = q.order('numero', { ascending: false });
-  else if (direcao === 'anterior') q = q.lt('numero', numero || '').order('numero', { ascending: false });
-  else q = q.gt('numero', numero || '').order('numero', { ascending: true });
+  const n = parseInt(numero, 10) || 0;
+  let q = sb.from('orcamentos').select('dados, versao');
+  if (direcao === 'primeiro') q = q.order('numero_int', { ascending: true });
+  else if (direcao === 'ultimo') q = q.order('numero_int', { ascending: false });
+  else if (direcao === 'anterior') q = q.lt('numero_int', n).order('numero_int', { ascending: false });
+  else q = q.gt('numero_int', n).order('numero_int', { ascending: true });
   const r = ok(await q.limit(1));
-  return r[0] ? r[0].dados : null;
+  return comVersao(r[0]);
 }
 const proximoNumero = async () => ok(await sb.rpc('proximo_numero'));
 const buscar = async (texto) => ok(await sb.rpc('buscar_orcamentos', { texto: (texto || '').trim(), limite: 300 }));
@@ -59,9 +64,6 @@ const buscar = async (texto) => ok(await sb.rpc('buscar_orcamentos', { texto: (t
 async function obterMarkup(numero) {
   const r = ok(await sb.from('markup').select('dados').eq('numero', numero).maybeSingle());
   return r ? r.dados : null;
-}
-async function salvarMarkup(numero, m) {
-  ok(await sb.from('markup').upsert({ numero, dados: { ...m, NRORC: numero } }));
 }
 
 // ---------- Cadastros ----------
@@ -92,6 +94,9 @@ async function excluirItem(tabela, cod) {
 }
 
 // ---------- Configuração ----------
+// A senha do mark-up é conferida no servidor; o navegador não recebe a senha.
+const senhaMarkupDefinida = async () => ok(await sb.rpc('senha_markup_definida'));
+const conferirSenhaMarkup = async (senha) => ok(await sb.rpc('conferir_senha_markup', { p_senha: senha || '' }));
 async function cfgGet(chave, padrao = null) {
   const r = ok(await sb.from('config').select('valor').eq('chave', chave).maybeSingle());
   return r ? r.valor : padrao;
@@ -154,7 +159,9 @@ async function importar(arquivos, progresso = () => {}) {
   const tab = await ler('TABORC.DBF');
   if (tab) {
     progresso('Importando mark-up dos orçamentos...');
-    const linhas = unicos(tab.map((m) => ({ numero: (m.NRORC || '').trim(), dados: m })).filter((l) => l.numero), 'numero');
+    // cada mark-up precisa do seu orçamento
+    const existentes = new Set((await listarTudo('orcamentos', 'numero', 'numero')).map((r) => r.numero));
+    const linhas = unicos(tab.map((m) => ({ numero: (m.NRORC || '').trim(), dados: m })).filter((l) => l.numero && existentes.has(l.numero)), 'numero');
     res['TABORC.DBF'] = await substituir('markup', 'numero', linhas, progresso, 'mark-ups');
   }
   const fix = await ler('TABFIX.DBF');
@@ -189,9 +196,9 @@ function imprimir() {
 
 export const api = {
   orc: { obter, salvar, excluir, navegar, proximoNumero, buscar },
-  markup: { obter: obterMarkup, salvar: salvarMarkup },
+  markup: { obter: obterMarkup },
   cad: { listar, salvar: salvarItem, excluir: excluirItem },
-  cfg: { get: cfgGet, set: cfgSet },
+  cfg: { get: cfgGet, set: cfgSet, senhaMarkupDefinida, conferirSenhaMarkup },
   sis: {
     estatisticas, importar, backup,
     pdf: async () => imprimir(), imprimir: async () => imprimir(),

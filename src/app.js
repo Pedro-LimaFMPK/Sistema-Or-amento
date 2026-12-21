@@ -277,8 +277,7 @@ function ligarFormulario() {
 async function salvar() {
   if (!orc) return;
   try {
-    await api.orc.salvar(orc);
-    if (markup) await api.markup.salvar(String(orc.A02).trim(), markup);
+    await api.orc.salvar(orc, markup);
     orc._salvoEm = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     marcarSujo(false);
     toast(`Orçamento ${orc.A02} salvo`);
@@ -336,6 +335,7 @@ async function recalculo() {
   const num = await api.orc.proximoNumero();
   const novoOrc = { ...JSON.parse(JSON.stringify(orc)), A02: num, A04: qtd, A13: 0, ADT: hoje() };
   delete novoOrc._salvoEm;
+  delete novoOrc._versao; // é um orçamento novo
   const novoMk = markup ? { ...markup, NRORC: num } : null;
   Calc.recalcular(novoOrc, ctxCalc, null, novoMk);
   orc = novoOrc; markup = novoMk;
@@ -365,8 +365,7 @@ async function abrirMarkup() {
   const num = String(orc.A02).trim();
   mkEdit = markup ? { ...markup } : await markupPadrao(num);
   if (!(+orc.NA52)) orc.NA52 = orc.A50;
-  const senha = await api.cfg.get('senha_markup', '');
-  mkDestravado = !senha;
+  mkDestravado = !(await api.cfg.senhaMarkupDefinida());
   $('#mk-senha-msg').textContent = '';
   $('#mk-num').textContent = `Orçamento ${num}`;
   // Cliente de fora de SP: verificar ICMS (XTABORC/TABICM do sistema original).
@@ -407,8 +406,7 @@ function ligarMarkup() {
     msg.textContent = 'Conferindo a senha…';
     let certa = false;
     try {
-      const senhaMk = String((await api.cfg.get('senha_markup', '')) || '').trim();
-      certa = (senhaMk && s.trim() === senhaMk) || (usuario.admin && s && (await servUsuarios('conferir-senha', { senha: s })).ok);
+      certa = (await api.cfg.conferirSenhaMarkup(s)) || (usuario.admin && s && (await servUsuarios('conferir-senha', { senha: s })).ok);
     } catch (e) {
       msg.className = 'mk-senha-msg erro';
       msg.textContent = 'Não foi possível conferir a senha: ' + e.message;
@@ -503,6 +501,9 @@ const CADASTROS = {
     dica: 'O cliente é identificado pelo CNPJ. Na busca e no orçamento, pode digitar o CNPJ com ou sem ponto, barra e hífen.',
   },
 };
+// Materiais, verniz e plástico (preços): só administradores alteram.
+const SO_ADMIN = ['materiais', 'vernizes', 'plasticos'];
+const podeEditar = (tab) => usuario.admin || !SO_ADMIN.includes(tab);
 let cadAtual = null;
 let cadSel = null;
 function abrirCadastro(tab) {
@@ -510,6 +511,7 @@ function abrirCadastro(tab) {
   const def = CADASTROS[tab];
   $('#cad-titulo').textContent = def.titulo;
   $('#cad-busca').value = '';
+  $('#cad-novo').hidden = !podeEditar(tab);
   $('#cad-tabela thead').innerHTML = '<tr>' + def.colunas.map((c) => {
     const f = def.campos.find((x) => x[0] === c);
     return `<th class="${f[2] !== 's' ? 'num' : ''}">${f[1]}</th>`;
@@ -539,8 +541,11 @@ function editarItem(cod) {
   $('#cad-form').innerHTML = `<h3>${cod != null ? 'Editar' : 'Novo'}</h3>` +
     (def.dica ? `<p class="dica">${def.dica}</p>` : '') +
     def.campos.map(([k, r, t, max]) => `<label>${r}<input data-c="${k}" data-t="${t}" ${max ? `maxlength="${max}"` : ''}></label>`).join('') +
-    `<footer><button class="primario" id="cad-salvar">Salvar</button>${cod != null ? '<button class="perigo" id="cad-excluir">Excluir</button>' : ''}</footer>`;
+    (podeEditar(cadAtual)
+      ? `<footer><button class="primario" id="cad-salvar">Salvar</button>${cod != null ? '<button class="perigo" id="cad-excluir">Excluir</button>' : ''}</footer>`
+      : '<p class="dica">Só administradores alteram preços e materiais.</p>');
   $$('#cad-form [data-c]').forEach((el) => { el.value = el.dataset.t === 's' ? item[el.dataset.c] ?? '' : item[el.dataset.c] != null ? fmt(item[el.dataset.c], casasDe(el.dataset.t)) : ''; });
+  if (!podeEditar(cadAtual)) { $$('#cad-form [data-c]').forEach((el) => (el.disabled = true)); listarCadastro(); return; }
   $('#cad-salvar').onclick = async () => {
     const novo = { ...item };
     $$('#cad-form [data-c]').forEach((el) => { novo[el.dataset.c] = el.dataset.t === 's' ? el.value.trim() : el.dataset.t === 'n0' ? parseInteiro(el.value) : parseNum(el.value); });
@@ -566,7 +571,7 @@ function editarItem(cod) {
   const bx = $('#cad-excluir');
   if (bx) bx.onclick = async () => {
     if (!confirm(`Excluir "${cod}"? Esta ação não pode ser desfeita.`)) return;
-    await api.cad.excluir(cadAtual, cod);
+    try { await api.cad.excluir(cadAtual, cod); } catch (e) { return toast(e.message, true); }
     await carregarCadastros();
     listarCadastro();
     editarItem(null);
@@ -585,22 +590,23 @@ async function abrirMarkupPadrao() {
     <div class="linha"><label class="w4">Condições de pagamento padrão (dias)
       <span class="par"><input data-p="CONDPAG1" data-t="n0"><input data-p="CONDPAG2" data-t="n0"><input data-p="CONDPAG3" data-t="n0"><input data-p="CONDPAG4" data-t="n0"></span></label></div>
     <p>Fator resultante: <b id="mp-fator"></b></p>
-    <button class="primario" id="mp-salvar">Salvar</button>`;
+    ${usuario.admin ? '<button class="primario" id="mp-salvar">Salvar</button>' : '<p class="dica">Só administradores alteram o mark-up padrão.</p>'}`;
   const ler = () => { $$('#markup-padrao [data-p]').forEach((el) => (m[el.dataset.p] = lerCampo(el))); Calc.calcularMarkup(m); $('#mp-fator').textContent = fmt(m.FAPRIPOR); };
   $$('#markup-padrao [data-p]').forEach((el) => { el.value = el.dataset.t === 's' ? m[el.dataset.p] ?? '' : fmt(m[el.dataset.p] || 0, casasDe(el.dataset.t)); });
   ler();
   $('#markup-padrao').onchange = ler;
+  if (!usuario.admin) { $$('#markup-padrao [data-p]').forEach((el) => (el.disabled = true)); return; }
   $('#mp-salvar').onclick = async () => {
     if (!(await conferirSenha())) return;
     ler(); await api.cfg.set('markup_padrao', m); toast('Mark-up padrão salvo');
   };
 }
 async function conferirSenha() {
-  const senha = await api.cfg.get('senha_markup', '');
-  if (!senha) return true;
-  const s = await perguntar('Senha de acesso', 'Informe a senha:', '', 'password');
-  if (s === senha) return true;
-  if (s !== null) toast('Senha incorreta', true);
+  if (!(await api.cfg.senhaMarkupDefinida())) return true;
+  const s = await perguntar('Senha de acesso', 'Informe a senha do mark-up:', '', 'password');
+  if (s === null) return false;
+  if (await api.cfg.conferirSenhaMarkup(s)) return true;
+  toast('Senha incorreta', true);
   return false;
 }
 
@@ -666,6 +672,7 @@ export async function irPagina(p) {
 }
 
 export async function iniciar() {
+  document.body.classList.toggle('admin', !!usuario.admin);
   montarTintas();
   ligarFormulario();
   ligarMarkup();

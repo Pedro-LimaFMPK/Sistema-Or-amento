@@ -272,7 +272,8 @@
     <!-- ================= CONFIGURAÇÕES ================= -->
     <section id="pag-config" class="pagina">
       <header class="barra"><h2>Configurações</h2></header>
-      <div class="card">
+      <p class="card so-comum dica">Importação e senha do mark-up: só administradores alteram.</p>
+      <div class="card so-admin">
         <h3>Importar dados do sistema antigo</h3>
         <p>Selecione os arquivos <code>.DBF</code> da pasta do programa antigo: <code>FICHAORC.DBF</code>, <code>TABORC.DBF</code>, <code>MATER.DBF</code>,
           <code>VERNIZ.DBF</code>, <code>PLASTICO.DBF</code>, <code>CLIORC.DBF</code>, <code>TABFIX.DBF</code> e <code>TABELA.DBF</code> (pode selecionar todos com Ctrl+A).
@@ -287,7 +288,7 @@
         <p class="dica">Os dados ficam no Supabase e são os mesmos para todos os usuários. A cópia de segurança baixa tudo num arquivo .json.</p>
         <button id="bt-backup">Baixar cópia de segurança</button>
       </div>
-      <div class="card">
+      <div class="card so-admin">
         <h3>Senha do mark-up</h3>
         <p class="dica">Exigida para alterar percentuais e lucro na tela de Custo final (no sistema antigo: TABELA.DBF). Em branco = sem senha.</p>
         <label class="w2">Nova senha<input id="nova-senha" type="password" maxlength="20"></label>
