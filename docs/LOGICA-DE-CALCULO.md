@@ -22,15 +22,15 @@ Os preços vêm do cadastro de **Materiais / Mão de obra** (`MATER.DBF`, campo 
 | **A09** | Folhas inteiras | `INT(R4 / (A07 × A07A)) + 1` |
 
 Produtividade da máquina (P1…P4), fixa no programa, conforme a máquina (MB) e as folhas impressas (A08).
-Desde dez/2026 a máquina 1 é a **KBA Rapida 105** (Koenig & Bauer, 4 baterias de cor + 1 de verniz), no lugar da monocolor: P1 = 13.000 folhas/hora e hora de impressão (`*02`) = R$ 301,00. P2…P4 (hot stamping, corte vinco, relevo) continuam como no sistema antigo.
+Desde dez/2026 a máquina 1 é a **KBA Rapida 105** (Koenig & Bauer, 4 baterias de cor + 1 de verniz), no lugar da monocolor: P1 = 10.000 folhas/hora (13.000 até 21/12/2026) e hora de impressão (`*02`) = R$ 301,00. P2…P4 (hot stamping, corte vinco, relevo) continuam como no sistema antigo.
 
 | MB | A08 | P1 | P2 | P3 | P4 |
 |---|---|---|---|---|---|
-| 1 (KBA Rapida 105) | até 3.000 | 13000 | 1000 | 800 | 750 |
-| 1 | 3.001–6.000 | 13000 | 1200 | 900 | 850 |
-| 1 | 6.001–10.000 | 13000 | 1250 | 930 | 870 |
-| 1 | 10.001–20.000 | 13000 | 1350 | 1000 | 930 |
-| 1 | acima de 20.000 | 13000 | 1420 | 1080 | 1000 |
+| 1 (KBA Rapida 105) | até 3.000 | 10000 | 1000 | 800 | 750 |
+| 1 | 3.001–6.000 | 10000 | 1200 | 900 | 850 |
+| 1 | 6.001–10.000 | 10000 | 1250 | 930 | 870 |
+| 1 | 10.001–20.000 | 10000 | 1350 | 1000 | 930 |
+| 1 | acima de 20.000 | 10000 | 1420 | 1080 | 1000 |
 | 2 (bi) | até 5.000 | 6000 | 1000 | 800 | 750 |
 | 2 | 5.001–10.000 | 7000 | 1200 | 900 | 850 |
 | 2 | 10.001–30.000 | 7500 | 1250 | 930 | 870 |

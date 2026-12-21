@@ -89,18 +89,18 @@ test('bicolor: 2 cores por passada (4 cores = 2 passadas)', () => {
   assert.deepEqual([1, 2, 3, 4, 5, 6].map(passadas), [1, 1, 2, 2, 3, 3]);
 });
 
-test('KBA Rapida 105: até 4 cores numa passada, 13.000 folhas por hora', () => {
+test('KBA Rapida 105: até 4 cores numa passada, 10.000 folhas por hora', () => {
   assert.deepEqual([1, 2, 3, 4, 5, 8, 9].map((c) => Calc.passadasNaMaquina(c, 4)), [1, 1, 1, 1, 2, 2, 3]);
-  for (const folhas of [500, 5000, 26000, 100000]) assert.equal(Calc.produtividade(1, folhas).P1, 13000);
-  // 26.000 folhas, 4 cores, hora a R$ 301 e acerto a R$ 50: 2 horas + 1 acerto.
+  for (const folhas of [500, 5000, 26000, 100000]) assert.equal(Calc.produtividade(1, folhas).P1, 10000);
+  // 20.000 folhas, 4 cores, hora a R$ 301 e acerto a R$ 50: 2 horas + 1 acerto.
   const ctxKba = contextoDePrecos({ ...precos, materiais: { ...precos.materiais, '*02': { PCOME: 301 } } });
-  const o = Calc.recalcular({ MB: 1, A05: 4, LAMI: 1, A04: 26000, A07: 1, A07A: 1, A06: 0 }, ctxKba, null, { FAPRIPOR: 1 });
-  assert.equal(o.A08, 26000);
+  const o = Calc.recalcular({ MB: 1, A05: 4, LAMI: 1, A04: 20000, A07: 1, A07A: 1, A06: 0 }, ctxKba, null, { FAPRIPOR: 1 });
+  assert.equal(o.A08, 20000);
   assert.equal(o.A20, Calc.rnd(301 * 2 + precos.materiais['*16'].PCOME, 2));
   // copiagem continua uma chapa por cor
   assert.equal(o.A19, Calc.rnd(4 * precos.materiais['*01'].PCOME, 2));
   // 5 cores: duas passadas
-  const o5 = Calc.recalcular({ MB: 1, A05: 5, LAMI: 1, A04: 26000, A07: 1, A07A: 1, A06: 0 }, ctxKba, null, { FAPRIPOR: 1 });
+  const o5 = Calc.recalcular({ MB: 1, A05: 5, LAMI: 1, A04: 20000, A07: 1, A07A: 1, A06: 0 }, ctxKba, null, { FAPRIPOR: 1 });
   assert.equal(o5.A20, Calc.rnd((301 * 2 + precos.materiais['*16'].PCOME) * 2, 2));
 });
 

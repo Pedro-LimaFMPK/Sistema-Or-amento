@@ -61,9 +61,9 @@
   // Parâmetros de produtividade da máquina (P1..P4), por tipo de máquina (MB)
   // e quantidade de folhas (A08). Valores fixos no programa original.
   // Máquina 1: KBA Rapida 105 (4 cores + verniz), que substituiu a monocolor.
-  // P1 (impressão) é 13.000 folhas/hora; P2..P4 (hot stamping, corte vinco, relevo)
+  // P1 (impressão) é 10.000 folhas/hora (era 13.000 até 21/12/2026); P2..P4 (hot stamping, corte vinco, relevo)
   // continuam com as faixas do sistema antigo.
-  const KBA_FOLHAS_HORA = 13000;
+  const KBA_FOLHAS_HORA = 10000;
   const KBA_BATERIAS = 4;
   function produtividade(MB, A08) {
     let P = [0, 0, 0, 0];
