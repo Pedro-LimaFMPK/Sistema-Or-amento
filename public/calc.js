@@ -60,15 +60,20 @@
 
   // Parâmetros de produtividade da máquina (P1..P4), por tipo de máquina (MB)
   // e quantidade de folhas (A08). Valores fixos no programa original.
+  // Máquina 1: KBA Rapida 105 (4 cores + verniz), que substituiu a monocolor.
+  // P1 (impressão) é 13.000 folhas/hora; P2..P4 (hot stamping, corte vinco, relevo)
+  // continuam com as faixas do sistema antigo.
+  const KBA_FOLHAS_HORA = 13000;
+  const KBA_BATERIAS = 4;
   function produtividade(MB, A08) {
     let P = [0, 0, 0, 0];
     MB = n(MB); A08 = n(A08);
     if (MB === 1) {
-      if (A08 < 3001) P = [2800, 1000, 800, 750];
-      if (A08 < 6001 && A08 > 3000) P = [3000, 1200, 900, 850];
-      if (A08 < 10001 && A08 > 6000) P = [3100, 1250, 930, 870];
-      if (A08 < 20001 && A08 > 10000) P = [3300, 1350, 1000, 930];
-      if (A08 > 20000) P = [3500, 1420, 1080, 1000];
+      if (A08 < 3001) P = [KBA_FOLHAS_HORA, 1000, 800, 750];
+      if (A08 < 6001 && A08 > 3000) P = [KBA_FOLHAS_HORA, 1200, 900, 850];
+      if (A08 < 10001 && A08 > 6000) P = [KBA_FOLHAS_HORA, 1250, 930, 870];
+      if (A08 < 20001 && A08 > 10000) P = [KBA_FOLHAS_HORA, 1350, 1000, 930];
+      if (A08 > 20000) P = [KBA_FOLHAS_HORA, 1420, 1080, 1000];
     }
     if (MB === 2) {
       if (A08 < 5001) P = [6000, 1000, 800, 750];
@@ -77,6 +82,11 @@
       if (A08 > 30000) P = [8000, 1420, 1080, 1000];
     }
     return { P1: P[0], P2: P[1], P3: P[2], P4: P[3] };
+  }
+  // Nº de passadas: cores ÷ baterias da máquina, arredondado para cima.
+  function passadasNaMaquina(cores, baterias) {
+    const x = n(cores) / baterias;
+    return x - int(x) > 1e-9 ? int(x) + 1 : int(x);
   }
 
   /*
@@ -141,18 +151,19 @@
         const { P1 } = produtividade(o.MB, o.A08);
         const cores = n(o.A05) * n(o.LAMI);
         if (n(o.MB) === 1) {
-          o.A19 = rnd(cores * preco(ctx, '*01'), 2); // copiagem
-          let M20 = preco(ctx, '*02') * div(n(o.A08), P1) * cores; // impressão
-          M20 += preco(ctx, '*16') * cores; // acerto
+          // KBA Rapida 105: 4 baterias de cor, então até 4 cores é 1 passada.
+          o.A19 = rnd(cores * preco(ctx, '*01'), 2); // copiagem (uma chapa por cor)
+          const passadas = passadasNaMaquina(cores, KBA_BATERIAS);
+          let M20 = preco(ctx, '*02') * div(n(o.A08), P1) * passadas; // impressão
+          M20 += preco(ctx, '*16') * passadas; // acerto
           o.A20 = rnd(M20, 2);
         } else {
           let XP5 = n(o.A08) / 30000;
           XP5 = XP5 - int(XP5) > 1e-9 ? int(XP5) + 1 : int(XP5);
           o.A19 = rnd(cores * preco(ctx, '*01B') * XP5, 2);
-          // Nº de passadas na bicolor. O "Ajuste" original soma 0,5 antes de
-          // arredondar para cima (é o que está gravado nos orçamentos reais).
-          let XX5 = cores / 2 + 0.5;
-          XX5 = XX5 - int(XX5) > 1e-9 ? int(XX5) + 1 : int(XX5);
+          // Bicolor: 2 cores por passada (4 cores = 2 passadas). O botão "Ajuste"
+          // do sistema antigo somava 0,5 e cobrava 3 passadas; corrigido em dez/2026.
+          const XX5 = passadasNaMaquina(cores, 2);
           let M20 = preco(ctx, '*02B') * div(n(o.A08), P1) * XX5;
           M20 += preco(ctx, '*16B') * XX5;
           o.A20 = rnd(M20, 2);
@@ -354,5 +365,5 @@
     return o;
   }
 
-  return { rnd, DEC, TINTAS, ITENS_CUSTO, BLOCOS, produtividade, recalcular, totais, calcularMarkup, novoOrcamento };
+  return { rnd, DEC, TINTAS, ITENS_CUSTO, BLOCOS, produtividade, passadasNaMaquina, KBA_FOLHAS_HORA, recalcular, totais, calcularMarkup, novoOrcamento };
 });

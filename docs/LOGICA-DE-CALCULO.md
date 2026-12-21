@@ -21,15 +21,16 @@ Os preços vêm do cadastro de **Materiais / Mão de obra** (`MATER.DBF`, campo 
 | **A08** | Folhas impressas | `R4 / A07` (arredondado para inteiro) |
 | **A09** | Folhas inteiras | `INT(R4 / (A07 × A07A)) + 1` |
 
-Produtividade da máquina (P1…P4), fixa no programa, conforme a máquina (MB) e as folhas impressas (A08):
+Produtividade da máquina (P1…P4), fixa no programa, conforme a máquina (MB) e as folhas impressas (A08).
+Desde dez/2026 a máquina 1 é a **KBA Rapida 105** (Koenig & Bauer, 4 baterias de cor + 1 de verniz), no lugar da monocolor: P1 = 13.000 folhas/hora e hora de impressão (`*02`) = R$ 301,00. P2…P4 (hot stamping, corte vinco, relevo) continuam como no sistema antigo.
 
 | MB | A08 | P1 | P2 | P3 | P4 |
 |---|---|---|---|---|---|
-| 1 (mono) | até 3.000 | 2800 | 1000 | 800 | 750 |
-| 1 | 3.001–6.000 | 3000 | 1200 | 900 | 850 |
-| 1 | 6.001–10.000 | 3100 | 1250 | 930 | 870 |
-| 1 | 10.001–20.000 | 3300 | 1350 | 1000 | 930 |
-| 1 | acima de 20.000 | 3500 | 1420 | 1080 | 1000 |
+| 1 (KBA Rapida 105) | até 3.000 | 13000 | 1000 | 800 | 750 |
+| 1 | 3.001–6.000 | 13000 | 1200 | 900 | 850 |
+| 1 | 6.001–10.000 | 13000 | 1250 | 930 | 870 |
+| 1 | 10.001–20.000 | 13000 | 1350 | 1000 | 930 |
+| 1 | acima de 20.000 | 13000 | 1420 | 1080 | 1000 |
 | 2 (bi) | até 5.000 | 6000 | 1000 | 800 | 750 |
 | 2 | 5.001–10.000 | 7000 | 1200 | 900 | 850 |
 | 2 | 10.001–30.000 | 7500 | 1250 | 930 | 870 |
@@ -43,8 +44,8 @@ Produtividade da máquina (P1…P4), fixa no programa, conforme a máquina (MB) 
 | A14, A15, A16, A18 | Acerto de máquina (era "Arte final"), composição, fotolito, montagem | digitados |
 | A17 | Contato | `A17A × A17B × A17C × preço(*21)` |
 | A35 | Corte guilhotina | `A04 × (A06/100+1) × preço(*05)` |
-| A19 | Copiagem | mono: `A05 × LAMI × preço(*01)`; bi: `A05 × LAMI × preço(*01B) × ⌈A08/30000⌉` |
-| A20 | Impressão | mono: `(preço(*02) × A08/P1 + preço(*16)) × A05 × LAMI`; bi: `(preço(*02B) × A08/P1 + preço(*16B)) × ⌈A05×LAMI/2 + 0,5⌉` |
+| A19 | Copiagem | KBA: `A05 × LAMI × preço(*01)`; bi: `A05 × LAMI × preço(*01B) × ⌈A08/30000⌉` |
+| A20 | Impressão | KBA: `(preço(*02) × A08/P1 + preço(*16)) × ⌈A05×LAMI/4⌉`; bi: `(preço(*02B) × A08/P1 + preço(*16B)) × ⌈A05×LAMI/2⌉` |
 | A22…A32B | Tintas (8 linhas) | `R × %/100 × preço(tinta)`, com `R = A11A × A11B / 10000 × A09 / 450` |
 | A33 | Plástico (PV = 1 ou 3) | `FC1 × FC2 / 10000 × A08 × preço m²(plástico)` |
 | A34 | Verniz (PV = 2 ou 3) | `unit = A11A × A11B / 10000 / A07A × preço m²(verniz)`, mínimo = preço mínimo; `A34 = unit × A08 / 1000` |
@@ -92,7 +93,7 @@ Isso importa porque o cálculo seguinte usa o valor já arredondado (por exemplo
 
 No sistema antigo, a tela e o botão **Ajuste** calculavam algumas coisas de jeitos diferentes. O aplicativo novo segue o que está gravado nos orçamentos reais:
 
-* **Impressão bicolor.** O Ajuste usa `⌈cores/2 + 0,5⌉` passadas e a tela usava `⌈cores/2⌉`. Os orçamentos gravados seguem o Ajuste.
+* **Impressão bicolor.** O Ajuste do sistema antigo usava `⌈cores/2 + 0,5⌉` passadas (4 cores = 3) e a tela usava `⌈cores/2⌉`. Desde dez/2026 o site usa `⌈cores/2⌉` (4 cores = 2 passadas), conforme a gráfica.
 * **Corte vinco, relevo e empacotamento.** O custo segue o indicador S/N gravado (A37, A38, A42).
 * **Corte guilhotina.** É recalculado sempre que a quantidade muda, como no Recálculo (RECALC) antigo. Só o Recálculo geral (RECALGER) mantinha o valor gravado.
 
@@ -109,7 +110,7 @@ cálculo do site:
 |---|---|---|
 | Preço do papel mudou no cadastro | 90 | Papéis 240 g (240IA, 240IB) estavam a R$ 9,00/kg e hoje estão a R$ 8,50; papéis 280 g (280IA, 280IB) estavam a R$ 8,50 e hoje a R$ 9,00. Confirmado em 21/12/2026: os preços atuais do cadastro estão certos. Um orçamento (260N1) usou R$ 9,317/kg. |
 | Valor velho no sistema antigo depois de mudar a quantidade | 10 | O corte guilhotina (A35) e as tintas 7 e 8 (A32A, A32B) não eram recalculados quando a quantidade ou a quebra mudava, e a impressão e o corte e vinco às vezes usavam a faixa de produtividade da quantidade anterior. O site recalcula certo. |
-| Bicolor gravado sem o "Ajuste" | 4 | No sistema antigo, a tela e o Recálculo usam passadas = cores ÷ 2 (4 cores = 2 passadas); só o botão Ajuste soma 0,5 (4 cores = 3 passadas). Em 2026, 596 orçamentos bicolor usaram a regra do Ajuste e 6 não. O site usa sempre a regra do Ajuste. |
+| Bicolor gravado sem o "Ajuste" | 4 | No sistema antigo, a tela e o Recálculo usam passadas = cores ÷ 2 (4 cores = 2 passadas); só o botão Ajuste soma 0,5 (4 cores = 3 passadas). Em 2026, 596 orçamentos bicolor usaram a regra do Ajuste e 6 não. Desde dez/2026 o site usa cores ÷ 2 (4 cores = 2 passadas). |
 | Opção de colagem inválida (X40 = 5) | 1 | O sistema antigo mantinha o valor digitado; o site zera. |
 | Hot stamping sem a mão de obra preenchida | 1 | Orçamento incompleto no sistema antigo. |
 

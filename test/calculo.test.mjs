@@ -20,10 +20,19 @@ function confere(obtido, esperado, nome) {
 }
 
 // 1) Orçamentos reais: o cálculo tem que dar exatamente o que o sistema antigo gravou.
+//    Exceção (dez/2026): a impressão da máquina 1 (agora KBA Rapida 105) e da bicolor
+//    com nº par de cores mudou de regra. Nesses casos o resto tem que bater igual e o
+//    custo muda só pela diferença da impressão.
+const mudouImpressao = (e) => +e.MB === 1 || (+e.MB === 2 && (+e.A05 * (+e.LAMI || 0)) % 2 === 0 && +e.A05 > 0);
+const DEPENDE_DA_IMPRESSAO = ['A20', 'A49', 'A51', 'A50'];
 for (const caso of casos) {
   test(`orçamento real ${caso.orcamento} (${caso.data}) dá o mesmo valor do sistema antigo`, () => {
     const o = Calc.recalcular(copia(caso.entrada), ctx, null, { FAPRIPOR: caso.entrada.A48 });
-    confere(o, caso.esperado, `orçamento ${caso.orcamento}`);
+    if (!mudouImpressao(caso.entrada)) return confere(o, caso.esperado, `orçamento ${caso.orcamento}`);
+    const resto = Object.fromEntries(Object.entries(caso.esperado).filter(([k]) => !DEPENDE_DA_IMPRESSAO.includes(k)));
+    confere(o, resto, `orçamento ${caso.orcamento}`);
+    const custoEsperado = caso.esperado.A49 - caso.esperado.A20 + o.A20;
+    assert.ok(Math.abs(o.A49 - custoEsperado) <= 0.011, `custo do orçamento ${caso.orcamento}: esperado ${custoEsperado}, calculado ${o.A49}`);
   });
 }
 
@@ -67,16 +76,32 @@ test('gofragem soma no custo e no preço final', () => {
   assert.ok(com.A50 > sem.A50, 'o preço do cartucho tem que subir com gofragem');
 });
 
-// 5) Impressão bicolor: regra do botão "Ajuste" do sistema antigo
-//    (passadas = metade das cores + 0,5, arredondado para cima).
-test('impressão bicolor: número de passadas', () => {
+// 5) Passadas na máquina: cores ÷ baterias, arredondado para cima.
+const impressao = (MB, cores, folhas = 10000) =>
+  Calc.recalcular({ MB, A05: cores, LAMI: 1, A04: folhas, A07: 1, A07A: 1, A06: 0 }, ctx, null, { FAPRIPOR: 1 });
+test('bicolor: 2 cores por passada (4 cores = 2 passadas)', () => {
   const passadas = (cores) => {
-    const o = Calc.recalcular({ MB: 2, A05: cores, LAMI: 1, A04: 10000, A07: 1, A07A: 1, A06: 0 }, ctx, null, { FAPRIPOR: 1 });
+    const o = impressao(2, cores);
     const { P1 } = Calc.produtividade(2, o.A08);
     const porPassada = precos.materiais['*02B'].PCOME * (o.A08 / P1) + precos.materiais['*16B'].PCOME;
     return Math.round(o.A20 / porPassada);
   };
-  assert.deepEqual([1, 2, 3, 4, 5, 6].map(passadas), [1, 2, 2, 3, 3, 4]);
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map(passadas), [1, 1, 2, 2, 3, 3]);
+});
+
+test('KBA Rapida 105: até 4 cores numa passada, 13.000 folhas por hora', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 8, 9].map((c) => Calc.passadasNaMaquina(c, 4)), [1, 1, 1, 1, 2, 2, 3]);
+  for (const folhas of [500, 5000, 26000, 100000]) assert.equal(Calc.produtividade(1, folhas).P1, 13000);
+  // 26.000 folhas, 4 cores, hora a R$ 301 e acerto a R$ 50: 2 horas + 1 acerto.
+  const ctxKba = contextoDePrecos({ ...precos, materiais: { ...precos.materiais, '*02': { PCOME: 301 } } });
+  const o = Calc.recalcular({ MB: 1, A05: 4, LAMI: 1, A04: 26000, A07: 1, A07A: 1, A06: 0 }, ctxKba, null, { FAPRIPOR: 1 });
+  assert.equal(o.A08, 26000);
+  assert.equal(o.A20, Calc.rnd(301 * 2 + precos.materiais['*16'].PCOME, 2));
+  // copiagem continua uma chapa por cor
+  assert.equal(o.A19, Calc.rnd(4 * precos.materiais['*01'].PCOME, 2));
+  // 5 cores: duas passadas
+  const o5 = Calc.recalcular({ MB: 1, A05: 5, LAMI: 1, A04: 26000, A07: 1, A07A: 1, A06: 0 }, ctxKba, null, { FAPRIPOR: 1 });
+  assert.equal(o5.A20, Calc.rnd((301 * 2 + precos.materiais['*16'].PCOME) * 2, 2));
 });
 
 // 6) Mark-up: fator = 100 ÷ (100 − soma dos percentuais).

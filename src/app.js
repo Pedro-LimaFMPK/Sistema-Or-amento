@@ -458,7 +458,7 @@ async function imprimir(comoPdf) {
       <div>${esc(o.CLI)} ${cli.C_CIDADE ? '— ' + esc(cli.C_CIDADE) + '/' + esc(cli.C_ESTADO) : ''}</div></div>
       <div style="text-align:right">Data: ${esc(o.ADT)}<br>Entrega: ${esc(o.ENTREGA || '')}</div></div>
     <table><tr><th>Referência</th><td>${esc(o.A03A)}</td><th>Descrição</th><td colspan="3">${esc(o.A03)}</td></tr>
-      <tr><th>Quantidade</th><td>${fmt(o.A04, 0)}</td><th>Cores</th><td>${fmt(o.A05, 0)}</td><th>Máquina</th><td>${+o.MB === 2 ? 'Bi color' : 'Mono color'}</td></tr>
+      <tr><th>Quantidade</th><td>${fmt(o.A04, 0)}</td><th>Cores</th><td>${fmt(o.A05, 0)}</td><th>Máquina</th><td>${+o.MB === 2 ? 'Bicolor' : 'KBA Rapida 105'}</td></tr>
       <tr><th>Quebra</th><td>${fmt(o.A06)}%</td><th>Qt. p/ folha</th><td>${fmt(o.A07, 0)}</td><th>Qt. pedaços</th><td>${fmt(o.A07A, 0)}</td></tr>
       <tr><th>Folhas impressas</th><td>${fmt(o.A08, 0)}</td><th>Folhas inteiras</th><td>${fmt(o.A09, 0)}</td><th>Formato corte</th><td>${fmt(o.FC1, 0)} × ${fmt(o.FC2, 0)}</td></tr>
       <tr><th>Papel</th><td>${esc(o.A10)}</td><td colspan="2">${esc(o.PDS1)}</td><th>Formato / gram.</th><td>${fmt(o.A11A, 0)} × ${fmt(o.A11B, 0)} / ${fmt(o.A12, 0)}g</td></tr></table>
