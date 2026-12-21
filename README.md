@@ -85,7 +85,9 @@ docs/                    lógica de cálculo e código decompilado do sistema an
 
 ## Observações
 
-* A **senha do mark-up** é só uma trava na tela, como no sistema antigo. Quem tem acesso ao sistema consegue ler essa senha.
+* A **senha do mark-up** é conferida no banco (`conferir_senha_markup`); só administradores leem ou trocam a senha.
+* **Permissões:** todos os usuários autorizados fazem orçamentos e cadastram clientes; materiais, verniz, plástico, mark-up padrão, configurações e importação só os administradores (regras no banco, `0004_estrutura.sql`).
+* **Histórico:** a tabela `historico` guarda a versão anterior de tudo que é alterado ou excluído (orçamentos, mark-up, cadastros e configurações), com quem e quando.
   A segurança de verdade é o login e a lista de usuários.
 * Se duas pessoas salvarem o mesmo orçamento ao mesmo tempo, vale a última gravação, como no sistema antigo.
 * **Imprimir** e **PDF** usam a impressão do navegador. Para gerar PDF, escolha *Salvar como PDF* na janela de impressão.
