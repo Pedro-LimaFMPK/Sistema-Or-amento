@@ -75,7 +75,7 @@
         <div class="navegacao" role="group" aria-label="Navegar entre orçamentos">
           <button data-nav="primeiro" title="Primeiro" aria-label="Primeiro orçamento">⏮</button>
           <button data-nav="anterior" title="Anterior" aria-label="Orçamento anterior">◀</button>
-          <input id="ir-numero" placeholder="Ir para nº" inputmode="numeric" title="Digite o número e tecle Enter" aria-label="Ir para o orçamento número">
+          <input id="ir-numero" name="ir-numero" autocomplete="off" placeholder="Ir para nº" inputmode="numeric" title="Digite o número e tecle Enter" aria-label="Ir para o orçamento número">
           <button data-nav="proximo" title="Próximo" aria-label="Próximo orçamento">▶</button>
           <button data-nav="ultimo" title="Último" aria-label="Último orçamento">⏭</button>
         </div>
@@ -266,7 +266,7 @@
           <div class="multi-qtd">
             <h3>Várias quantidades</h3>
             <p class="dica">Veja o preço do mesmo produto em outras quantidades finais. Elas ficam salvas no orçamento e saem na impressão.</p>
-            <div class="mq-add"><input id="mq-nova" placeholder="Ex.: 20.000 (ou 20.000; 50.000)" aria-label="Nova quantidade"><button type="button" id="mq-add">Adicionar</button></div>
+            <div class="mq-add"><input id="mq-nova" name="mq-nova" autocomplete="off" inputmode="numeric" placeholder="Ex.: 20.000 (ou 20.000; 50.000)" aria-label="Nova quantidade"><button type="button" id="mq-add">Adicionar</button></div>
             <table id="tb-mq"><thead><tr><th>Qtde.</th><th class="num">Total</th><th class="num">Unit.</th><th></th></tr></thead><tbody></tbody></table>
           </div>
         </aside>
@@ -283,7 +283,7 @@
     <!-- ================= BUSCA ================= -->
     <section id="pag-busca" class="pagina">
       <header class="barra"><h2>Buscar orçamentos</h2>
-        <input id="busca-texto" class="busca" placeholder="Número, cliente, descrição ou referência…">
+        <input id="busca-texto" name="busca-texto" type="search" autocomplete="off" class="busca" placeholder="Número, cliente, descrição ou referência…">
       </header>
       <div class="tabela-rolagem">
         <table class="lista" id="tb-busca">
@@ -296,7 +296,7 @@
     <!-- ================= CADASTRO GENÉRICO ================= -->
     <section id="pag-cadastro" class="pagina">
       <header class="barra"><h2 id="cad-titulo"></h2>
-        <input id="cad-busca" class="busca" placeholder="Filtrar…">
+        <input id="cad-busca" name="cad-busca" type="search" autocomplete="off" class="busca" placeholder="Filtrar…">
         <button id="cad-novo" class="primario">Novo</button>
       </header>
       <div class="cad-corpo">
@@ -343,7 +343,7 @@
     <!-- ================= USUÁRIOS ================= -->
     <section id="pag-usuarios" class="pagina">
       <header class="barra"><h2>Usuários <span class="contador" id="usr-total"></span></h2>
-        <input id="usr-busca" class="busca" placeholder="Filtrar por nome ou e-mail…" aria-label="Filtrar usuários">
+        <input id="usr-busca" name="usr-busca" type="search" autocomplete="off" class="busca" placeholder="Filtrar por nome ou e-mail…" aria-label="Filtrar usuários">
         <button id="usr-novo" class="primario">+ Adicionar usuário</button>
       </header>
       <p class="dica faixa">Só as pessoas desta lista entram no sistema. Clique em um usuário para editar.</p>
