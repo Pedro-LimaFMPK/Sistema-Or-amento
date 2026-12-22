@@ -108,9 +108,9 @@ let sujo = false;    // alterações não salvas
 
 function montarTintas() {
   $('#tb-tintas').innerHTML = Calc.TINTAS.map(([cod, pct, val, ds]) => `
-    <tr><td><input data-f="${cod}" data-t="s" maxlength="5" list="dl-tintas"></td>
-        <td><input data-f="${ds}" data-t="s" maxlength="80"></td>
-        <td><input data-f="${pct}" data-t="n2"></td>
+    <tr><td><input data-f="${cod}" data-t="s" maxlength="5" list="dl-tintas" placeholder="Código" aria-label="Código da tinta"></td>
+        <td><input data-f="${ds}" data-t="s" maxlength="80" placeholder="Descrição" aria-label="Descrição da tinta"></td>
+        <td><input data-f="${pct}" data-t="n2" placeholder="%" aria-label="Percentual da tinta"></td>
         <td><output data-f="${val}" data-t="n2"></output></td></tr>`).join('');
 }
 
@@ -125,6 +125,31 @@ function linhasResumo(o) {
   return Object.keys(ROTULOS).map((k) => [ROTULOS[k], k === 'TINTAS' ? tintas : +o[k] || 0]);
 }
 
+// Avisos de orçamento incompleto: situações em que um item sai com custo zero sem o usuário perceber.
+function avisosDe(o) {
+  const av = [];
+  const tem = (v) => String(v ?? '').trim() !== '';
+  if (!(+o.A04)) av.push('Informe a quantidade.');
+  if (+o.A04 && !(+o.A07)) av.push('Informe a quantidade por folha: sem ela não há folhas impressas e quase tudo fica zerado.');
+  if (+o.A07 && !(+o.A07A)) av.push('Informe a quantidade de pedaços por folha inteira: sem ela o papel fica zerado.');
+  if (tem(o.A10) && !ctxCalc.mat(o.A10)) av.push(`O papel ${o.A10} não está no cadastro: o papel ficou com custo zero.`);
+  if (+o.A08 && !tem(o.A10)) av.push('Nenhum papel informado.');
+  if (+o.A05 && !Calc.TINTAS.some((t) => tem(o[t[0]]))) av.push('Há cores, mas nenhuma tinta informada.');
+  for (const t of Calc.TINTAS) {
+    if (tem(o[t[0]]) && !ctxCalc.mat(o[t[0]])) av.push(`A tinta ${o[t[0]]} não está no cadastro: custo zero.`);
+    else if (tem(o[t[0]]) && !(+o[t[1]])) av.push(`A tinta ${o[t[0]]} está sem percentual: custo zero.`);
+  }
+  const pv = +o.PV;
+  if ((pv === 1 || pv === 3) && !tem(o.TIPO)) av.push('Escolha o plástico.');
+  if ((pv === 1 || pv === 3) && !(+o.FC1 && +o.FC2)) av.push('Plástico sem formato do corte: o plástico ficou com custo zero.');
+  if ((pv === 2 || pv === 3) && !tem(o.TIPO1)) av.push('Escolha o verniz.');
+  if (+o.X42 === 1 && !tem(o.CODP)) av.push('Empacotar está como Sim, mas falta o código do pacote.');
+  if (+o.HS === 1 && !(+o.H1A && +o.H1B)) av.push('Hot stamping sem o formato 1: o hot stamping ficou com custo zero.');
+  if (+o.X37 === 1 && !(+o.A36)) av.push('Corte vinco sem valor da chapa (faca). Se o cliente já tem a faca, ignore.');
+  if (+o.A49 && !(+o.A48)) av.push('Fator de mark-up zerado: abra o Custo final.');
+  return av;
+}
+
 function renderOrc() {
   if (!orc) return;
   $$('#pag-orcamento [data-f]').forEach((el) => mostrar(el, orc[el.dataset.f]));
@@ -136,6 +161,15 @@ function renderOrc() {
   $$('.so-hot').forEach((e) => (e.style.display = +orc.HS === 1 ? '' : 'none'));
   const cli = clienteDe(orc.A01);
   $('#uf-cliente').textContent = cli ? cli.C_ESTADO || '' : '';
+  $('#titulo-num').textContent = String(orc.A02 ?? '').trim();
+  $('#titulo-cli').textContent = [orc.CLI, orc.A03].map((x) => String(x || '').trim()).filter(Boolean).join(' – ');
+  $('#rb-unit').textContent = fmt(orc.A50, 4);
+  $('#rb-total').textContent = fmt(orc.A51);
+  $('#ficha-milheiro').textContent = fmt((+orc.A50 || 0) * 1000);
+  const av = avisosDe(orc);
+  $('#avisos').hidden = !av.length;
+  $('#bt-resumo').classList.toggle('tem-aviso', av.length > 0);
+  $('#avisos ul').innerHTML = av.map((a) => `<li>${esc(a)}</li>`).join('');
   desenharQuantidades();
   marcarSujo(sujo);
 }
@@ -511,6 +545,7 @@ function abrirCadastro(tab) {
   const def = CADASTROS[tab];
   $('#cad-titulo').textContent = def.titulo;
   $('#cad-busca').value = '';
+  $('#pag-cadastro .cad-corpo').classList.remove('editando');
   $('#cad-novo').hidden = !podeEditar(tab);
   $('#cad-tabela thead').innerHTML = '<tr>' + def.colunas.map((c) => {
     const f = def.campos.find((x) => x[0] === c);
@@ -538,12 +573,13 @@ function editarItem(cod) {
   cadSel = cod;
   const def = CADASTROS[cadAtual];
   const item = cod != null ? cache[cadAtual].get(cod) || {} : {};
-  $('#cad-form').innerHTML = `<h3>${cod != null ? 'Editar' : 'Novo'}</h3>` +
+  $('#cad-form').innerHTML = `<h3>${cod != null ? 'Editar' : 'Novo'}<button type="button" class="icone so-mobile cad-fechar" id="cad-fechar" aria-label="Fechar"><svg class="ic"><use href="#i-fechar"/></svg></button></h3>` +
     (def.dica ? `<p class="dica">${def.dica}</p>` : '') +
     def.campos.map(([k, r, t, max]) => `<label>${r}<input data-c="${k}" data-t="${t}" ${max ? `maxlength="${max}"` : ''}></label>`).join('') +
     (podeEditar(cadAtual)
       ? `<footer><button class="primario" id="cad-salvar">Salvar</button>${cod != null ? '<button class="perigo" id="cad-excluir">Excluir</button>' : ''}</footer>`
       : '<p class="dica">Só administradores alteram preços e materiais.</p>');
+  $('#cad-fechar').onclick = () => $('#pag-cadastro .cad-corpo').classList.remove('editando');
   $$('#cad-form [data-c]').forEach((el) => { el.value = el.dataset.t === 's' ? item[el.dataset.c] ?? '' : item[el.dataset.c] != null ? fmt(item[el.dataset.c], casasDe(el.dataset.t)) : ''; });
   if (!podeEditar(cadAtual)) { $$('#cad-form [data-c]').forEach((el) => (el.disabled = true)); listarCadastro(); return; }
   $('#cad-salvar').onclick = async () => {
@@ -661,6 +697,10 @@ export async function irPagina(p) {
   if (p !== 'orcamento' && $('#pag-orcamento').classList.contains('ativa') && sujo && !(await podeSair())) return;
   if (p !== 'orcamento' && sujo) { sujo = false; if (orc) orc = await api.orc.obter(String(orc.A02).trim()); }
   $$('.nav button').forEach((b) => b.classList.toggle('ativo', b.dataset.pag === p));
+  const bNav = $(`.nav button[data-pag="${p}"]`);
+  $('#topo-titulo').textContent = bNav ? bNav.textContent.trim() : p === 'conta' ? 'Minha conta' : '';
+  abrirMenuLateral(false);
+  abrirResumo(false);
   const id = CADASTROS[p] ? 'cadastro' : p;
   $$('.pagina').forEach((s) => s.classList.toggle('ativa', s.id === 'pag-' + id));
   if (CADASTROS[p]) abrirCadastro(p);
@@ -671,8 +711,47 @@ export async function irPagina(p) {
   if (aoAbrir[p]) await aoAbrir[p]();
 }
 
+// ======================================================================
+// Layout: menu lateral, ações extras e painel de preço (celular)
+// ======================================================================
+function abrirMenuLateral(v) {
+  document.body.classList.toggle('menu-aberto', v);
+  $('#bt-menu').setAttribute('aria-expanded', String(v));
+}
+function abrirResumo(v) {
+  document.body.classList.toggle('resumo-aberto', v);
+  $('#bt-resumo').setAttribute('aria-expanded', String(v));
+}
+function abrirMais(v) {
+  $('#acoes-orc').classList.toggle('aberto', v);
+  $('#bt-mais').setAttribute('aria-expanded', String(v));
+}
+// Nas telas estreitas as tabelas viram cartões: cada célula ganha o nome da coluna.
+function rotularTabela(tb) {
+  const nomes = [...tb.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+  tb.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (nomes[i]) td.dataset.l = nomes[i]; }));
+}
+function ligarLayout() {
+  $('#bt-menu').onclick = () => abrirMenuLateral(!document.body.classList.contains('menu-aberto'));
+  $('#nav-fundo').onclick = () => abrirMenuLateral(false);
+  $('#bt-resumo').onclick = () => abrirResumo(!document.body.classList.contains('resumo-aberto'));
+  $('#bt-resumo-fechar').onclick = () => abrirResumo(false);
+  $('#resumo-fundo').onclick = () => abrirResumo(false);
+  $('#bt-mais').onclick = (e) => { e.stopPropagation(); abrirMais(!$('#acoes-orc').classList.contains('aberto')); };
+  $('#acoes-mais').addEventListener('click', () => abrirMais(false));
+  document.addEventListener('click', (e) => { if (!e.target.closest('#acoes-orc')) abrirMais(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { abrirMenuLateral(false); abrirResumo(false); abrirMais(false); }
+  });
+  $$('table.lista').forEach((tb) => {
+    rotularTabela(tb);
+    new MutationObserver(() => rotularTabela(tb)).observe(tb, { childList: true, subtree: true });
+  });
+}
+
 export async function iniciar() {
   document.body.classList.toggle('admin', !!usuario.admin);
+  ligarLayout();
   montarTintas();
   ligarFormulario();
   ligarMarkup();
@@ -696,8 +775,9 @@ export async function iniciar() {
     if (tr) { await irPagina('orcamento'); irPara(tr.dataset.num); }
   });
   $('#cad-busca').addEventListener('input', listarCadastro);
-  $('#cad-novo').onclick = () => editarItem(null);
-  $('#cad-tabela tbody').addEventListener('click', (e) => { const tr = e.target.closest('tr'); if (tr) editarItem(tr.dataset.cod); });
+  const editando = () => $('#pag-cadastro .cad-corpo').classList.add('editando');
+  $('#cad-novo').onclick = () => { editarItem(null); editando(); };
+  $('#cad-tabela tbody').addEventListener('click', (e) => { const tr = e.target.closest('tr'); if (tr) { editarItem(tr.dataset.cod); editando(); } });
   // Formulários comuns nunca recarregam a página (só os de diálogo fecham o diálogo).
   document.addEventListener('submit', (e) => { if (e.target.method !== 'dialog') e.preventDefault(); });
   document.addEventListener('keydown', (e) => {
