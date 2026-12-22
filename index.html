@@ -335,8 +335,12 @@
       <div class="card so-admin">
         <h3>Senha do mark-up</h3>
         <p class="dica">Exigida para alterar percentuais e lucro na tela de Custo final (no sistema antigo: TABELA.DBF). Em branco = sem senha.</p>
-        <label class="w2">Nova senha<input id="nova-senha" type="password" maxlength="20"></label>
-        <button id="bt-senha">Alterar senha</button>
+        <form id="form-senha-markup" autocomplete="off">
+          <!-- campo de usuário próprio: impede o navegador de preencher aqui o login salvo -->
+          <input type="text" name="usuario-markup" autocomplete="username" value="senha-do-markup" hidden aria-hidden="true">
+          <label class="w2">Nova senha<input id="nova-senha" name="nova-senha-markup" type="password" autocomplete="new-password" maxlength="20"></label>
+          <button type="button" id="bt-senha">Alterar senha</button>
+        </form>
       </div>
     </section>
 

@@ -449,3 +449,12 @@ body.admin .so-comum { display: none !important; }
 .avisos ul { margin: 6px 0 0; padding-left: 18px; }
 .avisos li + li { margin-top: 3px; }
 @media (max-width: 900px) { .resumo-barra.tem-aviso::after { content: ""; position: absolute; top: 8px; left: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--amarelo); } }
+
+/* Tamanho único para todo campo e valor: dentro ou fora de rótulo, o número tem a mesma letra. */
+input, select, output, textarea { font-size: 14px; font-family: inherit; font-weight: 400; }
+output, input[data-t^="n"], input[data-t="i"] { font-variant-numeric: tabular-nums; }
+.calc output, .grade-acab > output, table.tintas output { font-weight: 600; }
+.ficha-linhas output, .mk-valores output, .totais output { font-size: inherit; font-weight: 600; }
+.ficha-unit output { font-size: 30px; font-weight: 700; }
+.numero-orc { font-weight: 700; }
+@media (max-width: 900px) { input, select, output, textarea { font-size: 16px; } .ficha-unit output { font-size: 30px; } .ficha-linhas output, .mk-valores output { font-size: inherit; } }
